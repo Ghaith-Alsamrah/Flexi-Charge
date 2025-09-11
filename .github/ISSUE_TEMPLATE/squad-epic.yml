@@ -1,0 +1,24 @@
+name: Squad Epic
+description: Track high-level squad goals for a sprint
+labels: [epic, squad]
+body:
+  - type: input
+    id: sprint_number
+    attributes:
+      label: Sprint Number
+      description: Enter the sprint number this epic belongs to.
+      placeholder: e.g., 1
+
+  - type: input
+    id: squad_name
+    attributes:
+      label: Squad
+      description: Enter the name of your squad.
+      placeholder: e.g., MyPages Squad
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Describe the squad epic and its goals for this sprint.
+      placeholder: What is the squad aiming to achieve?
