@@ -1,4 +1,5 @@
 import "./App.css";
+import Overlay from "./components/Overlay/Overlay";
 
 function App() {
   const logo = (
@@ -67,6 +68,10 @@ function App() {
     <>
       {logo}
       <h1>Welcome to FlexiCharge</h1>
+      <Overlay show={true}>
+        <h1>Here is the overlay component</h1>
+        <p>you can call it everywhere! and add content to it </p>
+      </Overlay>
     </>
   );
 }
