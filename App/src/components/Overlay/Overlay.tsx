@@ -18,11 +18,13 @@ const Overlay: React.FC<OverlayProps> = ({ show, children }) => {
         position: "fixed",
         top: 0,
         left: 0,
-        width: "100vw",
-        height: "100vh",
+        alignItems: "center",
       }}
     >
-      <div className="modal-dialog modal-dialog-centered">
+      <div
+        className="modal-dialog"
+        style={{ maxWidth: "18rem", marginTop: "10rem" }}
+      >
         <div className="overlay-style" style={{ pointerEvents: "auto" }}>
           <div tabIndex={1000}>{children}</div>
         </div>

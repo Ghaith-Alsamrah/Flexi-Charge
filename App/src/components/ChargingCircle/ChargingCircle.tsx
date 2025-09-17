@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import mapPin from "../../graphics/smallMapPin.tsx";
+import mapPin from "../../graphics/SmallMapPin.tsx";
+import Button from "../Button/Button.tsx";
 
 interface ChargingCircleProps {
   progress: number;
@@ -41,11 +42,10 @@ const SvgProgressCircle = (props: ChargingCircleProps) => {
 };
 
 const ChargingInProgress = () => {
-  const carBatteryLevel = 20; // Example battery level that we will later take from the api.
+  const carBatteryLevel = 90; // Example battery level that we will later take from the api.
 
   const [progress, setProgress] = useState(carBatteryLevel);
-
-  const [timeToFullCharge, setTimeToFullCharge] = useState(100 - progress);
+  const [Charging, setCharging] = useState(true);
 
   const startCharging = () => {
     if (progress < 100) {
@@ -53,17 +53,15 @@ const ChargingInProgress = () => {
         setProgress((prev) => prev + 1);
       }, 1000);
     }
-  };
-
-  const startCounting = () => {
-    if (progress < 100) {
-      setTimeToFullCharge((prev) => prev - 1);
+    if (progress >= 100) {
+      setCharging(false);
     }
   };
 
   useEffect(() => {
-    startCharging();
-    startCounting();
+    if (Charging) {
+      startCharging();
+    }
   }, [progress]);
 
   return (
@@ -71,14 +69,11 @@ const ChargingInProgress = () => {
       style={{ fontWeight: "bold", color: "#244826" }}
       className="text-center"
     >
-      <p className="normalText">
-        {progress >= 100 ? "Charging Complete" : "Charging In Progress"}
-      </p>
+      <div className="normalText">
+        {Charging ? "Charging In Progress" : "Charging Stopped"}
+      </div>
       {/**************** The div that contains the circle *************/}
-      <div
-        className="position-relative d-flex justify-content-center align-items-center"
-        style={{ width: "200px", height: "200px" }}
-      >
+      <div className="position-relative d-flex justify-content-center align-items-center">
         <SvgProgressCircle progress={progress} />
         <span
           className="position-absolute top-50 start-50 translate-middle"
@@ -89,11 +84,37 @@ const ChargingInProgress = () => {
       </div>
       {/************************************/}
 
-      <div className="boldGreenText pb-3">1hr 21min until full</div>
+      <div className="boldGreenText pb-3">
+        {Charging
+          ? "1hr 21min until full"
+          : progress === 100
+          ? "Fully Charged"
+          : "Charging Stopped"}
+      </div>
       <div className="normalText">5.72kWh at 3kWh</div>
-      <div className="normalText">{mapPin()} Asecs Entré B , Jönköping</div>
+      <div className="normalText pb-3">
+        {mapPin()} Asecs Entré B , Jönköping
+      </div>
 
-      <div className="d-flex flex-column align-items-center"></div>
+      {/**************** invoice *************/}
+      <div
+        className="p-1 mb-2 rounded-3"
+        style={{
+          background: "var(--green3)",
+          display: Charging ? "none" : "block",
+        }}
+      >
+        <div className="normalText">You have been Charged</div>
+        <div>145 kr</div>
+        <div className="normalText">on your monthly invoice</div>
+      </div>
+
+      {/************************************/}
+      <Button
+        text={Charging ? "Stop Charging" : "Close"}
+        onClick={() => setCharging(false)}
+        style={Charging ? "danger" : "primary"}
+      />
     </div>
   );
 };

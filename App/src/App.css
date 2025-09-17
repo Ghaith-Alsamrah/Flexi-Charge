@@ -1,4 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Inria+Sans:wght@400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 
 #root {
   max-width: 1280px;
@@ -70,7 +71,7 @@
   align-items: center;
 }
 
-/* Text Classes  */
+/* Text Classes *****************************************/
 
 .normalText {
   font-weight: 400;
@@ -78,8 +79,46 @@
   color: var(--darkgreen);
 }
 
+.buttonText {
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: var(--mdText);
+}
+
 .boldGreenText {
   font-weight: 700;
   font-size: var(--mdText);
   color: var(--darkgreen);
 }
+
+/* Button Classes  *****************************************/
+
+.primary {
+  background-color: var(--green2);
+  border-radius: 0.4rem;
+  padding: 0.4rem;
+  color: white;
+  cursor: pointer;
+}
+
+.secondary {
+  background-color: var(--green2);
+  color: white;
+  cursor: pointer;
+}
+
+.success {
+  background-color: var(--green3);
+  color: white;
+  cursor: pointer;
+}
+
+.danger {
+  background-color: var(--orange);
+  cursor: pointer;
+  color: white;
+  border-radius: 0.4rem;
+  padding: 0.4rem;
+}
+
+/*********************************************************************/
