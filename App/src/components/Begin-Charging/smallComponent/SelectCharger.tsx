@@ -1,0 +1,16 @@
+const SelectCharger = ({ items }: { items: string[] }) => {
+  return (
+    <div className="select-charger">
+      <p>Select charger:</p>
+      <select className="list-of-charger" name="list-of-charger">
+        {items.map((item, index) => (
+          <option key={index} value={index + 1}>
+            {item}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+};
+
+export default SelectCharger;

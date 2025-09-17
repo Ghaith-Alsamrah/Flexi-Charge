@@ -1,6 +1,6 @@
 import "./App.css";
 import Overlay from "./components/Overlay/Overlay";
-import BeginChargingContent from "./components/Begin-Chargin-Content";
+import BeginChargingContent from "./components/Begin-Charging/Begin-Chargin-Content";
 
 function App() {
   const logo = (

@@ -1,5 +1,9 @@
-import Button from "./UI/Button";
-import StationHolder from "./UI/StationHolder";
+import Button from "./smallComponent/Button";
+import StationHolder from "./smallComponent/StationHolder";
+import SelectCharger from "./smallComponent/SelectCharger";
+import PaymentBox from "./smallComponent/Paymentbox";
+import "./Begin-Chargin-Content.css";
+
 const items = ["5160-01", "5160-2", "5160-3"]; // your array
 
 const BeginChargingContent = () => {
@@ -17,29 +21,17 @@ const BeginChargingContent = () => {
       </StationHolder>
       <hr className="underline" />
 
-      <div className="select-charger">
-        <p>Select charger:</p>
-        <select className="list-of-charger" name="list-of-charger">
-          {items.map((item, index) => (
-            <option key={index} value={index + 1}>
-              {item}
-            </option>
-          ))}
-        </select>
-      </div>
+      <SelectCharger items={items}></SelectCharger>
 
       <hr className="underline" />
 
-      <h5>Payment</h5>
-
-      <div className="button-container-row">
-        <Button className="button-card">Card</Button>
-        <Button className="button-card">Invoice</Button>
-      </div>
+      <PaymentBox></PaymentBox>
+      
       <hr className="underline" />
 
       <div className="button-container-col">
         <Button className="connect-button">Connect</Button>
+
         <div className="book-button-container">
           <Button className="book-button">Book Charger</Button>
           <Button
