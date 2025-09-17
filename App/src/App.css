@@ -46,7 +46,152 @@
   border-radius: 34px;
   background: #fffefc;
   padding: 1rem;
+  width: 17rem;
+  height: 25rem;
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+.title {
+  text-decoration: underline;
+}
+
+
+/*station information space*/
+.station-placeholder {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  height: 4rem;
+  width: 16rem;
+  padding: 0 1rem;
+}
+
+.station-id {
+  background-color: #335b35;
+  display: flex;
+  align-items: center;
+  height: 1.8rem;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  padding: 0.2rem 1rem;
+  border-radius: 0.6rem;
+  color: white;
+}
+
+.station-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 0.9rem;
+}
+
+.station-info p {
+  margin: 0.1rem 0;
+}
+
+
+/*the under line // it is not really done*/
+.underline {
+  border: none;
+  height: 0.1rem;
+  background-color: #244826;
+  border: solid 0.1rem;
+  border-color: #244826;
+}
+
+/*the area that contains select charger in begin charging*/
+.select-charger {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  height: 2rem;
+}
+.list-of-charger {
+  border-radius: 0.5rem;
+  height: 1.7rem;
+  width: 6rem;
+  font-size: 1rem;
+  text-align: center;
+}
+.select-charger p {
+  font-size: 1.3rem;
+  font-family: Inter;
+  padding: 0.7rem 0.5rem 0 0.5rem;
+}
+
+/*the Button container as raw flexbox*/
+.button-container-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.button-card {
+  font-family: Inter;
+  height: 2rem;
+  width: 7rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #c0d9b8;
+  border-radius: 0.6rem;
+  color: #000;
+}
+
+
+/*the connect and the book charger buttons*/
+.button-container-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start;
+  gap: 0.2rem;
+  padding-left: 0.6rem;
+}
+
+.connect-button {
+  background-color: #668960;
+  border-radius: 0.6rem;
+  color: white;
+  font-family: Inter;
+  height: 2rem;
+  width: 15rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.book-button-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+
+.book-button {
+  background-color: #668960;
+  border-radius: 0.6rem;
+  color: white;
+  font-family: Inter;
+  height: 2rem;
+  width: 13rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+/* the help button */
+.help-button {
+  background-color: transparent;
+  border: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-left: 0.1rem;
+}
+
+.help-button i {
+  font-size: 1.9rem;
 }
