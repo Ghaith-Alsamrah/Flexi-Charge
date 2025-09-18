@@ -3,30 +3,51 @@ import StationHolder from "./smallComponent/StationHolder";
 import SelectCharger from "./smallComponent/SelectCharger";
 import PaymentBox from "./smallComponent/Paymentbox";
 import "./Begin-Chargin-Content.css";
+import { useEffect, useState } from "react";
+import type { ChargingStationsResponse } from "./httpRequest/types";
 
+const API_URL =
+  "https://ahmad-alhindy.github.io/mockapi/charging_stations.json";
 const items = ["5160-01", "5160-2", "5160-3"]; // your array
 
 const BeginChargingContent = () => {
+  const [stations, setStations] = useState<ChargingStationsResponse | null>(
+    null
+  );
+
+  const station = stations?.chargingStations[1];
+  const availableCount =
+    station?.chargers.filter((c) => c.status === "available").length || 0;
+
+  useEffect(() => {
+    fetch(API_URL)
+      .then((res) => res.json())
+      .then((data: ChargingStationsResponse) => setStations(data))
+      .catch((err) => console.error("Failed to fetch stations:", err));
+  }, []);
+
+  console.log(stations);
+
   return (
     <>
       <h5 className="title"> Begin Charging</h5>
 
       <StationHolder className="station-placeholder">
-        <p className="station-id">5160</p>
+        <p className="station-id">{stations?.chargingStations[1].stationId}</p>
         <div className="station-info">
-          <p>Jönköping Entré B </p>
-          <p>3 available chargers</p>
+          <p>{stations?.chargingStations[1].address}</p>
+          <p>{availableCount} available chargers</p>
           <p>Price: 3kr/kWh</p>
         </div>
       </StationHolder>
       <hr className="underline" />
 
-      <SelectCharger items={items}></SelectCharger>
+      <SelectCharger items={stations?.chargingStations[1].chargers || []} />
 
       <hr className="underline" />
 
       <PaymentBox></PaymentBox>
-      
+
       <hr className="underline" />
 
       <div className="button-container-col">
