@@ -64,7 +64,7 @@ const BeginChargingContent = () => {
           className={loggedIn ? "card-button" : "card-button disabled-black"}
           text={"Invoice"}
           onClick={() => {
-            console.log("I am clicked");
+            userIsReady();
           }}
           style="primary"
           disabled={!loggedIn}
@@ -97,7 +97,7 @@ const BeginChargingContent = () => {
             <i className="bx bx-info-circle"></i>
           </p>
         </div>
-        <div className="mb-2 normalText warning">Login required for reservation</div>
+        <div className="mb-2 normalText warning" style={{ display: loggedIn ? 'none' : 'block' }} >Login required for reservation</div>
       </div>
     </>
   );
