@@ -124,3 +124,172 @@
 }
 
 /*********************************************************************/
+/***************Begin Charging Style******************************************************/
+.title {
+  text-decoration: underline;
+}
+
+/*station information space*/
+.station-placeholder {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  height: 4rem;
+  width: 16rem;
+  padding: 0 1rem;
+}
+
+.station-id {
+  background-color: var(--green1);
+  display: flex;
+  align-items: center;
+  height: 1.8rem;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  padding: 0.2rem 1rem;
+  border-radius: 0.6rem;
+  color: white;
+}
+
+.station-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 0.9rem;
+  color: var(--green1);
+}
+
+.station-info p {
+  margin: 0.1rem 0;
+}
+
+/*the under line // it is not really done*/
+.underline {
+color: var(--green2);
+}
+
+/*the area that contains select charger in begin charging*/
+.select-charger {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  height: 2rem;
+}
+
+.select-charger p {
+  font-size: 1rem;
+  padding: 0.7rem 0.5rem 0 0.5rem;
+}
+
+.list-of-charger {
+  border-radius: 0.5rem;
+  height: 1.7rem;
+  width: 6rem;
+  font-size: 1rem;
+  text-align: center;
+}
+
+/*the Button container as raw flexbox*/
+.button-container-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.card-button {
+  font-family: "Inter", sans-serif;
+  height: 2rem;
+  width: 7rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--green3);
+  border-radius: 0.6rem;
+  color: #000;
+}
+
+.card-button:hover {
+  border: solid 0.15rem var(--green1);
+}
+
+.disabled-black {
+  background-color: var(--green4);
+  color: #6b7280;
+}
+.card-button.disabled-black:hover {
+  border: none; 
+  cursor: default; 
+}
+/*the connect and the book charger buttons*/
+.button-container-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start;
+  gap: 0.2rem;
+  padding-left: 0.6rem;
+}
+
+.connect-button {
+  background-color: #668960;
+  border-radius: 0.6rem;
+  color: white;
+  font-family: "Inter", sans-serif;
+  height: 2rem;
+  width: 15rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.book-button-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  height: 2.5rem;
+}
+
+.book-button {
+  background-color: var(--green1);
+  border-radius: 0.6rem;
+  color: white;
+  font-family: "Inter", sans-serif;
+  height: 2rem;
+  width: 13rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.disabled {
+  background-color: var(--green4);
+  color: var(--whiteBackground);
+}
+
+.book-button.disabled:hover {
+  border: none; 
+  cursor: default;
+}
+
+
+/* the help button */
+.help-button {
+  background-color: transparent;
+  border: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.9rem 0.1rem 0 0.1rem;
+}
+
+.help-button i {
+  font-size: 1.9rem;
+}
+
+.warning{
+  font-size: var(--smText);
+  margin: -.5rem .4rem;
+  font-family: "Inter", sans-serif;
+}
