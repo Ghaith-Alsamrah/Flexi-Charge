@@ -1,5 +1,6 @@
 import "./App.css";
 import Overlay from "./components/Overlay/Overlay";
+import ChargingInProgress from "./components/ChargingCircle/ChargingCircle";
 import BeginChargingContent from "./components/Begin-Charging/Begin-Chargin-Content";
 
 function App() {
@@ -70,6 +71,7 @@ function App() {
       {logo}
       <h1>Welcome to FlexiCharge</h1>
       <Overlay show={true}>
+        {/* <ChargingInProgress /> */}
         <BeginChargingContent />
       </Overlay>
     </>

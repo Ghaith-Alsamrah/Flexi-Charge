@@ -1,19 +1,18 @@
-import Button from "./smallComponent/Button";
-import StationHolder from "./smallComponent/StationHolder";
-import SelectCharger from "./smallComponent/SelectCharger";
-import PaymentBox from "./smallComponent/Paymentbox";
-import "./Begin-Chargin-Content.css";
+import Button from "../Button/Button";
+import SelectCharger from "../SelectCharger";
 import { useEffect, useState } from "react";
 import type { ChargingStationsResponse } from "./httpRequest/types";
 
 const API_URL =
   "https://ahmad-alhindy.github.io/mockapi/charging_stations.json";
-const items = ["5160-01", "5160-2", "5160-3"]; // your array
 
 const BeginChargingContent = () => {
   const [stations, setStations] = useState<ChargingStationsResponse | null>(
     null
   );
+
+  var loggedIn = false;
+
 
   const station = stations?.chargingStations[1];
   const availableCount =
@@ -32,38 +31,68 @@ const BeginChargingContent = () => {
     <>
       <h5 className="title"> Begin Charging</h5>
 
-      <StationHolder className="station-placeholder">
+      <div className="station-placeholder">
         <p className="station-id">{stations?.chargingStations[1].stationId}</p>
         <div className="station-info">
           <p>{stations?.chargingStations[1].address}</p>
           <p>{availableCount} available chargers</p>
           <p>Price: 3kr/kWh</p>
         </div>
-      </StationHolder>
-      <hr className="underline" />
+      </div>
+      <hr className="form-divider" />
 
       <SelectCharger items={stations?.chargingStations[1].chargers || []} />
 
-      <hr className="underline" />
+      <hr className="form-divider" />
 
-      <PaymentBox></PaymentBox>
+      <h5>Payment</h5>
+      <div className="button-container-row">
+        <Button
+          className={loggedIn ? "card-button" : "card-button disabled-black"}
+          text={"Card"}
+          onClick={() => {
+            console.log("I am clicked");
+          }}
+          style="primary"
+          disabled={!loggedIn}
+        />
+        <Button
+          className={loggedIn ? "card-button" : "card-button disabled-black"}
+          text={"Invoice"}
+          onClick={() => {
+            console.log("I am clicked");
+          }}
+          style="primary"
+          disabled={!loggedIn}
+        />
+      </div>
 
-      <hr className="underline" />
+      <hr className="form-divider underline" />
 
       <div className="button-container-col">
-        <Button className="connect-button">Connect</Button>
-
+        <Button
+          className="connect-button"
+          text={"Connect"}
+          onClick={() => {
+            console.log("I am clicked");
+          }}
+          style="primary"
+        />
         <div className="book-button-container">
-          <Button className="book-button">Book Charger</Button>
           <Button
-            className="help-button"
+            className={loggedIn ? "book-button" : "book-button disabled"}
+            text={"Book Charger"}
             onClick={() => {
               console.log("I am clicked");
             }}
-          >
+            style="primary"
+            disabled={!loggedIn}
+          />
+          <p className="help-button">
             <i className="bx bx-info-circle"></i>
-          </Button>
+          </p>
         </div>
+        <p className="warning">Login required for reservation</p>
       </div>
     </>
   );
