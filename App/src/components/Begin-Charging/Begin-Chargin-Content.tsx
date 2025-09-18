@@ -10,9 +10,13 @@ const BeginChargingContent = () => {
   const [stations, setStations] = useState<ChargingStationsResponse | null>(
     null
   );
+  const [ready, setReady] = useState(false);
 
   var loggedIn = false;
 
+  function userIsReady() {
+    setReady(true);
+  }
 
   const station = stations?.chargingStations[1];
   const availableCount =
@@ -48,10 +52,10 @@ const BeginChargingContent = () => {
       <h5>Payment</h5>
       <div className="button-container-row">
         <Button
-          className={loggedIn ? "card-button" : "card-button disabled-black"}
+          className="card-button"
           text={"Card"}
           onClick={() => {
-            console.log("I am clicked");
+            userIsReady();
           }}
           style="primary"
           disabled={!loggedIn}
@@ -71,12 +75,13 @@ const BeginChargingContent = () => {
 
       <div className="button-container-col">
         <Button
-          className="connect-button"
+          className={ready ? "connect-button" : "connect-button disabled"}
           text={"Connect"}
           onClick={() => {
             console.log("I am clicked");
           }}
           style="primary"
+          disabled={!ready}
         />
         <div className="book-button-container">
           <Button
@@ -92,7 +97,7 @@ const BeginChargingContent = () => {
             <i className="bx bx-info-circle"></i>
           </p>
         </div>
-        <p className="warning">Login required for reservation</p>
+        <div className="mb-2 normalText warning">Login required for reservation</div>
       </div>
     </>
   );
