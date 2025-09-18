@@ -71,8 +71,8 @@ function App() {
       {logo}
       <h1>Welcome to FlexiCharge</h1>
       <Overlay show={true}>
-        {/* <ChargingInProgress /> */}
         <BeginChargingContent />
+        {/* <ChargingInProgress /> */}
       </Overlay>
     </>
   );
