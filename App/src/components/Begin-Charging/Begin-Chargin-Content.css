@@ -110,7 +110,7 @@
 }
 
 .connect-button {
-  background-color: var(--green1);
+  background-color: var(--green2);
   border-radius: 0.6rem;
   color: white;
   font-family: "Inter", sans-serif;
@@ -120,6 +120,8 @@
   justify-content: center;
   align-items: center;
 }
+
+
 .book-button-container {
   display: flex;
   flex-direction: row;
@@ -129,7 +131,7 @@
 }
 
 .book-button {
-  background-color: var(--green1);
+  background-color: var(--green2);
   border-radius: 0.6rem;
   color: white;
   font-family: "Inter", sans-serif;
@@ -141,7 +143,7 @@
 }
 
 .disabled {
-  background-color: var(--green4);
+  background-color: var(--green2);
   color: var(--whiteBackground);
 }
 
