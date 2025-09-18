@@ -1,6 +1,7 @@
 import "./App.css";
 import Overlay from "./components/Overlay/Overlay";
-import ChargingInProgress from "./components/ChargingCircle/ChargingCircle";
+
+import CardPayment from "./components/CardPayment/CardPayment";
 
 function App() {
   const logo = (
@@ -70,7 +71,7 @@ function App() {
       {logo}
       <h1>Welcome to FlexiCharge</h1>
       <Overlay show={true}>
-        <ChargingInProgress />
+        <CardPayment />
       </Overlay>
     </>
   );
