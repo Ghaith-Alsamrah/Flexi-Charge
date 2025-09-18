@@ -8,16 +8,18 @@ interface ButtonProps {
   disabled?: boolean; 
 }
 
-const button = (props: ButtonProps) => {
+const button = (props: ButtonProps, ...rest: React.HTMLAttributes<HTMLDivElement>[]) => {
   return (
     <div
       className={`button ${props.style} buttonText ${props.className}`}
-      onClick={props.disabled ? undefined : props.onClick}
-      aria-disabled={props.disabled} 
+      onClick={props.onClick}
+      {...rest}
     >
       {props.text}
     </div>
   );
 };
+
+
 
 export default button;

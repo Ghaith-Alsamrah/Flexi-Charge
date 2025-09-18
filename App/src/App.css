@@ -233,7 +233,7 @@ color: var(--green2);
 }
 
 .connect-button {
-  background-color: #668960;
+  background-color: var(--green1);
   border-radius: 0.6rem;
   color: white;
   font-family: "Inter", sans-serif;

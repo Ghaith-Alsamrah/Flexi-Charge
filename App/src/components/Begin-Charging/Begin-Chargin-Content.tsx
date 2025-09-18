@@ -12,7 +12,7 @@ const BeginChargingContent = () => {
   );
   const [ready, setReady] = useState(false);
 
-  var loggedIn = false;
+  var loggedIn = true;
 
   function userIsReady() {
     setReady(true);
@@ -85,7 +85,7 @@ const BeginChargingContent = () => {
         />
         <div className="book-button-container">
           <Button
-            className={loggedIn ? "book-button" : "book-button disabled"}
+            className={loggedIn&&ready ? "book-button" : "book-button disabled"}
             text={"Book Charger"}
             onClick={() => {
               console.log("I am clicked");
