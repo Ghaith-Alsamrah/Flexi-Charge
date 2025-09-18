@@ -24,7 +24,7 @@ const Overlay: React.FC<OverlayProps> = ({ show, children }) => {
       }}
     >
       <div className="modal-dialog modal-dialog-centered">
-        <div className="overlay-style">
+        <div className="overlay-style" style={{ pointerEvents: "auto" }}>
           <div>{children}</div>
         </div>
       </div>
