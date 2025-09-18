@@ -145,6 +145,7 @@
 .disabled {
   background-color: var(--green2);
   color: var(--whiteBackground);
+  opacity: 0.67;
 }
 
 .book-button.disabled:hover {
