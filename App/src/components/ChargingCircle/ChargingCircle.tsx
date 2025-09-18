@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import mapPin from "../../graphics/SmallMapPin.tsx";
 import Button from "../Button/Button.tsx";
+import Overlay from "../Overlay/Overlay.tsx";
 
 interface ChargingCircleProps {
   progress: number;
@@ -65,57 +66,56 @@ const ChargingInProgress = () => {
   }, [progress]);
 
   return (
-    <div
-      style={{ fontWeight: "bold", color: "#244826" }}
-      className="text-center"
-    >
-      <div className="normalText">
-        {Charging ? "Charging In Progress" : "Charging Stopped"}
-      </div>
-      {/**************** The div that contains the circle *************/}
-      <div className="position-relative d-flex justify-content-center align-items-center">
-        <SvgProgressCircle progress={progress} />
-        <span
-          className="position-absolute top-50 start-50 translate-middle"
-          style={{ fontSize: "2rem", fontWeight: "500", color: "#668960" }}
-        >
-          {progress}%
-        </span>
-      </div>
-      {/************************************/}
-
-      <div className="boldGreenText pb-3">
-        {Charging
-          ? "1hr 21min until full"
-          : progress === 100
-          ? "Fully Charged"
-          : "Charging Stopped"}
-      </div>
-      <div className="normalText">5.72kWh at 3kWh</div>
-      <div className="normalText pb-3">
-        {mapPin()} Asecs Entré B , Jönköping
-      </div>
-
-      {/**************** invoice *************/}
+    <Overlay show={true}>
       <div
-        className="p-1 mb-2 rounded-3"
-        style={{
-          background: "var(--green3)",
-          display: Charging ? "none" : "block",
-        }}
+        style={{ fontWeight: "bold", color: "#244826" }}
+        className="text-center"
       >
-        <div className="normalText">You have been Charged</div>
-        <div>145 kr</div>
-        <div className="normalText">on your monthly invoice</div>
+        <div className="normalText">
+          {Charging ? "Charging In Progress" : "Charging Stopped"}
+        </div>
+        {/**************** The div that contains the circle *************/}
+        <div className="position-relative d-flex justify-content-center align-items-center">
+          <SvgProgressCircle progress={progress} />
+          <span
+            className="position-absolute top-50 start-50 translate-middle"
+            style={{ fontSize: "2rem", fontWeight: "500", color: "#668960" }}
+          >
+            {progress}%
+          </span>
+        </div>
+        {/************************************/}
+        <div className="boldGreenText pb-3">
+          {Charging
+            ? "1hr 21min until full"
+            : progress === 100
+            ? "Fully Charged"
+            : "Charging Stopped"}
+        </div>
+        <div className="normalText">5.72kWh at 3kWh</div>
+        <div className="normalText pb-3">
+          {mapPin()} Asecs Entré B , Jönköping
+        </div>
+        {/**************** invoice *************/}
+        <div
+          className="p-1 mb-2 rounded-3"
+          style={{
+            background: "var(--green3)",
+            display: Charging ? "none" : "block",
+          }}
+        >
+          <div className="normalText">You have been Charged</div>
+          <div>145 kr</div>
+          <div className="normalText">on your monthly invoice</div>
+        </div>
+        {/************************************/}
+        <Button
+          text={Charging ? "Stop Charging" : "Close"}
+          onClick={() => setCharging(false)}
+          style={Charging ? "danger" : "primary"}
+        />
       </div>
-
-      {/************************************/}
-      <Button
-        text={Charging ? "Stop Charging" : "Close"}
-        onClick={() => setCharging(false)}
-        style={Charging ? "danger" : "primary"}
-      />
-    </div>
+    </Overlay>
   );
 };
 
