@@ -15,6 +15,10 @@ const BeginChargingContent = () => {
     null
   );
   const [ready, setReady] = useState(false);
+  const [selectedCharger, setSelectedCharger] = useState<string | null>(null);
+  const [selectedPayment, setSelectedPayment] = useState<
+    "card" | "invoice" | null
+  >(null);
 
   var loggedIn = true;
 
@@ -51,25 +55,35 @@ const BeginChargingContent = () => {
       </div>
       <hr className="form-divider" />
 
-      <SelectCharger items={stations?.chargingStations[1].chargers || []} />
+      <SelectCharger
+        items={stations?.chargingStations[1].chargers || []}
+        id={String(stations?.chargingStations[1].stationId)}
+        onSelect={(chargerId: string) => setSelectedCharger(chargerId)}
+      />
 
       <hr className="form-divider" />
 
       <h5>Payment</h5>
       <div className="button-container-row">
         <Button
-          className="card-button"
+          className={`card-button ${
+            selectedPayment === "card" ? "active" : ""
+          }`}
           text={"Card"}
           onClick={() => {
+            setSelectedPayment("card");
             userIsReady();
           }}
           style="primary"
           disabled={!loggedIn}
         />
         <Button
-          className={loggedIn ? "card-button" : "card-button disabled-black"}
+          className={`card-button ${
+            selectedPayment === "invoice" ? "active" : ""
+          }`}
           text={"Invoice"}
           onClick={() => {
+            setSelectedPayment("invoice");
             userIsReady();
           }}
           style="primary"
@@ -81,7 +95,11 @@ const BeginChargingContent = () => {
 
       <div className="button-container-col">
         <Button
-          className={ready ? "connect-button" : "connect-button disabled"}
+          className={
+            ready && selectedCharger
+              ? "connect-button"
+              : "connect-button disabled"
+          }
           text={"Connect"}
           onClick={() => {
             if (ready) {
@@ -89,23 +107,29 @@ const BeginChargingContent = () => {
             }
           }}
           style="primary"
-          disabled={!ready}
+          disabled={!ready || !selectedCharger}
         />
         <div className="book-button-container">
           <Button
             className={
-              loggedIn && ready ? "book-button" : "book-button disabled"
+              loggedIn && ready && selectedCharger
+                ? "book-button"
+                : "book-button disabled"
             }
             text={"Book Charger"}
             onClick={() => {
               console.log("I am clicked");
             }}
             style="primary"
-            disabled={!loggedIn}
+            disabled={!loggedIn || !selectedCharger}
           />
-          <p className="help-button">
+          <div className="help-button">
             <i className="bx bx-info-circle"></i>
-          </p>
+            <div className="tooltip">
+              You have 60 seconds to connect to the charger after you reserved
+              it
+            </div>
+          </div>
         </div>
         <div
           className="mb-2 normalText warning"

@@ -95,6 +95,10 @@
   border: none;
   cursor: default;
 }
+
+.card-button.active {
+  border: solid 0.15rem var(--green1);
+}
 /*the connect and the book charger buttons*/
 .button-container-col {
   display: flex;
@@ -153,11 +157,36 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 0.9rem 0.1rem 0 0.1rem;
+  padding: 0rem 0.1rem 0 0.3rem;
+  position: relative;
 }
 
 .help-button i {
   font-size: 1.9rem;
+}
+
+.help-button .tooltip {
+  visibility: hidden;
+  width: 220px;
+  background-color: white;
+  color: black;
+  text-align: left;
+  border: 1px solid var(--green3);
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  font-size: 0.9rem;
+  position: absolute;
+  left: 110%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10000;
+  box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Show tooltip on hover */
+.help-button:hover .tooltip {
+  visibility: visible;
+  opacity: 1;
 }
 
 .warning {

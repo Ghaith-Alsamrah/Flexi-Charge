@@ -3,7 +3,22 @@ interface Charger {
   status: string;
 }
 
-const SelectCharger = ({ items }: { items: Charger[] }) => {
+const SelectCharger = ({
+  items,
+  id,
+  onSelect,
+}: {
+  items: Charger[];
+  id: string;
+  onSelect: (chargerId: string) => void;
+}) => {
+    const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const selectedIndex = Number(e.target.value) - 1;
+    const selectedCharger = items[selectedIndex];
+    if (selectedCharger && selectedCharger.status === "available") {
+      onSelect(selectedCharger.chargerId);
+    }
+  };
   return (
     <div className="select-charger">
       <p>Select charger:</p>
@@ -11,10 +26,17 @@ const SelectCharger = ({ items }: { items: Charger[] }) => {
         className="list-of-charger normalText2"
         name="list-of-charger"
         style={{ background: "var(--whiteBackground)" }}
+        defaultValue={""}
+        onChange={handleChange}
       >
+        <option value="" disabled hidden></option>
         {items.map((item, index) => (
-          <option key={index} value={index + 1}>
-            {item.chargerId} - ({item.status})
+          <option
+            key={index}
+            value={index + 1}
+            disabled={item.status !== "available"}
+          >
+            {id} {item.chargerId}-({item.status})
           </option>
         ))}
       </select>
