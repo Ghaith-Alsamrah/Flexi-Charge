@@ -14,18 +14,19 @@ const Overlay: React.FC<OverlayProps> = ({ show, children }) => {
       className="modal show d-block"
       tabIndex={-1}
       style={{
-        backgroundColor: "rgba(0,0,0,0.5)",
+        backgroundColor: "rgba(255, 255, 255, 0.9)",
         position: "fixed",
         top: 0,
         left: 0,
-        width: "100vw",
-        height: "100vh",
-        zIndex: 1050,
+        alignItems: "center",
       }}
     >
-      <div className="modal-dialog modal-dialog-centered">
+      <div
+        className="modal-dialog"
+        style={{ maxWidth: "18rem", marginTop: "10rem" }}
+      >
         <div className="overlay-style" style={{ pointerEvents: "auto" }}>
-          <div>{children}</div>
+          <div tabIndex={1000}>{children}</div>
         </div>
       </div>
     </div>
