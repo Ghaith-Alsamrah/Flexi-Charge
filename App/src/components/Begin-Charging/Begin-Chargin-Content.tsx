@@ -36,9 +36,6 @@ const BeginChargingContent = () => {
   const ready =
     userHasSelected.selectedCharger !== null &&
     userHasSelected.selectedPayment !== null;
-
-  const invoiceButtonState = !loggedIn;
-
   useEffect(() => {
     fetch(API_URL)
       .then((res) => res.json())
