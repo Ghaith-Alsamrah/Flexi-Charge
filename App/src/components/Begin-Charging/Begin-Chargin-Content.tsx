@@ -14,23 +14,30 @@ const BeginChargingContent = () => {
   const [stations, setStations] = useState<ChargingStationsResponse | null>(
     null
   );
-  const [ready, setReady] = useState(false);
-  const [selectedCharger, setSelectedCharger] = useState<string | null>(null);
-  const [selectedPayment, setSelectedPayment] = useState<
-    "card" | "invoice" | null
-  >(null);
+  const [userHasSelected, setUserHasSelected] = useState({
+    selectedCharger: null as string | null,
+    selectedPayment: null as "card" | "invoice" | null,
+  });
 
-  var loggedIn = true;
-
-  function userIsReady() {
-    setReady(true);
+  function setSelectedCharger(chargerId: string) {
+    setUserHasSelected((prev) => ({ ...prev, selectedCharger: chargerId }));
   }
 
-  const navigate = useNavigate();
+  function setSelectedPayment(paymentMethod: "card" | "invoice") {
+    setUserHasSelected((prev) => ({ ...prev, selectedPayment: paymentMethod }));
+  }
 
+  var loggedIn = false;
+  const navigate = useNavigate();
   const station = stations?.chargingStations[1];
   const availableCount =
     station?.chargers.filter((c) => c.status === "available").length || 0;
+
+  const ready =
+    userHasSelected.selectedCharger !== null &&
+    userHasSelected.selectedPayment !== null;
+
+  const invoiceButtonState = !loggedIn;
 
   useEffect(() => {
     fetch(API_URL)
@@ -67,24 +74,25 @@ const BeginChargingContent = () => {
       <div className="button-container-row">
         <Button
           className={`card-button ${
-            selectedPayment === "card" ? "active" : ""
+            userHasSelected.selectedPayment === "card" ? "active" : ""
           }`}
           text={"Card"}
           onClick={() => {
             setSelectedPayment("card");
-            userIsReady();
           }}
           style="primary"
-          disabled={!loggedIn}
         />
         <Button
-          className={`card-button ${
-            selectedPayment === "invoice" ? "active" : ""
+          className={`card-button   ${
+            !loggedIn
+              ? "disabled-black"
+              : userHasSelected.selectedPayment === "invoice"
+              ? "active"
+              : ""
           }`}
           text={"Invoice"}
           onClick={() => {
             setSelectedPayment("invoice");
-            userIsReady();
           }}
           style="primary"
           disabled={!loggedIn}
@@ -95,11 +103,7 @@ const BeginChargingContent = () => {
 
       <div className="button-container-col">
         <Button
-          className={
-            ready && selectedCharger
-              ? "connect-button"
-              : "connect-button disabled"
-          }
+          className={ready ? "connect-button" : "connect-button disabled"}
           text={"Connect"}
           onClick={() => {
             if (ready) {
@@ -107,21 +111,19 @@ const BeginChargingContent = () => {
             }
           }}
           style="primary"
-          disabled={!ready || !selectedCharger}
+          disabled={!ready}
         />
         <div className="book-button-container">
           <Button
             className={
-              loggedIn && ready && selectedCharger
-                ? "book-button"
-                : "book-button disabled"
+              loggedIn && ready ? "book-button" : "book-button disabled"
             }
             text={"Book Charger"}
             onClick={() => {
               console.log("I am clicked");
             }}
             style="primary"
-            disabled={!loggedIn || !selectedCharger}
+            disabled={!loggedIn}
           />
           <div className="help-button">
             <i className="bx bx-info-circle"></i>

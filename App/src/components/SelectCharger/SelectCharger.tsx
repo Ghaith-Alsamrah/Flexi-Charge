@@ -17,7 +17,7 @@ const SelectCharger = ({
     const selectedCharger = items[selectedIndex];
     if (selectedCharger && selectedCharger.status === "available") {
       onSelect(selectedCharger.chargerId);
-    }
+    } 
   };
   return (
     <div className="select-charger">
