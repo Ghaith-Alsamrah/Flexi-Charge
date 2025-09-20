@@ -47,6 +47,7 @@ const ChargingInProgress = () => {
 
   const [progress, setProgress] = useState(carBatteryLevel);
   const [Charging, setCharging] = useState(true);
+  const [show, setShow] = useState(true);
 
   const startCharging = () => {
     if (progress < 100) {
@@ -66,7 +67,7 @@ const ChargingInProgress = () => {
   }, [progress]);
 
   return (
-    <Overlay show={true}>
+    <Overlay show={show}>
       <div
         style={{ fontWeight: "bold", color: "#244826" }}
         className="text-center"
@@ -111,7 +112,7 @@ const ChargingInProgress = () => {
         {/************************************/}
         <Button
           text={Charging ? "Stop Charging" : "Close"}
-          onClick={() => setCharging(false)}
+          onClick={Charging ? () => setCharging(false) : () => setShow(false)}
           style={Charging ? "danger" : "primary"}
         />
       </div>
