@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import mapPin from "../../graphics/SmallMapPin.tsx";
-import Button from "../Button/Button.tsx";
-import Overlay from "../Overlay/Overlay.tsx";
+import mapPin from "../../graphics/SmallMapPin";
+import Button from "../Button/Button";
+import Overlay from "../Overlay/Overlay";
 
 interface ChargingCircleProps {
   progress: number;
@@ -25,18 +25,18 @@ const SvgProgressCircle = (props: ChargingCircleProps) => {
         cy="100"
         fill="transparent"
         stroke="#e0e0e0"
-        stroke-width="16px"
+        strokeWidth="16px"
       ></circle>
       <circle
         r="90"
         cx="100"
         cy="100"
         stroke="#244826"
-        stroke-width="16px"
-        stroke-linecap="round"
-        stroke-dashoffset={offset}
+        strokeWidth="16px"
+        strokeLinecap="round"
+        strokeDashoffset={offset}
         fill="transparent"
-        stroke-dasharray={`${circumference}px`}
+        strokeDasharray={`${circumference}px`}
       ></circle>
     </svg>
   );

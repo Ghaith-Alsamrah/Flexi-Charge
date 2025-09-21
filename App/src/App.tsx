@@ -1,7 +1,7 @@
 import "./App.css";
 import BeginChargingContent from "./components/Begin-Charging/Begin-Chargin-Content.tsx";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import ChargingInProgress from "./components/ChargingCircle/ChargingCircle.tsx";
+import ChargingInProgress from "./components/ChargingInProgress/ChargingInProgress.tsx";
 import logo from "./assets/logo.tsx";
 
 function App() {
