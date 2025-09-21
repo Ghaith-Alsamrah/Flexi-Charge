@@ -6,7 +6,7 @@
   ],
   "scripts": {
     "run_tests:once": "vitest run --passWithNoTests",
-    "dev": "npm run dev -w App",
+    "dev": "npm run run_tests:once && run dev -w App",
     "dev_without_tests": "npm run dev -w App",
     "test": "vitest run",
     "build": "npm run build -w App"
