@@ -1,41 +1,49 @@
-import Button from "../Button/Button";
-import SelectCharger from "../SelectCharger/SelectCharger.tsx";
-import { useEffect, useState } from "react";
-import type { ChargingStationsResponse } from "../Typs.tsx";
-import "./Begin-Chargin-Content.css";
-import Overlay from "../Overlay/Overlay.tsx";
+import Button from "../Button/Button"; // Import reusable Button component
+import SelectCharger from "../SelectCharger/SelectCharger.tsx"; // Import charger selection component
+import { useEffect, useState } from "react"; // React hooks for state and side effects
+import type { ChargingStationsResponse } from "../Typs.tsx"; // Type definition for API response
+import "./Begin-Chargin-Content.css"; // Import component CSS
+import Overlay from "../Overlay/Overlay.tsx"; // Overlay component for modal-like UI
 
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom"; // Hook to programmatically navigate between routes
 
 const API_URL =
-  "https://ahmad-alhindy.github.io/mockapi/charging_stations.json";
+  "https://ahmad-alhindy.github.io/mockapi/charging_stations.json"; // API endpoint for fetching charging stations
 
 const BeginChargingContent = () => {
+  // State for storing charging stations data
   const [stations, setStations] = useState<ChargingStationsResponse | null>(
     null
   );
+
+  // State to track what the user has selected (charger & payment method)
   const [userHasSelected, setUserHasSelected] = useState({
     selectedCharger: null as string | null,
     selectedPayment: null as "card" | "invoice" | null,
   });
 
+  // Function to set the selected charger
   function setSelectedCharger(chargerId: string) {
     setUserHasSelected((prev) => ({ ...prev, selectedCharger: chargerId }));
   }
 
+  // Function to set the selected payment method
   function setSelectedPayment(paymentMethod: "card" | "invoice") {
     setUserHasSelected((prev) => ({ ...prev, selectedPayment: paymentMethod }));
   }
 
-  var loggedIn = false;
-  const navigate = useNavigate();
-  const station = stations?.chargingStations[1];
+  var loggedIn = false; // Placeholder for login state
+  const navigate = useNavigate(); // Initialize navigate function for routing
+  const station = stations?.chargingStations[1]; // Pick the second station from the list
   const availableCount =
-    station?.chargers.filter((c) => c.status === "available").length || 0;
+    station?.chargers.filter((c) => c.status === "available").length || 0; // Count available chargers
 
+  // Boolean to check if the user has completed selections
   const ready =
     userHasSelected.selectedCharger !== null &&
     userHasSelected.selectedPayment !== null;
+
+  // Fetch charging stations from API on component mount
   useEffect(() => {
     fetch(API_URL)
       .then((res) => res.json())
@@ -43,10 +51,10 @@ const BeginChargingContent = () => {
       .catch((err) => console.error("Failed to fetch stations:", err));
   }, []);
 
-  console.log(stations);
+  console.log(stations); // Debug: log stations data
 
   return (
-    <Overlay show={true}>
+    <Overlay show={true}> {/* Wrap content in an Overlay modal */}
       <h5 className="normalText text-decoration-underline"> Begin Charging</h5>
 
       <div className="station-placeholder">
@@ -59,6 +67,7 @@ const BeginChargingContent = () => {
       </div>
       <hr className="form-divider" />
 
+      {/* Select charger component */}
       <SelectCharger
         items={stations?.chargingStations[1].chargers || []}
         id={String(stations?.chargingStations[1].stationId)}
@@ -69,6 +78,7 @@ const BeginChargingContent = () => {
 
       <h5>Payment</h5>
       <div className="button-container-row">
+        {/* Card payment button */}
         <Button
           className={`card-button ${
             userHasSelected.selectedPayment === "card" ? "active" : ""
@@ -79,6 +89,7 @@ const BeginChargingContent = () => {
           }}
           style="primary"
         />
+        {/* Invoice payment button */}
         <Button
           className={`card-button   ${
             !loggedIn
@@ -99,18 +110,20 @@ const BeginChargingContent = () => {
       <hr className="form-divider underline" />
 
       <div className="button-container-col">
+        {/* Connect button */}
         <Button
           className={ready ? "connect-button" : "connect-button disabled"}
           text={"Connect"}
           onClick={() => {
             if (ready) {
-              navigate("/charging");
+              navigate("/charging"); // Navigate to charging page
             }
           }}
           style="primary"
           disabled={!ready}
         />
         <div className="book-button-container">
+          {/* Book charger button */}
           <Button
             className={
               loggedIn && ready ? "book-button" : "book-button disabled"
@@ -130,6 +143,7 @@ const BeginChargingContent = () => {
             </div>
           </div>
         </div>
+        {/* Warning message for login */}
         <div
           className="mb-2 normalText warning"
           style={{ display: loggedIn ? "none" : "block" }}
@@ -141,4 +155,4 @@ const BeginChargingContent = () => {
   );
 };
 
-export default BeginChargingContent;
+export default BeginChargingContent; // Export component
