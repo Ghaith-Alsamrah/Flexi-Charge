@@ -2,7 +2,7 @@ import Button from "../Button/Button"; // Import reusable Button component
 import SelectCharger from "../SelectCharger/SelectCharger.tsx"; // Import charger selection component
 import { useEffect, useState } from "react"; // React hooks for state and side effects
 import type { ChargingStationsResponse } from "../Typs.tsx"; // Type definition for API response
-import "./Begin-Chargin-Content.css"; // Import component CSS
+import "./Begin-Charging-Content.css"; // Import component CSS
 import Overlay from "../Overlay/Overlay.tsx"; // Overlay component for modal-like UI
 
 import { useNavigate } from "react-router-dom"; // Hook to programmatically navigate between routes
@@ -54,9 +54,10 @@ const BeginChargingContent = () => {
   console.log(stations); // Debug: log stations data
 
   return (
-    <Overlay show={true}> {/* Wrap content in an Overlay modal */}
+    <Overlay show={true}>
+      {" "}
+      {/* Wrap content in an Overlay modal */}
       <h5 className="normalText text-decoration-underline"> Begin Charging</h5>
-
       <div className="station-placeholder">
         <p className="station-id">{stations?.chargingStations[1].stationId}</p>
         <div className="station-info">
@@ -66,16 +67,13 @@ const BeginChargingContent = () => {
         </div>
       </div>
       <hr className="form-divider" />
-
       {/* Select charger component */}
       <SelectCharger
         items={stations?.chargingStations[1].chargers || []}
         id={String(stations?.chargingStations[1].stationId)}
         onSelect={(chargerId: string) => setSelectedCharger(chargerId)}
       />
-
       <hr className="form-divider" />
-
       <h5>Payment</h5>
       <div className="button-container-row">
         {/* Card payment button */}
@@ -106,9 +104,7 @@ const BeginChargingContent = () => {
           disabled={!loggedIn}
         />
       </div>
-
       <hr className="form-divider underline" />
-
       <div className="button-container-col">
         {/* Connect button */}
         <Button
