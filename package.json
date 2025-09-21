@@ -1,0 +1,23 @@
+{
+  "name": "workspace-root",
+  "private": true,
+  "workspaces": [
+    "App"
+  ],
+  "scripts": {
+    "run_tests:once": "vitest run --passWithNoTests",
+    "dev": "npm run run_tests:once && run dev -w App",
+    "dev_without_tests": "npm run dev -w App",
+    "test": "vitest run",
+    "build": "npm run build -w App"
+  },
+  "devDependencies": {
+    "express": "5.1.0",
+    "supertest": "7.1.4",
+    "@types/express": "^5.0.3",
+    "@vitest/ui": "^2.0.0",
+    "@types/supertest": "^6.0.3",
+    "typescript": "^5.5.0",
+    "vitest": "^2.1.9"
+  }
+}
