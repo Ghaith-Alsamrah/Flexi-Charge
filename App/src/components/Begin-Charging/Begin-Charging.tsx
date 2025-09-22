@@ -2,8 +2,8 @@ import Button from "../Button/Button"; // Import reusable Button component
 import SelectCharger from "../SelectCharger/SelectCharger"; // Import charger selection component
 import { useEffect, useState } from "react"; // React hooks for state and side effects
 import type { ChargingStationsResponse } from "../Typs"; // Type definition for API response
-import "./Begin-Charging.css"; // Import component CSS
 import Overlay from "../Overlay/Overlay"; // Overlay component for modal-like UI
+import "./Begin-Charging.css"; // Import component CSS
 
 import { useNavigate } from "react-router-dom"; // Hook to programmatically navigate between routes
 
