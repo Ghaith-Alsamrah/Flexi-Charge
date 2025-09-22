@@ -122,6 +122,9 @@
   align-items: center;
 }
 
+.disappear {
+  display: none;
+}
 .book-button-container {
   display: flex;
   flex-direction: row;

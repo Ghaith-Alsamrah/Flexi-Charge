@@ -1,6 +1,6 @@
 import Button from "../Button/Button"; // Import reusable Button component
 import SelectCharger from "../SelectCharger/SelectCharger"; // Import charger selection component
-import { useEffect, useState } from "react"; // React hooks for state and side effects
+import {useEffect, useState } from "react"; // React hooks for state and side effects
 import type { ChargingStationsResponse } from "../Typs"; // Type definition for API response
 import Overlay from "../Overlay/Overlay"; // Overlay component for modal-like UI
 import "./Begin-Charging.css"; // Import component CSS
@@ -20,6 +20,7 @@ const BeginChargingContent = () => {
   const [userHasSelected, setUserHasSelected] = useState({
     selectedCharger: null as string | null,
     selectedPayment: null as "card" | "invoice" | null,
+    selectedBook: false,
   });
 
   // Function to set the selected charger
@@ -32,7 +33,15 @@ const BeginChargingContent = () => {
     setUserHasSelected((prev) => ({ ...prev, selectedPayment: paymentMethod }));
   }
 
-  var loggedIn = false; // Placeholder for login state
+  // function to set the book button state
+  function setSelectedBook(book: boolean) {
+    setUserHasSelected((prev) => ({
+      ...prev,
+      selectedBook: book,
+    }));
+  }
+
+  var loggedIn = true; // Placeholder for login state
 
   const navigate = useNavigate(); // Initialize navigate function for routing
 
@@ -67,14 +76,14 @@ const BeginChargingContent = () => {
           <p>Price: 3kr/kWh</p>
         </div>
       </div>
-      <hr className="form-divider" />
+      <hr className="form-divider underline" />
       {/* Select charger component */}
       <SelectCharger
         items={stations?.chargingStations[1].chargers || []}
         id={String(stations?.chargingStations[1].stationId)}
         onSelect={(chargerId: string) => setSelectedCharger(chargerId)}
       />
-      <hr className="form-divider" />
+      <hr className="form-divider underline" />
       <h5>Payment</h5>
       <div className="button-container-row">
         {/* Card payment button */}
@@ -109,7 +118,13 @@ const BeginChargingContent = () => {
       <div className="button-container-col">
         {/* Connect button */}
         <Button
-          className={ready ? "connect-button" : "connect-button disabled"}
+          className={
+            userHasSelected.selectedBook
+              ? "connect-button disappear"
+              : ready
+              ? "connect-button"
+              : "connect-button disabled"
+          }
           text={"Connect"}
           onClick={() => {
             if (ready) {
@@ -127,10 +142,11 @@ const BeginChargingContent = () => {
             }
             text={"Book Charger"}
             onClick={() => {
-              console.log("I am clicked");
+              console.log("Charger booked");
+              setSelectedBook(true);
             }}
             style="primary"
-            disabled={!loggedIn}
+            disabled={!loggedIn || !ready}
           />
           <div className="help-button">
             <i className="bx bx-info-circle"></i>
