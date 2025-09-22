@@ -145,6 +145,7 @@
 .disabled {
   background-color: var(--green2);
   color: var(--whiteBackground);
+  border: none;
   opacity: 0.5;
   cursor: default;
 }
