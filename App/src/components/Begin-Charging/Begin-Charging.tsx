@@ -1,14 +1,14 @@
 import Button from "../Button/Button"; // Import reusable Button component
 import SelectCharger from "../SelectCharger/SelectCharger"; // Import charger selection component
 import {useEffect, useState } from "react"; // React hooks for state and side effects
-import type { ChargingStationsResponse } from "../Typs"; // Type definition for API response
 import Overlay from "../Overlay/Overlay"; // Overlay component for modal-like UI
 import "./Begin-Charging.css"; // Import component CSS
-
+import type { ChargingStationsResponse} from "../../http"; // Import types and API functions
+import {fetchChargingStations} from "../../http";
 import { useNavigate } from "react-router-dom"; // Hook to programmatically navigate between routes
+import mapPin from "../../graphics/SmallMapPin";
 
-const API_URL =
-  "https://ahmad-alhindy.github.io/mockapi/charging_stations.json"; // API endpoint for fetching charging stations
+
 
 const BeginChargingContent = () => {
   // State for storing charging stations data
@@ -56,10 +56,7 @@ const BeginChargingContent = () => {
 
   // Fetch charging stations from API on component mount
   useEffect(() => {
-    fetch(API_URL)
-      .then((res) => res.json())
-      .then((data: ChargingStationsResponse) => setStations(data))
-      .catch((err) => console.error("Failed to fetch stations:", err));
+   fetchChargingStations().then((data) => setStations(data));
   }, []);
 
   console.log(stations); // Debug: log stations data
@@ -69,18 +66,18 @@ const BeginChargingContent = () => {
       {/* Wrap content in an Overlay modal */}
       <h5 className="normalText text-decoration-underline"> Begin Charging</h5>
       <div className="station-placeholder">
-        <p className="station-id">{stations?.chargingStations[1].stationId}</p>
+        <p className="station-id">{stations?.chargingStations[0].stationId}</p>
         <div className="station-info">
-          <p>{stations?.chargingStations[1].address}</p>
+          <p>{mapPin()} {stations?.chargingStations[0].address}</p>
           <p>{availableCount} available chargers</p>
-          <p>Price: 3kr/kWh</p>
+          <p>Price: {stations?.chargingStations[0].price}kr/kWh</p>
         </div>
       </div>
       <hr className="form-divider underline" />
       {/* Select charger component */}
       <SelectCharger
-        items={stations?.chargingStations[1].chargers || []}
-        id={String(stations?.chargingStations[1].stationId)}
+        items={stations?.chargingStations[0].chargers || []}
+        id={String(stations?.chargingStations[0].stationId)}
         onSelect={(chargerId: string) => setSelectedCharger(chargerId)}
       />
       <hr className="form-divider underline" />
