@@ -45,7 +45,7 @@ const BeginChargingContent = () => {
 
   const navigate = useNavigate(); // Initialize navigate function for routing
 
-  const station = stations?.chargingStations[1]; // Pick the second station from the list
+  const station = stations?.chargingStations[0]; 
   const availableCount =
     station?.chargers.filter((c) => c.status === "available").length || 0; // Count available chargers
 

@@ -1,8 +1,9 @@
 import { render, screen } from "@testing-library/react";
-import BeginChargingContent from "./Begin-Charging";
+import BeginChargingContent from "../src/components/Begin-Charging/Begin-Charging";
 import "@testing-library/jest-dom";
 import { BrowserRouter } from "react-router-dom";
 import userEvent from "@testing-library/user-event";
+
 
 test("check if the invoice button are disabled when the user is not logged in", async () => {
   // Arrange

@@ -1,0 +1,8 @@
+.window {
+background-color: var(--green4);
+width: 54rem;
+height: 30rem;
+border: .15rem solid var(--green4);
+border-radius: 1rem 1rem 1rem 1rem;
+
+}
