@@ -88,8 +88,9 @@
 }
 
 .disabled-black {
-  background-color: var(--green4);
-  color: #6b7280;
+  background-color: var(--green2);
+  opacity: .45;
+  color: black;
 }
 .card-button.disabled-black:hover {
   border: none;
@@ -121,7 +122,9 @@
   align-items: center;
 }
 
-
+.disappear {
+  display: none;
+}
 .book-button-container {
   display: flex;
   flex-direction: row;
@@ -145,7 +148,9 @@
 .disabled {
   background-color: var(--green2);
   color: var(--whiteBackground);
-  opacity: 0.67;
+  border: none;
+  opacity: 0.5;
+  cursor: default;
 }
 
 .book-button.disabled:hover {

@@ -2,8 +2,8 @@ import React from "react";
 
 type OverlayProps = {
   show: boolean;
-
   children: React.ReactNode;
+  onClose?: () => void;
 };
 
 const Overlay: React.FC<OverlayProps> = ({ show, children }) => {

@@ -10,16 +10,15 @@ interface ButtonProps {
 
 const button = (
   props: ButtonProps,
-  ...rest: React.HTMLAttributes<HTMLDivElement>[]
 ) => {
   return (
-    <div
+    <button
       className={`button ${props.style} buttonText ${props.className}`}
       onClick={props.onClick}
-      {...rest}
+      disabled={props.disabled}
     >
       {props.text}
-    </div>
+    </button>
   );
 };
 
