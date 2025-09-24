@@ -6,7 +6,9 @@ const MainLayout = () => {
   return (
     <div>
       <NavBar />
-      <Outlet />
+      <main style={{ marginTop: "9rem" }}>
+        <Outlet />
+      </main>
     </div>
   );
 };
