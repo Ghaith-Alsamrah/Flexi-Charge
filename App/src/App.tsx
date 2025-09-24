@@ -13,9 +13,7 @@ function App() {
         <Route
           path="/"
           element={
-            <div>
-              <Window />
-            </div>
+            <BeginChargingContent />
           }
         />
         <Route
