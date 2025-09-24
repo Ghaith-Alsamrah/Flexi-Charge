@@ -1,9 +1,8 @@
 import "./window.css";
-import GoogleMap from "./map.tsx";
 
-const Window = () => {
+const Window: React.FC<React.PropsWithChildren<{}>> = ({ children }) => {
   return <div className="window">
-    {/* <GoogleMap /> */}
+    {children}
   </div>;
 };
 export default Window;
