@@ -1,6 +1,6 @@
 import Button from "../Button/Button"; // Import reusable Button component
 import SelectCharger from "../SelectCharger/SelectCharger"; // Import charger selection component
-import { useEffect, useState } from "react"; // React hooks for state and side effects
+import { useEffect, useState, type JSX } from "react"; // React hooks for state and side effects
 import Overlay from "../Overlay/Overlay"; // Overlay component for modal-like UI
 import "./Begin-Charging.css"; // Import component CSS
 import type { ChargingStationsResponse } from "../../http"; // Import types and API functions
@@ -8,11 +8,16 @@ import { fetchChargingStations } from "../../http";
 import { useNavigate } from "react-router-dom"; // Hook to programmatically navigate between routes
 import mapPin from "../../graphics/SmallMapPin";
 
-const BeginChargingContent = () => {
+type BeginChargingProps = {
+  showContent: (content: string) => void;
+};
+
+const BeginChargingContent = ({ showContent }: BeginChargingProps) => {
   // State for storing charging stations data
   const [stations, setStations] = useState<ChargingStationsResponse | null>(
     null
   );
+
 
   // State to track what the user has selected (charger & payment method)
   const [userHasSelected, setUserHasSelected] = useState({
@@ -60,7 +65,7 @@ const BeginChargingContent = () => {
   console.log(stations); // Debug: log stations data
 
   return (
-    <Overlay show={true}>
+    <>
       {/* Wrap content in an Overlay modal */}
       <h5 className="normalText text-decoration-underline"> Begin Charging</h5>
       <div className="station-placeholder">
@@ -133,10 +138,10 @@ const BeginChargingContent = () => {
           text={"Connect"}
           onClick={() => {
             if (userHasSelected.selectedPayment === "invoice") {
-            navigate("/charging"); // Navigate to charging page
+              showContent("chargingInProgress") // Start charging process
             }
             else {
-              navigate("/cardPayment"); // Navigate to car payment page
+              showContent("cardPayment"); // Navigate to car payment page
             }
           }}
           style="primary"
@@ -172,7 +177,7 @@ const BeginChargingContent = () => {
           Login required for reservation
         </div>
       </div>
-    </Overlay>
+    </>
   );
 };
 

@@ -1,11 +1,8 @@
 import { createBrowserRouter } from "react-router-dom";
 import MainLayout from "../components/Layout/MainLayout.tsx";
-import BeginChargingContent from "../components/Begin-Charging/Begin-Charging.tsx";
-import ChargingInProgress from "../components/ChargingInProgress/ChargingInProgress.tsx";
 import Window from "../components/Window/Window.tsx";
 import CodeEntry from "../components/CodeEntry/CodeEntry.tsx";
 import BookingOverview from "../components/BookingOverview/BookingOverview.tsx";
-import CardPayment from "../components/CardPayment/CardPayment.tsx";
 
 export const routes = {
   home: "/",

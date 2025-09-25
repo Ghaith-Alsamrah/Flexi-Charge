@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import Button from "../Button/Button.tsx";
-import Overlay from "../Overlay/Overlay.tsx";
 
 const CardPayment: React.FC = () => {
   const [cardNumber, setCardNumber] = useState("");
@@ -14,7 +13,6 @@ const CardPayment: React.FC = () => {
   };
 
   return (
-    <Overlay show={true}>
       <div
         className="card-container d-flex flex-column align-items-center w-100"
         style={{ maxWidth: "320px" }}
@@ -89,7 +87,6 @@ const CardPayment: React.FC = () => {
           <Button text="confirm" onClick={() => {}} style="primary" />
         </form>
       </div>
-    </Overlay>
   );
 };
 

@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import mapPin from "../../graphics/SmallMapPin";
 import Button from "../Button/Button";
-import Overlay from "../Overlay/Overlay";
 
 interface ChargingCircleProps {
   progress: number;
@@ -67,7 +66,7 @@ const ChargingInProgress = () => {
   }, [progress]);
 
   return (
-    <Overlay show={show}>
+    <>
       <div
         style={{ fontWeight: "bold", color: "#244826" }}
         className="text-center"
@@ -116,7 +115,7 @@ const ChargingInProgress = () => {
           style={Charging ? "danger" : "primary"}
         />
       </div>
-    </Overlay>
+    </>
   );
 };
 

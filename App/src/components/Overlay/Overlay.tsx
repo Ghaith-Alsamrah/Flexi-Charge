@@ -1,13 +1,23 @@
-import React from "react";
+import React, { useState } from "react";
+import BeginChargingContent from "../Begin-Charging/Begin-Charging";
+import BeginCharging from "../Begin-Charging/Begin-Charging";
+import CardPayment from "../CardPayment/CardPayment";
+import ChargingInProgress from "../ChargingInProgress/ChargingInProgress";
 
 type OverlayProps = {
   show: boolean;
-  children: React.ReactNode;
+  defaultContent: string;
   onClose?: () => void;
 };
 
-const Overlay: React.FC<OverlayProps> = ({ show, children }) => {
+
+const Overlay: React.FC<OverlayProps> = ({ show , defaultContent}) => {
   if (!show) return null;
+const [content, setShowContent] = useState(defaultContent);
+
+  function showContent(content: string) {
+    setShowContent(content);
+  }
 
   return (
     <div
@@ -24,7 +34,16 @@ const Overlay: React.FC<OverlayProps> = ({ show, children }) => {
         style={{ maxWidth: "17rem", marginTop: "10rem" }}
       >
         <div className="overlay-style" style={{ pointerEvents: "auto" }}>
-          <div tabIndex={1000}>{children}</div>
+          <div tabIndex={1000}>
+            {content === "beginCharging" ? (
+                <BeginCharging showContent={showContent} />
+
+            ) : content === "chargingInProgress" ? (
+              <ChargingInProgress />
+            ) : content === "cardPayment" ? (
+              <CardPayment />
+            ) : null}
+          </div>
         </div>
       </div>
     </div>
