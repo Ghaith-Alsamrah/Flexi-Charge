@@ -10,7 +10,9 @@
     "dev_without_tests": "npm run dev -w App",
     "test": "npm run test -w App && vitest run",
     "test-jest": "npm run test -w App",
-    "build": "npm run build -w App"
+    "build": "npm run build -w App",
+    "vitest": "vitest run"
+
   },
   "devDependencies": {
     "express": "5.1.0",
@@ -20,5 +22,9 @@
     "@types/supertest": "^6.0.3",
     "typescript": "^5.5.0",
     "vitest": "^2.1.9"
-  }
+  },
+    "engines": {
+    "node": ">=20 <23 || >=24",
+    "npm": ">=10"
+    }
 }
