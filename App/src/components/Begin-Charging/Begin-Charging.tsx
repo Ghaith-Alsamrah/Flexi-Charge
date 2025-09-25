@@ -1,21 +1,17 @@
 import Button from "../Button/Button"; // Import reusable Button component
 import SelectCharger from "../SelectCharger/SelectCharger"; // Import charger selection component
-import { useEffect, useState} from "react"; // React hooks for state and side effects
+import { useState } from "react"; // React hooks for state
 import "./Begin-Charging.css"; // Import component CSS
-import type { ChargingStationsResponse } from "../../http"; // Import types and API functions
-import { fetchChargingStations } from "../../http";
+import type { ChargingStation } from "../../http"; // Import types
 import mapPin from "../../graphics/SmallMapPin";
 
 type BeginChargingProps = {
   showContent: (content: string) => void;
+  station?: ChargingStation;
 };
 
-const BeginCharging = ({ showContent }: BeginChargingProps) => {
-  // State for storing charging stations data
-  const [stations, setStations] = useState<ChargingStationsResponse | null>(
-    null
-  );
-
+const BeginCharging = (props: BeginChargingProps) => {
+  const { station, showContent } = props;
 
   // State to track what the user has selected (charger & payment method)
   const [userHasSelected, setUserHasSelected] = useState({
@@ -44,35 +40,32 @@ const BeginCharging = ({ showContent }: BeginChargingProps) => {
 
   var loggedIn = true; // Placeholder for login state
 
-
-  const station = stations?.chargingStations[0];
+  // Count available chargers using props.station
   const availableCount =
-    station?.chargers.filter((c) => c.status === "available").length || 0; // Count available chargers
+    station?.chargers.filter((c) => c.status === "available").length || 0;
 
   // Boolean to check if the user has completed selections
   const ready =
     userHasSelected.selectedCharger !== null &&
     userHasSelected.selectedPayment !== null;
 
-  // Fetch charging stations from API on component mount
-  useEffect(() => {
-    fetchChargingStations().then((data) => setStations(data));
-  }, []);
-
-  console.log(stations); // Debug: log stations data
+  // Early return if no station is provided
+  if (!station) {
+    return <div>No station data available</div>;
+  }
 
   return (
     <>
       {/* Wrap content in an Overlay modal */}
       <h5 className="normalText text-decoration-underline"> Begin Charging</h5>
       <div className="station-placeholder">
-        <p className="station-id">{stations?.chargingStations[0].stationId}</p>
+        <p className="station-id">{station.stationId}</p>
         <div className="station-info">
           <p>
-            {mapPin()} {stations?.chargingStations[0].address}
+            {mapPin()} {station.address}
           </p>
           <p>{availableCount} available chargers</p>
-          <p>Price: {stations?.chargingStations[0].price}kr/kWh</p>
+          <p>Price: {station.price}kr/kWh</p>
         </div>
       </div>
       <hr className="form-divider underline" />
@@ -80,8 +73,8 @@ const BeginCharging = ({ showContent }: BeginChargingProps) => {
       {/*--------------------------------------------------------------------------------------------------------*/}
       {/* Select charger component */}
       <SelectCharger
-        items={stations?.chargingStations[0].chargers || []}
-        id={String(stations?.chargingStations[0].stationId)}
+        items={station.chargers || []}
+        id={String(station.stationId)}
         onSelect={(chargerId: string) => setSelectedCharger(chargerId)}
       />
       <hr className="form-divider underline" />
@@ -135,9 +128,8 @@ const BeginCharging = ({ showContent }: BeginChargingProps) => {
           text={"Connect"}
           onClick={() => {
             if (userHasSelected.selectedPayment === "invoice") {
-              showContent("chargingInProgress") // Start charging process
-            }
-            else {
+              showContent("chargingInProgress"); // Start charging process
+            } else {
               showContent("cardPayment"); // Navigate to car payment page
             }
           }}

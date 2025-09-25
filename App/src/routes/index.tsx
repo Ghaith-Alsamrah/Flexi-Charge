@@ -15,7 +15,6 @@ export const routes = {
   profile: "/profile",
   beginCharging: "/begin-charging",
   cardPayment: "/cardPayment",
-  List: "/list",
 };
 
 export const router = createBrowserRouter([
@@ -25,7 +24,7 @@ export const router = createBrowserRouter([
     children: [
       {
         index: true,
-        element: <Window />,
+        element: <List />, // Default to List view
       },
       {
         path: routes.map,
@@ -33,7 +32,7 @@ export const router = createBrowserRouter([
       },
       {
         path: routes.list,
-        element: <Window />,
+        element: <List />,
       },
       {
         path: routes.code,
@@ -42,10 +41,6 @@ export const router = createBrowserRouter([
       {
         path: routes.bookings,
         element: <BookingOverview />,
-      },
-      {
-        path: routes.List,
-        element: <List />,
       },
     ],
   },

@@ -1,32 +1,40 @@
 import "./CodeEntry.css";
 import Button from "../Button/Button";
 import { useState, useRef, useEffect } from "react";
-import { fetchChargingStations } from "../../http";
-import type { ChargingStationsResponse } from "../../http";
 import Window from "../Window/Window";
 import Overlay from "../Overlay/Overlay";
+import { useStations } from "../../globalComponents/ListOfStations/StationsContext";
+import type { ChargingStation } from "../../http";
 
 export default function CodeEntry() {
   const [values, setValues] = useState<string[]>(Array(6).fill(""));
-  const [validChargers, setValidChargers] = useState<string[]>([]);
+  const [validChargers, setValidChargers] = useState<
+    { code: string; station: ChargingStation }[]
+  >([]);
   const [showOverlay, setShowOverlay] = useState(false);
-
+  const { stations } = useStations();
+  const [selectedStation, setSelectedStation] = useState<
+    ChargingStation | undefined
+  >(undefined);
 
   // Refs to each inputfield
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
-  //using the fetchChargingStations
+  // Generate valid charger codes from stations context
   useEffect(() => {
-    fetchChargingStations().then((data: ChargingStationsResponse) => {
+    if (stations.length > 0) {
       // Ex: stationId = "5160", chargerId = "01" → "516001"
-      const codes = data.chargingStations.flatMap((station) =>
+      const codes = stations.flatMap((station) =>
         station.chargers
-          .filter((charger) => charger.status === "available") //Filters to available chargers only
-          .map((charger) => station.stationId + charger.chargerId)
+          .filter((charger) => charger.status === "available") // Filters to available chargers only
+          .map((charger) => ({
+            code: station.stationId + charger.chargerId,
+            station: station,
+          }))
       );
       setValidChargers(codes);
-    });
-  }, []);
+    }
+  }, [stations]);
 
   function handleChange(index: number, val: string) {
     const digit = val.replace(/\D/g, "").slice(0, 1); // only digits, only one
@@ -51,9 +59,18 @@ export default function CodeEntry() {
 
   function handleSubmit() {
     const code = values.join("");
-    if (validChargers.includes(code)) {
-      console.log(" Code matches charger:", code);
+    const matchedCharger = validChargers.find(
+      (charger) => charger.code === code
+    );
 
+    if (matchedCharger) {
+      console.log(
+        "Code matches charger:",
+        code,
+        "at station:",
+        matchedCharger.station.stationId
+      );
+      setSelectedStation(matchedCharger.station);
       setShowOverlay(true);
     } else {
       alert("Invalid charger code, please try again.");
@@ -62,14 +79,25 @@ export default function CodeEntry() {
 
   const isComplete = values.join("").length === 6;
   return (
-    <div>
-      <Window>
+    <div className="relativeBox">
+      <div className="fullSpaceBoxInRelative">
         {showOverlay && (
-            <Overlay show={showOverlay} defaultContent="beginCharging" />
+          <Overlay
+            show={showOverlay}
+            defaultContent="beginCharging"
+            station={selectedStation}
+            onClose={() => {
+              setShowOverlay(false);
+              setSelectedStation(undefined);
+            }}
+          />
         )}
+      </div>
+      <Window>
         <h3 className="code-entry-title">
           Enter the Code written on the charger
         </h3>
+
         <div className="input-fields">
           {values.map((v, i) => (
             <>
