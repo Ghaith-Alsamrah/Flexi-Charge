@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import BeginChargingContent from "../Begin-Charging/Begin-Charging";
 import BeginCharging from "../Begin-Charging/Begin-Charging";
 import CardPayment from "../CardPayment/CardPayment";
 import ChargingInProgress from "../ChargingInProgress/ChargingInProgress";

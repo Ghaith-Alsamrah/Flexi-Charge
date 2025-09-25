@@ -4,9 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import { fetchChargingStations } from "../../http";
 import type { ChargingStationsResponse } from "../../http";
 import Window from "../Window/Window";
-import BeginChargingContent from "../Begin-Charging/Begin-Charging";
 import Overlay from "../Overlay/Overlay";
-import ChargingInProgress from "../ChargingInProgress/ChargingInProgress";
 
 export default function CodeEntry() {
   const [values, setValues] = useState<string[]>(Array(6).fill(""));

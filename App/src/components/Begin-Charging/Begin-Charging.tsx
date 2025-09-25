@@ -1,18 +1,16 @@
 import Button from "../Button/Button"; // Import reusable Button component
 import SelectCharger from "../SelectCharger/SelectCharger"; // Import charger selection component
-import { useEffect, useState, type JSX } from "react"; // React hooks for state and side effects
-import Overlay from "../Overlay/Overlay"; // Overlay component for modal-like UI
+import { useEffect, useState} from "react"; // React hooks for state and side effects
 import "./Begin-Charging.css"; // Import component CSS
 import type { ChargingStationsResponse } from "../../http"; // Import types and API functions
 import { fetchChargingStations } from "../../http";
-import { useNavigate } from "react-router-dom"; // Hook to programmatically navigate between routes
 import mapPin from "../../graphics/SmallMapPin";
 
 type BeginChargingProps = {
   showContent: (content: string) => void;
 };
 
-const BeginChargingContent = ({ showContent }: BeginChargingProps) => {
+const BeginCharging = ({ showContent }: BeginChargingProps) => {
   // State for storing charging stations data
   const [stations, setStations] = useState<ChargingStationsResponse | null>(
     null
@@ -46,7 +44,6 @@ const BeginChargingContent = ({ showContent }: BeginChargingProps) => {
 
   var loggedIn = true; // Placeholder for login state
 
-  const navigate = useNavigate(); // Initialize navigate function for routing
 
   const station = stations?.chargingStations[0];
   const availableCount =
@@ -181,4 +178,4 @@ const BeginChargingContent = ({ showContent }: BeginChargingProps) => {
   );
 };
 
-export default BeginChargingContent; // Export component
+export default BeginCharging; // Export component
