@@ -85,6 +85,12 @@
   color: var(--darkGray);
 }
 
+.bigText {
+  font-weight: 400;
+  font-size: var(--xlText);
+  color: var(--darkgreen);
+}
+
 .buttonText {
   font-family: "Inter", sans-serif;
   font-weight: 600;
@@ -135,3 +141,15 @@
   border-radius: 0.3rem;
 }
 /*********************************************************************/
+
+.test {
+  background-color: red;
+}
+
+/* Divider Class *****************************************/
+.divider {
+  border: none;
+  border-top: 2px solid var(--darkgreen); /* or any color */
+  margin: 1rem 0;
+  min-width: 80%;
+}

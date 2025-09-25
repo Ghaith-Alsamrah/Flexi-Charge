@@ -1,14 +1,12 @@
 import Button from "../Button/Button"; // Import reusable Button component
 import SelectCharger from "../SelectCharger/SelectCharger"; // Import charger selection component
-import {useEffect, useState } from "react"; // React hooks for state and side effects
+import { useEffect, useState } from "react"; // React hooks for state and side effects
 import Overlay from "../Overlay/Overlay"; // Overlay component for modal-like UI
 import "./Begin-Charging.css"; // Import component CSS
-import type { ChargingStationsResponse} from "../../http"; // Import types and API functions
-import {fetchChargingStations} from "../../http";
+import type { ChargingStationsResponse } from "../../http"; // Import types and API functions
+import { fetchChargingStations } from "../../http";
 import { useNavigate } from "react-router-dom"; // Hook to programmatically navigate between routes
 import mapPin from "../../graphics/SmallMapPin";
-
-
 
 const BeginChargingContent = () => {
   // State for storing charging stations data
@@ -45,7 +43,7 @@ const BeginChargingContent = () => {
 
   const navigate = useNavigate(); // Initialize navigate function for routing
 
-  const station = stations?.chargingStations[0]; 
+  const station = stations?.chargingStations[0];
   const availableCount =
     station?.chargers.filter((c) => c.status === "available").length || 0; // Count available chargers
 
@@ -56,7 +54,7 @@ const BeginChargingContent = () => {
 
   // Fetch charging stations from API on component mount
   useEffect(() => {
-   fetchChargingStations().then((data) => setStations(data));
+    fetchChargingStations().then((data) => setStations(data));
   }, []);
 
   console.log(stations); // Debug: log stations data
@@ -68,7 +66,9 @@ const BeginChargingContent = () => {
       <div className="station-placeholder">
         <p className="station-id">{stations?.chargingStations[0].stationId}</p>
         <div className="station-info">
-          <p>{mapPin()} {stations?.chargingStations[0].address}</p>
+          <p>
+            {mapPin()} {stations?.chargingStations[0].address}
+          </p>
           <p>{availableCount} available chargers</p>
           <p>Price: {stations?.chargingStations[0].price}kr/kWh</p>
         </div>

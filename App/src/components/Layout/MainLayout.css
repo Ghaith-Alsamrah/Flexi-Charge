@@ -1,0 +1,13 @@
+:root {
+  --navbar-height: 64px;
+}
+
+.app-content-with-navbar {
+  padding-top: var(--navbar-height);
+}
+
+@media (max-width: 576px) {
+  :root {
+    --navbar-height: 56px;
+  }
+}

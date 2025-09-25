@@ -14,7 +14,7 @@ const Overlay: React.FC<OverlayProps> = ({ show, children }) => {
       className="modal show d-block"
       tabIndex={-1}
       style={{
-        backgroundColor: "rgba(255, 255, 255, 0.9)",
+        backgroundColor: "rgba(255, 255, 255, 0.6)",
         position: "fixed",
         top: 0,
         left: 0,
