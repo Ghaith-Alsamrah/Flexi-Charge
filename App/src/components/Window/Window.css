@@ -1,8 +1,8 @@
 .window {
-background-color: var(--green4);
-width: 54rem;
-height: 30rem;
-border: .15rem solid var(--green4);
-border-radius: 1rem 1rem 1rem 1rem;
-
+  position: relative;
+  background-color: var(--green4);
+  width: 70rem;
+  height: 40rem;
+  border: 0.15rem solid var(--green4);
+  border-radius: 1rem;
 }

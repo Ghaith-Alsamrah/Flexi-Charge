@@ -5,11 +5,13 @@ import { useNavigate } from "react-router-dom";
 import { fetchChargingStations } from "../../http";
 import type { ChargingStationsResponse } from "../../http";
 import Window from "../Window/Window";
+import BeginChargingContent from "../Begin-Charging/Begin-Charging";
 
 
 export default function CodeEntry() {
     const [values, setValues] = useState<string[]>(Array(6).fill(""));
     const [validChargers, setValidChargers] = useState<string[]>([]);
+    const [showBeginCharging, setShowBeginCharging] = useState(false);
 
     const navigate = useNavigate();
     // Refs to each inputfield
@@ -58,7 +60,7 @@ export default function CodeEntry() {
         if (validChargers.includes(code)) {
             console.log(" Code matches charger:", code);
 
-            navigate("/begin-charging");
+            setShowBeginCharging(true);
         } else {
             alert("Invalid charger code, please try again.");
         }
@@ -68,6 +70,7 @@ export default function CodeEntry() {
     return (
         <div>
         <Window>
+            {showBeginCharging && <BeginChargingContent />}
             <h3 className="code-entry-title">Enter the Code written on the charger</h3>
             <div className="input-fields">
                     {values.map((v, i) => (

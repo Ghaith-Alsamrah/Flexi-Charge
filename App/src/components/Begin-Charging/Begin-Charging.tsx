@@ -74,6 +74,8 @@ const BeginChargingContent = () => {
         </div>
       </div>
       <hr className="form-divider underline" />
+
+      {/*--------------------------------------------------------------------------------------------------------*/}
       {/* Select charger component */}
       <SelectCharger
         items={stations?.chargingStations[0].chargers || []}
@@ -81,6 +83,8 @@ const BeginChargingContent = () => {
         onSelect={(chargerId: string) => setSelectedCharger(chargerId)}
       />
       <hr className="form-divider underline" />
+      {/*--------------------------------------------------------------------------------------------------------*/}
+
       <h5>Payment</h5>
       <div className="button-container-row">
         {/* Card payment button */}
@@ -94,6 +98,7 @@ const BeginChargingContent = () => {
           }}
           style="primary"
         />
+
         {/* Invoice payment button */}
         <Button
           className={`card-button   ${
@@ -111,7 +116,10 @@ const BeginChargingContent = () => {
           disabled={!loggedIn}
         />
       </div>
+
       <hr className="form-divider underline" />
+
+      {/*--------------------------------------------------------------------------------------------------------*/}
       <div className="button-container-col">
         {/* Connect button */}
         <Button
@@ -124,8 +132,11 @@ const BeginChargingContent = () => {
           }
           text={"Connect"}
           onClick={() => {
-            if (ready) {
-              navigate("/charging"); // Navigate to charging page
+            if (userHasSelected.selectedPayment === "invoice") {
+            navigate("/charging"); // Navigate to charging page
+            }
+            else {
+              navigate("/cardPayment"); // Navigate to car payment page
             }
           }}
           style="primary"
