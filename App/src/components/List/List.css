@@ -1,0 +1,34 @@
+.id-station {
+  background-color: var(--darkgreen);
+  border: 1px solid var(--darkgreen);
+  color: white;
+  border-radius: 0.4rem;
+  padding-block-end: 0.3rem;
+  padding-block-start: 0.3rem;
+  padding-inline-start: 1rem;
+  padding-inline-end: 1rem;
+}
+
+.borderList {
+  border: 1px solid var(--green);
+  border-radius: 0.4rem;
+  padding: 0.4rem;
+}
+
+.listBoldText {
+  font-weight: 600;
+  font-size: var(--mdText);
+  color: var(--darkgreen);
+}
+
+.small-logo {
+  width: 30px;
+  height: 30px;
+  margin-right: 8px;
+  display: inline-block;
+}
+
+.small-logo svg {
+  width: 100%;
+  height: 100%;
+}

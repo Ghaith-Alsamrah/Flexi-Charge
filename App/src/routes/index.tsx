@@ -3,6 +3,7 @@ import MainLayout from "../components/Layout/MainLayout.tsx";
 import BeginChargingContent from "../components/Begin-Charging/Begin-Charging.tsx";
 import ChargingInProgress from "../components/ChargingInProgress/ChargingInProgress.tsx";
 import Window from "../components/Window/Window.tsx";
+import List from "../components/List/List.tsx";
 
 export const routes = {
   home: "/",
@@ -10,6 +11,7 @@ export const routes = {
   profile: "/profile",
   findCharger: "/find-charger",
   carPayment: "/car-payment",
+  List: "/list",
 };
 
 export const router = createBrowserRouter([
@@ -28,6 +30,10 @@ export const router = createBrowserRouter([
       {
         path: routes.findCharger,
         element: <Window />,
+      },
+      {
+        path: routes.List,
+        element: <List />,
       },
     ],
   },

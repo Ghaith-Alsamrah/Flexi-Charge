@@ -4,9 +4,9 @@ import "./MainLayout.css";
 
 const MainLayout = () => {
   return (
-    <div>
+    <div className="">
       <NavBar />
-      <main style={{ marginTop: "9rem" }}>
+      <main className="content-size">
         <Outlet />
       </main>
     </div>
