@@ -1,6 +1,21 @@
+import React from "react";
 import "./window.css";
 
-const Window: React.FC<React.PropsWithChildren<{}>> = ({ children }) => {
-  return <div className="window">{children}</div>;
-};
+interface WindowProps {
+  children?: React.ReactNode;
+  style?: React.CSSProperties;
+}
+
+const Window = React.forwardRef<HTMLDivElement, WindowProps>(
+  ({ children, style }, ref) => {
+    return (
+      <div ref={ref} className="window" style={style}>
+        {children}
+      </div>
+    );
+  }
+);
+
+Window.displayName = "Window";
+
 export default Window;

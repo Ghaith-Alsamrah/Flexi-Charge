@@ -1,15 +1,20 @@
 import { createBrowserRouter } from "react-router-dom";
 import MainLayout from "../components/Layout/MainLayout.tsx";
-import BeginChargingContent from "../components/Begin-Charging/Begin-Charging.tsx";
-import ChargingInProgress from "../components/ChargingInProgress/ChargingInProgress.tsx";
 import Window from "../components/Window/Window.tsx";
+import CodeEntry from "../components/CodeEntry/CodeEntry.tsx";
+import BookingOverview from "../components/BookingOverview/BookingOverview.tsx";
+import List from "../components/List/List.tsx";
 
 export const routes = {
   home: "/",
+  list: "/list",
+  map: "/map",
+  code: "/code",
+  bookings: "/bookings",
   charging: "/charging",
   profile: "/profile",
-  findCharger: "/find-charger",
-  carPayment: "/car-payment",
+  beginCharging: "/begin-charging",
+  cardPayment: "/cardPayment",
 };
 
 export const router = createBrowserRouter([
@@ -19,15 +24,23 @@ export const router = createBrowserRouter([
     children: [
       {
         index: true,
-        element: <BeginChargingContent />,
+        element: <List />, // Default to List view
       },
       {
-        path: routes.charging,
-        element: <ChargingInProgress />,
-      },
-      {
-        path: routes.findCharger,
+        path: routes.map,
         element: <Window />,
+      },
+      {
+        path: routes.list,
+        element: <List />,
+      },
+      {
+        path: routes.code,
+        element: <CodeEntry />,
+      },
+      {
+        path: routes.bookings,
+        element: <BookingOverview />,
       },
     ],
   },

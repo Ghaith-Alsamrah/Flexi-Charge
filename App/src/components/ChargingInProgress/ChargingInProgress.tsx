@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
 import mapPin from "../../graphics/SmallMapPin";
 import Button from "../Button/Button";
-import Overlay from "../Overlay/Overlay";
 
 interface ChargingCircleProps {
   progress: number;
+}
+
+interface ChargingInProgressProps {
+  closeOverlay?: () => void;
 }
 
 const SvgProgressCircle = (props: ChargingCircleProps) => {
@@ -42,7 +45,7 @@ const SvgProgressCircle = (props: ChargingCircleProps) => {
   );
 };
 
-const ChargingInProgress = () => {
+const ChargingInProgress = (props: ChargingInProgressProps) => {
   const carBatteryLevel = 90; // Example battery level that we will later take from the api.
 
   const [progress, setProgress] = useState(carBatteryLevel);
@@ -67,7 +70,7 @@ const ChargingInProgress = () => {
   }, [progress]);
 
   return (
-    <Overlay show={show}>
+    <>
       <div
         style={{ fontWeight: "bold", color: "#244826" }}
         className="text-center"
@@ -112,11 +115,13 @@ const ChargingInProgress = () => {
         {/************************************/}
         <Button
           text={Charging ? "Stop Charging" : "Close"}
-          onClick={Charging ? () => setCharging(false) : () => setShow(false)}
+          onClick={
+            Charging ? () => setCharging(false) : () => props.closeOverlay?.()
+          }
           style={Charging ? "danger" : "primary"}
         />
       </div>
-    </Overlay>
+    </>
   );
 };
 

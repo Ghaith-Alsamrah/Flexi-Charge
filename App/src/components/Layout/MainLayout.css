@@ -2,8 +2,18 @@
   --navbar-height: 64px;
 }
 
-.app-content-with-navbar {
+.app-content {
+  width: 100vw;
+  max-width: 100%;
+}
+
+.main-content {
+  width: 100%;
   padding-top: var(--navbar-height);
+  padding-left: 0;
+  padding-right: 0;
+  margin: 0;
+  box-sizing: border-box;
 }
 
 @media (max-width: 576px) {

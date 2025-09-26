@@ -15,7 +15,24 @@
 
 .navbar {
   height: var(--navbar-height);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 1030;
+  background-color: white;
+  border-bottom: 1px solid #e5e7eb;
+  transition: opacity 0.3s ease-in-out;
+  will-change: opacity;
+}
+
+.navbar-visible {
+  opacity: 1;
+}
+
+.navbar-hidden {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .app-content-with-navbar {
@@ -55,4 +72,14 @@
   text-decoration-line: underline;
   transition: color 0.3s ease;
   cursor: pointer;
+}
+
+.content-size {
+  margin-top: 9rem;
+  width: 90vw;
+  max-width: 90%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 0;
+  padding-right: 0;
 }
