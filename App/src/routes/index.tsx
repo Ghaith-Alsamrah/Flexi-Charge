@@ -1,6 +1,6 @@
 import { createBrowserRouter } from "react-router-dom";
 import MainLayout from "../components/Layout/MainLayout.tsx";
-import Window from "../components/Window/Window.tsx";
+import Map from "../components/Map/Map.tsx";
 import CodeEntry from "../components/CodeEntry/CodeEntry.tsx";
 import BookingOverview from "../components/BookingOverview/BookingOverview.tsx";
 import List from "../components/List/List.tsx";
@@ -28,7 +28,7 @@ export const router = createBrowserRouter([
       },
       {
         path: routes.map,
-        element: <Window />,
+        element: <Map />,
       },
       {
         path: routes.list,
