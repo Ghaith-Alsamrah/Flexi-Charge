@@ -15,7 +15,8 @@
     "test-jest": "npm run test -w App",
 
     "build": "npm run build -w App",
-    "jest": "npm run test -w App"
+    "jest": "npm run test -w App",
+    "git_tests": "npm run build && npm run test -w App && npm run vitest:once"
   },
   "devDependencies": {
     "@babel/preset-env": "^7.28.3",
