@@ -3,14 +3,44 @@ import BeginChargingContent from "../src/components/Begin-Charging/Begin-Chargin
 import "@testing-library/jest-dom";
 import { BrowserRouter } from "react-router-dom";
 import userEvent from "@testing-library/user-event";
+import { AuthProvider } from "../src/globalComponents/Authotication/AuthContext";
+import type { ChargingStation } from "../src/http";
 
+const mockStation: ChargingStation = {
+  stationId: "station-1",
+  address: "123 Main Street, Test City",
+  location: {
+    lat: 59.3293,
+    lng: 18.0686,
+  },
+  price: 5.5,
+  chargers: [
+    {
+      chargerId: "charger-1",
+      status: "available",
+    },
+    {
+      chargerId: "charger-2",
+      status: "unavailable",
+    },
+  ],
+};
+
+function showContent() {
+  return;
+}
 
 test("check if the invoice button are disabled when the user is not logged in", async () => {
   // Arrange
   render(
-    <BrowserRouter>
-      <BeginChargingContent />
-    </BrowserRouter>
+    <AuthProvider>
+        <BrowserRouter>
+          <BeginChargingContent
+            station={mockStation}
+            showContent={() => showContent()}
+          />
+        </BrowserRouter>
+    </AuthProvider>
   );
   // Assert
   const buttonElement = screen.getByText("Invoice");
@@ -46,15 +76,20 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-    jest.resetAllMocks();
-  });
+  jest.resetAllMocks();
+});
 
 test("check if connect button is enable after choosing a charger and payment method", async () => {
   // Arrange
   render(
-    <BrowserRouter>
-      <BeginChargingContent />
-    </BrowserRouter>
+    <AuthProvider>
+      <BrowserRouter>
+        <BeginChargingContent
+          station={mockStation}
+          showContent={() => showContent()}
+        />
+      </BrowserRouter>
+    </AuthProvider>
   );
 
   // Act
@@ -71,5 +106,4 @@ test("check if connect button is enable after choosing a charger and payment met
   // Assert
   const connectButton = screen.getByText("Connect");
   expect(connectButton).toBeEnabled();
-  
 });

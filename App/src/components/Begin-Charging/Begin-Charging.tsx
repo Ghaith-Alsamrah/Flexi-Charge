@@ -4,6 +4,7 @@ import { useState } from "react"; // React hooks for state
 import "./Begin-Charging.css"; // Import component CSS
 import type { ChargingStation } from "../../http"; // Import types
 import mapPin from "../../graphics/SmallMapPin";
+import { useAuth } from "../../globalComponents/Authotication/AuthContext";
 
 type BeginChargingProps = {
   showContent: (content: string) => void;
@@ -11,6 +12,8 @@ type BeginChargingProps = {
 };
 
 const BeginCharging = (props: BeginChargingProps) => {
+  const { isLoggedIn } = useAuth();
+
   const { station, showContent } = props;
 
   // State to track what the user has selected (charger & payment method)
@@ -38,7 +41,6 @@ const BeginCharging = (props: BeginChargingProps) => {
     }));
   }
 
-  var loggedIn = true; // Placeholder for login state
 
   // Count available chargers using props.station
   const availableCount =
@@ -97,7 +99,7 @@ const BeginCharging = (props: BeginChargingProps) => {
         {/* Invoice payment button */}
         <Button
           className={`card-button   ${
-            !loggedIn
+            !isLoggedIn
               ? "disabled-black"
               : userHasSelected.selectedPayment === "invoice"
               ? "active"
@@ -108,7 +110,7 @@ const BeginCharging = (props: BeginChargingProps) => {
             setSelectedPayment("invoice");
           }}
           style="primary"
-          disabled={!loggedIn}
+          disabled={!isLoggedIn}
         />
       </div>
 
@@ -140,7 +142,7 @@ const BeginCharging = (props: BeginChargingProps) => {
           {/* Book charger button */}
           <Button
             className={
-              loggedIn && ready ? "book-button" : "book-button disabled"
+              isLoggedIn && ready ? "book-button" : "book-button disabled"
             }
             text={"Book Charger"}
             onClick={() => {
@@ -148,7 +150,7 @@ const BeginCharging = (props: BeginChargingProps) => {
               setSelectedBook(true);
             }}
             style="primary"
-            disabled={!loggedIn || !ready}
+            disabled={!isLoggedIn || !ready}
           />
           <div className="help-button">
             <i className="bx bx-info-circle"></i>
@@ -161,7 +163,7 @@ const BeginCharging = (props: BeginChargingProps) => {
         {/* Warning message for login */}
         <div
           className="mb-2 normalText warning"
-          style={{ display: loggedIn ? "none" : "block" }}
+          style={{ display: isLoggedIn ? "none" : "block" }}
         >
           Login required for reservation
         </div>
