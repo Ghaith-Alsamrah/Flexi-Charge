@@ -1,9 +1,9 @@
 .window {
   background-color: var(--green4);
-  width: 70vw;
   height: 65vh;
   align-self: center;
   justify-self: center;
+  position: relative;
 
   border: 0.15rem solid var(--green4);
   border-radius: 1rem;

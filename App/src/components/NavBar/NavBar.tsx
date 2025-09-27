@@ -30,11 +30,7 @@ const NavBar = () => {
   }, []);
 
   return (
-    <div
-      className={`navbar w-100 ${
-        isScrolled ? "navbar-hidden" : "navbar-visible"
-      }`}
-    >
+    <div>
       <nav className="fixed-top px-5 bg-white">
         <div className="d-flex justify-content-between align-items-center w-100 px-3">
           <div className="nav-logo">{LogoSideText}</div>
