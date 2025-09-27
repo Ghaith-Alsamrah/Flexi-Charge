@@ -50,7 +50,6 @@ const ChargingInProgress = (props: ChargingInProgressProps) => {
 
   const [progress, setProgress] = useState(carBatteryLevel);
   const [Charging, setCharging] = useState(true);
-  const [show, setShow] = useState(true);
 
   const startCharging = () => {
     if (progress < 100) {

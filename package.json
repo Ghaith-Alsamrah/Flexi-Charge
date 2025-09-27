@@ -5,7 +5,7 @@
     "App"
   ],
 "scripts": {
-    "dev": "npm run test -w App && npm run vitest:once && npm run dev -w App",                          
+    "dev": "npm run build && npm run test -w App && npm run vitest:once &&npm run dev -w App",                          
     "dev_with_tests_once": "npm run test -w App && npm run vitest:once", 
 
     "vitest:once": "vitest run --passWithNoTests", 
