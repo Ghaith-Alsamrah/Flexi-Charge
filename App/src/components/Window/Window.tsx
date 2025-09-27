@@ -1,5 +1,5 @@
 import React from "react";
-import "./window.css";
+import "./Window.css";
 
 interface WindowProps {
   children?: React.ReactNode;
