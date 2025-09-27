@@ -8,6 +8,7 @@
 }
 
 .main-content {
+  position: relative;
   width: 100%;
   padding-top: var(--navbar-height);
   padding-left: 0;
