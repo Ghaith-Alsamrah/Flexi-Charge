@@ -1,8 +1,7 @@
 import GoogleMap from "./GoogleMap";
 import { useStations } from "../../globalComponents/ListOfStations/StationsContext";
-import "./Map.css"; // include your CSS for .charging-marker
-import MarkerIcon from "../../../LogosGeneral/SVG/logo_seperate_light.svg"; // adjust the path
-
+import "./Map.css";
+import { mapPinGreen } from "./MapPins";
 
 const Map = () => {
   const { stations } = useStations();
@@ -17,10 +16,13 @@ const Map = () => {
       ).length;
 
       const markerDiv = document.createElement("div");
+      markerDiv.onclick = () => {
+        alert(`Station: ${station.address}\nPrice: $${station.price}/kWh`);
+      };
       markerDiv.className = "charging-marker";
       markerDiv.innerHTML = `
-  <img src="${MarkerIcon}" alt="marker" class="marker-svg" />
-  <span class="marker-count">${availableCount}</span>
+        ${mapPinGreen}
+        <span class="marker-count">${availableCount}</span>
 `;
 
       const marker = new MarkerClass({
@@ -34,12 +36,14 @@ const Map = () => {
   };
 
   return (
-    <GoogleMap
-      apiKey="AIzaSyAI0ljBDq_BzBdZhKr8TqUAJ5GUVMqvGKw"
-      onMapReady={({ map, AdvancedMarkerElement }) =>
-        addStationsToMap(map, AdvancedMarkerElement)
-      }
-    />
+    <div className="mapDiv">
+      <GoogleMap
+        apiKey="AIzaSyAI0ljBDq_BzBdZhKr8TqUAJ5GUVMqvGKw"
+        onMapReady={({ map, AdvancedMarkerElement }) =>
+          addStationsToMap(map, AdvancedMarkerElement)
+        }
+      />
+    </div>
   );
 };
 

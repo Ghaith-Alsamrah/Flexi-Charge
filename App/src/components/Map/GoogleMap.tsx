@@ -1,9 +1,13 @@
 import React, { useEffect, useRef } from "react";
 import { Loader } from "@googlemaps/js-api-loader";
 
+
 interface MapProps {
   apiKey: string;
-  onMapReady?: (args: { map: google.maps.Map; AdvancedMarkerElement: any }) => void;
+  onMapReady?: (args: {
+    map: google.maps.Map;
+    AdvancedMarkerElement: any;
+  }) => void;
 }
 
 const GoogleMap: React.FC<MapProps> = ({ apiKey, onMapReady }) => {
@@ -29,7 +33,7 @@ const GoogleMap: React.FC<MapProps> = ({ apiKey, onMapReady }) => {
         const map = new Map(mapRef.current, {
           center: { lat: 57.7815, lng: 14.1562 }, // Jönköping
           zoom: 14,
-          mapId: "1"
+          mapId: "1",
         });
 
         onMapReady?.({ map, AdvancedMarkerElement });
