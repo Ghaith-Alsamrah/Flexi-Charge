@@ -35,7 +35,7 @@ jobs:
         run: npm run git_tests
 
       - name: Login to AWS S3 
-        run: aws s3 sync dist/ s3://your-bucket-name --delete
+        run: aws s3 sync App/dist/ s3://flexicharge-web-mypages --delete
         env: 
           AWS_ACCESS_KEY_ID: ${{secrets.ACCESS_KEY_CD}},
           AWS_SECRET_ACCESS_KEY: ${{secrets.PASSWORD_CD}},
