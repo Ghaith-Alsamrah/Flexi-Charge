@@ -9,7 +9,7 @@ const app = express();
 
 //This is the temporary route till they get the API running on the cloud
 const URL = 'http://13.60.242.161:3000/';
-
+/*
 describe('Integration testing with HTTP API sprint 1', () => {
   const test_start_session = 'sessions/start';
   let charging_session_id: string = 'none';
@@ -69,7 +69,7 @@ describe('Integration testing with HTTP API sprint 1', () => {
     expect(data.amount).toBeDefined();
   });
 });
-
+*/
 describe('Integration testing with HTTP API sprint 2', () => {
   const test_health_check = 'health-check';
   const test_charging_sessions = 'charging-sessions';

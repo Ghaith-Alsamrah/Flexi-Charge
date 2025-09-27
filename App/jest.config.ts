@@ -9,7 +9,7 @@ const config: Config = {
   transform: {
     "^.+\\.(ts|tsx)$": "ts-jest",
   },
-  moduleFileExtensions: ["ts", "tsx", "js", "jsx", "json", "node"],
+  moduleFileExtensions: ["ts","tsx", "js", "jsx", "json", "node"],
   setupFilesAfterEnv: ["<rootDir>/setupTest.ts"],
   moduleNameMapper: {
     "\\.(css|less|scss|sass)$": "identity-obj-proxy", // configuration to make jest work with css modules

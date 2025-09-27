@@ -38,7 +38,8 @@
     "typescript": "~5.8.3",
     "typescript-eslint": "^8.39.1",
     "vite": "^7.1.2",
-    "whatwg-fetch": "^3.6.20"
+    "whatwg-fetch": "^3.6.20",
+    "@types/google.maps": "^3.55.12"
   },
   "engines": {
     "node": ">=20 <23 || >=24",
