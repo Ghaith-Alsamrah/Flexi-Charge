@@ -1,19 +1,38 @@
-/** @jest-config-loader ts-node */
-/** @jest-config-loader-options {"transpileOnly": true} */
-import type { Config } from "jest";
+import type { Config } from 'jest';
 
 const config: Config = {
-  verbose: true,
-  preset: "ts-jest",
-  testEnvironment: "jsdom",
-  transform: {
-    "^.+\\.(ts|tsx)$": "ts-jest",
-  },
-  moduleFileExtensions: ["ts","tsx", "js", "jsx", "json", "node"],
-  setupFilesAfterEnv: ["<rootDir>/setupTest.ts"],
+  rootDir: '.',
+  testEnvironment: 'jsdom',
+  testMatch: ['<rootDir>/Unit-test/**/*.(test|spec).(ts|tsx)'],
+  moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx', 'json', 'node'],
+  setupFilesAfterEnv: ['<rootDir>/setupTest.ts'],
   moduleNameMapper: {
-    "\\.(css|less|scss|sass)$": "identity-obj-proxy", // configuration to make jest work with css modules
+    '\\.(css|less|scss|sass)$': 'identity-obj-proxy',
+    '^@/(.*)$': '<rootDir>/src/$1'
   },
+  // IMPORTANT: one transformer only; remove babel-jest here
+  transform: {
+    '^.+\\.(ts|tsx)$': [
+      'ts-jest',
+      {
+        // Force CJS output for Jest and turn off verbatimModuleSyntax for tests
+        isolatedModules: true,
+        useESM: false,
+        tsconfig: {
+          // minimal overrides for tests ONLY:
+          module: 'commonjs',
+          moduleResolution: 'node',
+          jsx: 'react-jsx',
+          verbatimModuleSyntax: false,
+          target: 'esnext',
+          lib: ['dom', 'esnext'],
+          esModuleInterop: true,
+          skipLibCheck: true
+        }
+      }
+    ],
+  },
+  testPathIgnorePatterns: ['/node_modules/'],
 };
 
 export default config;

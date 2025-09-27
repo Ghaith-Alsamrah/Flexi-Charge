@@ -7,8 +7,9 @@ export default defineConfig({
     exclude: [
       "node_modules",
       "dist",
-      "App/**", 
+      "App/**/*", 
     ],
-    environment: "jsdom", 
+    environment: 'node', 
+    globals: true, 
   },
 });

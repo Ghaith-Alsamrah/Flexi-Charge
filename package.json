@@ -4,14 +4,17 @@
   "workspaces": [
     "App"
   ],
-  "scripts": {
-    "run_tests:once": "vitest run --passWithNoTests",
-    "dev": "jest &&npm run run_tests:once && run dev -w App",
-    "dev_without_tests": "npm run dev -w App",
-    "test": "npm run test -w App && vitest run",
+"scripts": {
+    "dev": "npm run test -w App && npm run vitest:once && npm run dev -w App",                          
+    "dev_with_tests_once": "npm run test -w App && npm run vitest:once", 
+
+    "vitest:once": "vitest run --passWithNoTests", 
+    "vitest": "vitest run --root App",
+
+    "test": "npm run test -w App && vitest run --root App",
     "test-jest": "npm run test -w App",
+
     "build": "npm run build -w App",
-    "vitest": "vitest run",
     "jest": "npm run test -w App"
   },
   "devDependencies": {

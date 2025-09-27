@@ -1,4 +1,4 @@
-/*
+
 import { render, screen } from "@testing-library/react";
 import ChargingInProgress from "../src/components/ChargingInProgress/ChargingInProgress";
 import "@testing-library/jest-dom";
@@ -12,4 +12,4 @@ describe("ChargingInProgress component", () => {
     expect(screen.getByText("1hr 21min until full")).toBeInTheDocument();
     expect(screen.getByText("Stop Charging")).toBeInTheDocument();
   });
-});*/
+});
