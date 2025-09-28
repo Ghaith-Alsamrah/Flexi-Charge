@@ -5,16 +5,18 @@ import "./Begin-Charging.css"; // Import component CSS
 import type { ChargingStation } from "../../http"; // Import types
 import mapPin from "../../graphics/SmallMapPin";
 import { useAuth } from "../../globalComponents/Authotication/AuthContext";
+import DateTimePicker from "./Book-Charger/DateAndTime";
 
 type BeginChargingProps = {
   showContent: (content: string) => void;
   station?: ChargingStation;
+  reservedCharger?: string;
 };
 
 const BeginCharging = (props: BeginChargingProps) => {
   const { isLoggedIn } = useAuth();
 
-  const { station, showContent } = props;
+  const { station, showContent, reservedCharger } = props;
 
   // State to track what the user has selected (charger & payment method)
   const [userHasSelected, setUserHasSelected] = useState({
@@ -58,7 +60,13 @@ const BeginCharging = (props: BeginChargingProps) => {
   return (
     <>
       {/* Wrap content in an Overlay modal */}
-      <h5 className="normalText text-decoration-underline"> Begin Charging</h5>
+      {reservedCharger ? (
+        <h5 className="normalText text-decoration-underline">
+          Reserved Charer
+        </h5>
+      ) : (
+        <h5 className="normalText text-decoration-underline">Begin Charging</h5>
+      )}
       <div className="station-placeholder">
         <p className="station-id">{station.stationId}</p>
         <div className="station-info">
@@ -74,11 +82,15 @@ const BeginCharging = (props: BeginChargingProps) => {
       {/*--------------------------------------------------------------------------------------------------------*/}
       {/* Select charger component */}
       <SelectCharger
+        reservedCharger={reservedCharger}
         items={station.chargers || []}
         text="Select charger:"
         id={String(station.stationId)}
         onSelect={(chargerId: string) => setSelectedCharger(chargerId)}
       />
+
+      {userHasSelected.selectedBook ? <DateTimePicker /> : null}
+
       <hr className="form-divider underline" />
       {/*--------------------------------------------------------------------------------------------------------*/}
 
@@ -93,7 +105,7 @@ const BeginCharging = (props: BeginChargingProps) => {
           onClick={() => {
             setSelectedPayment("card");
           }}
-          style="primary"
+          style="none"
         />
 
         {/* Invoice payment button */}
@@ -109,7 +121,7 @@ const BeginCharging = (props: BeginChargingProps) => {
           onClick={() => {
             setSelectedPayment("invoice");
           }}
-          style="primary"
+          style="none"
           disabled={!isLoggedIn}
         />
       </div>
@@ -138,7 +150,7 @@ const BeginCharging = (props: BeginChargingProps) => {
           style="primary"
           disabled={!ready}
         />
-        <div className="book-button-container">
+        {!reservedCharger && <><div className="book-button-container">
           {/* Book charger button */}
           <Button
             className={
@@ -160,13 +172,12 @@ const BeginCharging = (props: BeginChargingProps) => {
             </div>
           </div>
         </div>
-        {/* Warning message for login */}
         <div
           className="mb-2 normalText warning"
           style={{ display: isLoggedIn ? "none" : "block" }}
         >
           Login required for reservation
-        </div>
+        </div></>}
       </div>
     </>
   );

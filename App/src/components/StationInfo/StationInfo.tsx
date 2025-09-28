@@ -6,6 +6,8 @@ import SelectCharger from "../SelectCharger/SelectCharger";
 
 interface StationInfoProps {
   station: ChargingStation;
+  handleClose?: () => void;
+  handleStationClick: () => void;
   stateOfStation: "available" | "reserved";
   className?: string;
 }
@@ -18,47 +20,57 @@ const StationInfo = (props: StationInfoProps) => {
   ).length;
 
   return (
-    <div className={`${className}`}>
-      <div className="whiteBG station-info-overlay">
-        <div className="stationinfotext">
-          {stateOfStation === "available" ? "Station Info" : "Reserved Charger"}
-        </div>
-
-        <div className="d-flex flex-row gap-5 align-items-start">
-          <div className="idStyle">{station.stationId}</div>
-          <div
-            className={`normalText d-flex ${
-              stateOfStation === "reserved" ? "gap-2" : ""
-            } flex-column`}
-          >
-            <div>
-              <SmallMapPin />
-              {station.address}
-            </div>
-            <span className="text-start-edit">
-              {stateOfStation === "available"
-                ? `${chargersAvailableCount} Available Chargers `
-                : `price: ${station.price}kr/kWh`}
-            </span>
+    <>
+      <div className={`${className}`}>
+        <div className="whiteBG station-info-overlay">
+          <div className="stationinfotext">
+            {stateOfStation === "available"
+              ? "Station Info"
+              : "Reserved Charger"}
           </div>
-        </div>
-        <hr className="custom-divider" />
-        {stateOfStation === "reserved" && (
-          <SelectCharger
-            text="Charger:"
-            items={station.chargers || []}
-            id={String(station.stationId)}
-            onSelect={() => {}}
+
+          <div className="d-flex flex-row gap-5 align-items-start">
+            <div className="idStyle">{station.stationId}</div>
+            <div
+              className={`normalText d-flex ${
+                stateOfStation === "reserved" ? "gap-2" : ""
+              } flex-column`}
+            >
+              <div>
+                <SmallMapPin />
+                {station.address}
+              </div>
+              <span className="text-start-edit">
+                {stateOfStation === "available"
+                  ? `${chargersAvailableCount} Available Chargers `
+                  : `price: ${station.price}kr/kWh`}
+              </span>
+            </div>
+          </div>
+          <hr className="custom-divider" />
+          {stateOfStation === "reserved" && (
+            <SelectCharger
+              text="Charger:"
+              items={station.chargers || []}
+              id={String(station.stationId)}
+              onSelect={() => {
+                props.handleStationClick();
+                props.handleClose?.();
+              }}
+            />
+          )}
+          <Button
+            text="Select Station"
+            style="primary"
+            onClick={() => {
+              props.handleStationClick();
+              props.handleClose?.();
+            }}
+            className={`w-100 ${stateOfStation === "reserved" ? "mt-3" : ""}`}
           />
-        )}
-        <Button
-          text="Select Station"
-          style="primary"
-          onClick={() => {}}
-          className={`w-100 ${stateOfStation === "reserved" ? "mt-3" : ""}`}
-        />
+        </div>
       </div>
-    </div>
+    </>
   );
 };
 

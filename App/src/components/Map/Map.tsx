@@ -1,14 +1,17 @@
 import GoogleMap from "./GoogleMap";
 import { useStations } from "../../globalComponents/ListOfStations/StationsContext";
 import "./Map.css";
-import { mapPinGreen } from "./MapPins";
+import { mapPinGreen} from "./MapPins";
 import Window from "../Window/Window";
 import StationInfo from "../StationInfo/StationInfo";
 import { createRoot } from "react-dom/client";
 import type { ChargingStation } from "../../http";
-import React from "react";
+import React, { useState } from "react";
+import Overlay from "../Overlay/Overlay";
+
 
 const Map = () => {
+  const [showStation, setShowStation] = useState(false);
   const { stations } = useStations();
   const [selectedStation, setSelectedStation] =
     React.useState<ChargingStation | null>(null);
@@ -16,17 +19,25 @@ const Map = () => {
   const [stationState, setStationState] = React.useState<
     "available" | "reserved"
   >("available");
+
+
+    const handleStationClick = () => {
+    setShowStation(true);
+  };
+  
+  const handleCloseOverlay = () => {
+    setShowStation(false);
+  };
+
   // React component for marker content
   const MarkerContent = ({
-    station,
     availableCount,
   }: {
-    station: ChargingStation;
     availableCount: number;
   }) => (
     <div className="charging-marker">
-      <div dangerouslySetInnerHTML={{ __html: mapPinGreen }} />
-      <span className="marker-count">{availableCount}</span>
+      <div dangerouslySetInnerHTML={{ __html: mapPinGreen}} />
+      <span className="marker-count">{ availableCount > 0 ? availableCount : ""}</span>
     </div>
   );
 
@@ -43,7 +54,7 @@ const Map = () => {
 
       const root = createRoot(markerDiv);
       root.render(
-        <MarkerContent station={station} availableCount={availableCount} />
+        <MarkerContent availableCount={availableCount} />
       );
 
       markerDiv.onclick = () => {
@@ -64,16 +75,25 @@ const Map = () => {
 
   const handleCloseStationInfo = () => {
     setShowStationInfo(false);
-    setSelectedStation(null);
   };
 
   return (
     <Window>
+      {selectedStation &&
+       <Overlay
+        show={showStation}
+        defaultContent="beginCharging"
+        onClose={handleCloseOverlay}
+        station={selectedStation}
+        reservedCharger={"5160-01"}
+      />}
       {showStationInfo && selectedStation && (
         <div>
           <StationInfo
             station={selectedStation}
+            handleClose={handleCloseStationInfo}
             stateOfStation={stationState}
+            handleStationClick={handleStationClick}
           />
           <button className="close-btn" onClick={handleCloseStationInfo}>
             ×

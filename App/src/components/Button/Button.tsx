@@ -1,4 +1,4 @@
-type Style = "primary" | "secondary" | "success" | "danger";
+type Style = "primary" | "secondary" | "success" | "danger"  | "none";
 
 interface ButtonProps {
   text: string;

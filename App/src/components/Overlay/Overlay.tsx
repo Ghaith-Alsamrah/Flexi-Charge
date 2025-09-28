@@ -10,6 +10,7 @@ type OverlayProps = {
   defaultContent: string;
   onClose?: () => void;
   station?: ChargingStation;
+  reservedCharger?: string;
 };
 
 const Overlay: React.FC<OverlayProps> = (props: OverlayProps) => {
@@ -52,6 +53,7 @@ const Overlay: React.FC<OverlayProps> = (props: OverlayProps) => {
               <BeginCharging
                 showContent={showContent}
                 station={props.station}
+                reservedCharger={props.reservedCharger}
               />
             ) : content === "chargingInProgress" ? (
               <ChargingInProgress closeOverlay={closeOverlay} />

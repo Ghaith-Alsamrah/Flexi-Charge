@@ -8,11 +8,13 @@ const SelectCharger = ({
   id,
   onSelect,
   text,
+  reservedCharger
 }: {
   items: Charger[];
   id: string;
   onSelect: (chargerId: string) => void;
   text?: string;
+  reservedCharger?: string;
 }) => {
   const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const selectedIndex = Number(e.target.value) - 1;
