@@ -10,7 +10,7 @@ import DateTimePicker from "./Book-Charger/DateAndTime";
 type BeginChargingProps = {
   showContent: (content: string) => void;
   station?: ChargingStation;
-  reservedCharger?: string;
+  reservedCharger?: string | null;
 };
 
 const BeginCharging = (props: BeginChargingProps) => {

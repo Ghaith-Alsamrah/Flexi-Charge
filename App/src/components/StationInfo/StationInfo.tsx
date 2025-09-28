@@ -49,7 +49,7 @@ const StationInfo = (props: StationInfoProps) => {
             </div>
           </div>
           <hr className="custom-divider" />
-          {stateOfStation === "reserved" && (
+          {stateOfStation === "reserved" && reservedCharger && (
             <SelectCharger
               reservedCharger={reservedCharger}
               text="Charger:"

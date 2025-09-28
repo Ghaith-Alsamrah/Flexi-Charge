@@ -1,7 +1,12 @@
 import GoogleMap from "./GoogleMap";
 import { useStations } from "../../globalComponents/ListOfStations/StationsContext";
 import "./Map.css";
-import { mapPinGreen, mapPinIsActive, mapPinRed, mapPinReserved} from "./MapPins";
+import {
+  mapPinGreen,
+  mapPinIsActive,
+  mapPinRed,
+  mapPinReserved,
+} from "./MapPins";
 import Window from "../Window/Window";
 import StationInfo from "../StationInfo/StationInfo";
 import { createRoot } from "react-dom/client";
@@ -9,35 +14,30 @@ import type { ChargingStation } from "../../http";
 import React, { useState } from "react";
 import Overlay from "../Overlay/Overlay";
 
-
 const Map = () => {
   const [showStation, setShowStation] = useState(false);
   const { stations } = useStations();
   const [selectedStation, setSelectedStation] =
     React.useState<ChargingStation | null>(null);
-  const [showStationInfo, setShowStationInfo] = React.useState(false);
   const [stationState, setStationState] = React.useState<
     "available" | "reserved"
   >("available");
 
-
-    const handleStationClick = () => {
+  const handleStationClick = () => {
     setShowStation(true);
   };
-  
+
   const handleCloseOverlay = () => {
     setShowStation(false);
   };
 
   // React component for marker content
-  const MarkerContent = ({
-    availableCount,
-  }: {
-    availableCount: number;
-  }) => (
+  const MarkerContent = ({ availableCount }: { availableCount: number }) => (
     <div className="charging-marker">
-      <div dangerouslySetInnerHTML={{ __html: mapPinGreen}} />
-      <span className="marker-count">{ availableCount > 0 ? availableCount : ""}</span>
+      <div dangerouslySetInnerHTML={{ __html: mapPinGreen }} />
+      <span className="marker-count">
+        {availableCount > 0 ? availableCount : ""}
+      </span>
     </div>
   );
 
@@ -50,56 +50,63 @@ const Map = () => {
         (c) => c.status === "available"
       ).length;
 
+      // Marker content
       const markerDiv = document.createElement("div");
-
       const root = createRoot(markerDiv);
-      root.render(
-        <MarkerContent availableCount={availableCount} />
-      );
+      root.render(<MarkerContent availableCount={availableCount} />);
 
-      markerDiv.onclick = () => {
-        setSelectedStation(station);
-        setShowStationInfo(true);
-        setStationState(availableCount > 0 ? "available" : "reserved");
-      };
-
+      // Create marker
       const marker = new MarkerClass({
         position: station.location,
         map,
         title: station.address,
         content: markerDiv,
       });
-      console.log("Added marker for station:", marker);
-    });
-  };
 
-  const handleCloseStationInfo = () => {
-    setShowStationInfo(false);
+      // InfoWindow content
+      const infoDiv = document.createElement("div");
+
+      const infoRoot = createRoot(infoDiv);
+      infoDiv.style.width = "15rem"; // adjust width
+      infoDiv.style.height = "7rem"; // adjust height
+      const infoWindow = new google.maps.InfoWindow({
+        content: infoDiv,
+      });
+
+      infoRoot.render(
+        <StationInfo
+          reservedCharger={"5160-01"}
+          station={station}
+          handleClose={() => infoWindow.close()}
+          stateOfStation={availableCount > 0 ? "available" : "reserved"}
+          handleStationClick={() => {
+            setSelectedStation(station);
+            setShowStation(true); // opens your overlay
+          }}
+        />
+      );
+
+      markerDiv.onclick = () => {
+        infoWindow.open({
+          anchor: marker,
+          map,
+        });
+      };
+
+      console.log("Added marker with InfoWindow:", marker);
+    });
   };
 
   return (
     <Window>
-      {selectedStation &&
-       <Overlay
-        show={showStation}
-        defaultContent="beginCharging"
-        onClose={handleCloseOverlay}
-        station={selectedStation}
-        reservedCharger={"5160-01"}
-      />}
-      {showStationInfo && selectedStation && (
-        <div>
-          <StationInfo
-            reservedCharger={"5160-01"}
-            station={selectedStation}
-            handleClose={handleCloseStationInfo}
-            stateOfStation={stationState}
-            handleStationClick={handleStationClick}
-          />
-          <button className="close-btn" onClick={handleCloseStationInfo}>
-            ×
-          </button>
-        </div>
+      {selectedStation && (
+        <Overlay
+          show={showStation}
+          defaultContent="beginCharging"
+          onClose={handleCloseOverlay}
+          station={selectedStation}
+          reservedCharger={"5160-01"}
+        />
       )}
       <div className="mapDiv">
         <GoogleMap

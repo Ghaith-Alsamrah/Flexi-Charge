@@ -10,7 +10,7 @@ type OverlayProps = {
   defaultContent: string;
   onClose?: () => void;
   station?: ChargingStation;
-  reservedCharger?: string;
+  reservedCharger?: string | null;
 };
 
 const Overlay: React.FC<OverlayProps> = (props: OverlayProps) => {
