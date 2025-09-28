@@ -5,6 +5,7 @@ import SmallMapPin from "../../graphics/SmallMapPin";
 import SelectCharger from "../SelectCharger/SelectCharger";
 
 interface StationInfoProps {
+  reservedCharger?: string;
   station: ChargingStation;
   handleClose?: () => void;
   handleStationClick: () => void;
@@ -13,7 +14,7 @@ interface StationInfoProps {
 }
 
 const StationInfo = (props: StationInfoProps) => {
-  const { station, stateOfStation, className } = props;
+  const {reservedCharger, station, handleClose, handleStationClick, stateOfStation, className } = props;
 
   const chargersAvailableCount = station.chargers.filter(
     (charger) => charger.status === "available"
@@ -50,12 +51,13 @@ const StationInfo = (props: StationInfoProps) => {
           <hr className="custom-divider" />
           {stateOfStation === "reserved" && (
             <SelectCharger
+              reservedCharger={reservedCharger}
               text="Charger:"
               items={station.chargers || []}
               id={String(station.stationId)}
               onSelect={() => {
-                props.handleStationClick();
-                props.handleClose?.();
+                handleStationClick();
+                handleClose?.();
               }}
             />
           )}
@@ -63,8 +65,8 @@ const StationInfo = (props: StationInfoProps) => {
             text="Select Station"
             style="primary"
             onClick={() => {
-              props.handleStationClick();
-              props.handleClose?.();
+            handleStationClick();
+            handleClose?.();
             }}
             className={`w-100 ${stateOfStation === "reserved" ? "mt-3" : ""}`}
           />

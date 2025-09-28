@@ -90,6 +90,7 @@ const Map = () => {
       {showStationInfo && selectedStation && (
         <div>
           <StationInfo
+            reservedCharger={"5160-01"}
             station={selectedStation}
             handleClose={handleCloseStationInfo}
             stateOfStation={stationState}

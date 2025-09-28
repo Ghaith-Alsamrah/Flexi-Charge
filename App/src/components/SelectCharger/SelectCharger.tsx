@@ -8,7 +8,7 @@ const SelectCharger = ({
   id,
   onSelect,
   text,
-  reservedCharger
+  reservedCharger,
 }: {
   items: Charger[];
   id: string;
@@ -32,8 +32,15 @@ const SelectCharger = ({
         style={{ background: "var(--whiteBackground)" }}
         defaultValue={""}
         onChange={handleChange}
+        disabled={reservedCharger != null}
       >
-        <option value="" disabled hidden></option>
+        {reservedCharger == null ? (
+          <option value="" disabled hidden></option>
+        ) : (
+          <option key={0} value={0}>
+            {reservedCharger}
+          </option>
+        )}
         {items.map((item, index) => (
           <option
             key={index}

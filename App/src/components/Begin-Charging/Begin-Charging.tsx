@@ -49,7 +49,7 @@ const BeginCharging = (props: BeginChargingProps) => {
 
   // Boolean to check if the user has completed selections
   const ready =
-    userHasSelected.selectedCharger !== null &&
+    (userHasSelected.selectedCharger !== null || reservedCharger !== null) &&
     userHasSelected.selectedPayment !== null;
 
   // Early return if no station is provided
