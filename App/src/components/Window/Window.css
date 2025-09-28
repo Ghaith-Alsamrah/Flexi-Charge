@@ -1,6 +1,7 @@
 .window {
   background-color: var(--green4);
   height: 65vh;
+  width: 100%;
   align-self: center;
   justify-self: center;
   position: relative;
