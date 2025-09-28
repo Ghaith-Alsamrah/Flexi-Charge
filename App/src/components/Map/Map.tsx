@@ -1,7 +1,7 @@
 import GoogleMap from "./GoogleMap";
 import { useStations } from "../../globalComponents/ListOfStations/StationsContext";
 import "./Map.css";
-import { mapPinGreen} from "./MapPins";
+import { mapPinGreen, mapPinIsActive, mapPinRed, mapPinReserved} from "./MapPins";
 import Window from "../Window/Window";
 import StationInfo from "../StationInfo/StationInfo";
 import { createRoot } from "react-dom/client";
