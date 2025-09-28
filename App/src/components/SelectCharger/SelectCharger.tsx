@@ -7,21 +7,23 @@ const SelectCharger = ({
   items,
   id,
   onSelect,
+  text,
 }: {
   items: Charger[];
   id: string;
   onSelect: (chargerId: string) => void;
+  text?: string;
 }) => {
-    const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const selectedIndex = Number(e.target.value) - 1;
     const selectedCharger = items[selectedIndex];
     if (selectedCharger && selectedCharger.status === "available") {
       onSelect(selectedCharger.chargerId);
-    } 
+    }
   };
   return (
-    <div className="select-charger">
-      <p>Select charger:</p>
+    <div className="select-charger ">
+      <p className="textGreen">{text || "Select charger:"}</p>
       <select
         className="list-of-charger normalText2"
         name="list-of-charger"

@@ -8,9 +8,7 @@ interface ButtonProps {
   disabled?: boolean;
 }
 
-const button = (
-  props: ButtonProps,
-) => {
+const button = (props: ButtonProps) => {
   return (
     <button
       className={`button ${props.style} buttonText ${props.className}`}

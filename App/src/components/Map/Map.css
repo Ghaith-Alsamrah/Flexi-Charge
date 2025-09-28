@@ -13,10 +13,36 @@
   font-weight: bold;
 }
 
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #666;
+  line-height: 1;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.2s;
+}
+
+.close-btn:hover {
+  background-color: rgba(0, 0, 0, 0.1);
+  color: #333;
+}
+
 .mapDiv {
   border-radius: 20px;
   overflow: hidden;
-  height: 65vh;
+  height: 58vh;
   align-self: center;
   justify-self: center;
+  position: relative;
 }

@@ -41,7 +41,6 @@ const BeginCharging = (props: BeginChargingProps) => {
     }));
   }
 
-
   // Count available chargers using props.station
   const availableCount =
     station?.chargers.filter((c) => c.status === "available").length || 0;
@@ -76,6 +75,7 @@ const BeginCharging = (props: BeginChargingProps) => {
       {/* Select charger component */}
       <SelectCharger
         items={station.chargers || []}
+        text="Select charger:"
         id={String(station.stationId)}
         onSelect={(chargerId: string) => setSelectedCharger(chargerId)}
       />
