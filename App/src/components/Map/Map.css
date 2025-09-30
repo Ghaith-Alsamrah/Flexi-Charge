@@ -45,3 +45,69 @@
   align-self: center;
   position: relative;
 }
+
+.marker-with-info {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.infoPosition {
+  position: absolute;
+  top: -4rem;
+}
+
+.reservedInfo {
+  position: absolute;
+  top: -5rem;
+}
+
+.infoPosition.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.infoPosition.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.station-info-floating {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 8px;
+  min-width: 180px;
+  max-width: 250px;
+  border: 1px solid #e0e0e0;
+}
+
+.station-info-floating::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: white;
+}
+
+.marker-with-info:hover .station-info-floating {
+  opacity: 1;
+  transform: translateX(-50%) scale(1.05);
+  transition: all 0.2s ease;
+}
+
+.z100 {
+  z-index: 9999999;
+}
+
+.z100 {
+  z-index: 100;
+}

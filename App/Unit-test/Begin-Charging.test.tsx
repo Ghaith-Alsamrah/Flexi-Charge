@@ -34,12 +34,12 @@ test("check if the invoice button are disabled when the user is not logged in", 
   // Arrange
   render(
     <AuthProvider>
-        <BrowserRouter>
-          <BeginCharging
-            station={mockStation}
-            showContent={() => showContent()}
-          />
-        </BrowserRouter>
+      <BrowserRouter>
+        <BeginCharging
+          station={mockStation}
+          showContent={() => showContent()}
+        />
+      </BrowserRouter>
     </AuthProvider>
   );
   // Assert

@@ -9,11 +9,13 @@ const SelectCharger = ({
   onSelect,
   text,
   reservedCharger,
+  className = "",
 }: {
   items: Charger[];
   id: string;
   onSelect: (chargerId: string) => void;
   text?: string;
+  className?: string;
   reservedCharger?: string | null;
 }) => {
   const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -24,7 +26,7 @@ const SelectCharger = ({
     }
   };
   return (
-    <div className="select-charger ">
+    <div className={`select-charger ${className}`}>
       <p className="textGreen">{text || "Select charger:"}</p>
       <select
         className="list-of-charger normalText2"

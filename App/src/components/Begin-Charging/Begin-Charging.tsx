@@ -150,34 +150,38 @@ const BeginCharging = (props: BeginChargingProps) => {
           style="primary"
           disabled={!ready}
         />
-        {!reservedCharger && <><div className="book-button-container">
-          {/* Book charger button */}
-          <Button
-            className={
-              isLoggedIn && ready ? "book-button" : "book-button disabled"
-            }
-            text={"Book Charger"}
-            onClick={() => {
-              console.log("Charger booked");
-              setSelectedBook(true);
-            }}
-            style="primary"
-            disabled={!isLoggedIn || !ready}
-          />
-          <div className="help-button">
-            <i className="bx bx-info-circle"></i>
-            <div className="tooltip">
-              You have 60 seconds to connect to the charger after you reserved
-              it
+        {!reservedCharger && (
+          <>
+            <div className="book-button-container">
+              {/* Book charger button */}
+              <Button
+                className={
+                  isLoggedIn && ready ? "book-button" : "book-button disabled"
+                }
+                text={"Book Charger"}
+                onClick={() => {
+                  console.log("Charger booked");
+                  setSelectedBook(true);
+                }}
+                style="primary"
+                disabled={!isLoggedIn || !ready}
+              />
+              <div className="help-button">
+                <i className="bx bx-info-circle"></i>
+                <div className="tooltip">
+                  You have 60 seconds to connect to the charger after you
+                  reserved it
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-        <div
-          className="mb-2 normalText warning"
-          style={{ display: isLoggedIn ? "none" : "block" }}
-        >
-          Login required for reservation
-        </div></>}
+            <div
+              className="mb-2 normalText warning"
+              style={{ display: isLoggedIn ? "none" : "block" }}
+            >
+              Login required for reservation
+            </div>
+          </>
+        )}
       </div>
     </>
   );
