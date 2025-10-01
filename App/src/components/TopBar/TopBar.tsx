@@ -35,8 +35,17 @@ const TopBar = () => {
       <NavLink
         to={"/bookings"}
         className={({ isActive }) =>
-          isActive ? "top-bar-item active" : !isLoggedIn ? "top-bar-item disabled" : "top-bar-item"
+          isActive
+            ? "top-bar-item active"
+            : !isLoggedIn
+            ? "top-bar-item disabled-booking"
+            : "top-bar-item"
         }
+        onClick={(e) => {
+          if (!isLoggedIn) {
+            e.preventDefault(); 
+          }
+        }}
       >
         Bookings
       </NavLink>
