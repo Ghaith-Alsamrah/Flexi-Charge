@@ -8,7 +8,6 @@ import { useAuth } from "../../globalComponents/Authotication/AuthContext";
 import DateTimePicker from "./Book-Charger/DateAndTime";
 import { useNavigate } from "react-router-dom";
 import { startChargingSession } from "../../http";
-import { testStations } from "../../http";
 
 type BeginChargingProps = {
   showContent: (content: string) => void;
