@@ -2,9 +2,13 @@ import "./NavBar.css";
 import LogoSideText from "../../assets/logoSideText";
 import Button from "../Button/Button";
 import { useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { useAuth } from "../../globalComponents/Authotication/AuthContext";
 
 const NavBar = () => {
   const navigate = useNavigate();
+  const { isLoggedIn, setIsLoggedIn } = useAuth();
+  const [dropdownOpen, setDropdownOpen] = useState(false);
 
   return (
     <div>
@@ -19,8 +23,56 @@ const NavBar = () => {
               Find charger
             </li>
             <li className="TextHoverEffect">About</li>
-            <li>
-              <Button text="My pages" style="secondary" onClick={() => {}} />
+
+            <li className="position-relative">
+              {isLoggedIn && (
+                <>
+                  <Button
+                    text="My Pages"
+                    style="primary"
+                    onClick={() => setDropdownOpen((prev) => !prev)}
+                    className="dropdown-button fw-light"
+                    icon={<i className="bx bx-caret-down"></i>}
+                  />
+                  {dropdownOpen && (
+                    <div className="menue position-absolute text-white rounded mt-2">
+                      <div
+                        className="d-flex align-items-center mb-1"
+                        style={{ fontSize: "2rem" }} // bigger text
+                      >
+                        My Pages
+                        <span className="ms-2 px-1">
+                          <i className="bx bx-caret-up"></i>
+                        </span>
+                      </div>
+
+                      <div className="dropdown-item-custom">Profile</div>
+                      <div className="dropdown-item-custom">Invoices</div>
+                      <div className="dropdown-item-custom">
+                        Charging History
+                      </div>
+                      <div
+                        className="dropdown-item-custom fw-bold"
+                        onClick={() => {
+                          setIsLoggedIn(false);
+                        }}
+                      >
+                        Log Out
+                      </div>
+                    </div>
+                  )}{" "}
+                </>
+              )}
+              {!isLoggedIn && (
+                <Button
+                  text="Log In"
+                  style="primary"
+                  onClick={() => {
+                    setIsLoggedIn(true);
+                  }}
+                  className="login-button"
+                />
+              )}
             </li>
           </ul>
         </div>

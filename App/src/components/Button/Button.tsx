@@ -6,6 +6,7 @@ interface ButtonProps {
   style: Style;
   className?: string;
   disabled?: boolean;
+  icon?: React.ReactNode;
 }
 
 const button = (props: ButtonProps) => {
@@ -15,7 +16,7 @@ const button = (props: ButtonProps) => {
       onClick={props.onClick}
       disabled={props.disabled}
     >
-      {props.text}
+      {props.text} {props.icon}
     </button>
   );
 };
