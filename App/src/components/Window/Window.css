@@ -1,8 +1,15 @@
 .window {
-  position: relative;
   background-color: var(--green4);
-  width: 70rem;
-  height: 40rem;
+  height: 65vh;
+  width: 100%;
+  align-self: center;
+  justify-self: center;
+  position: relative;
+
   border: 0.15rem solid var(--green4);
   border-radius: 1rem;
+  padding: 2rem;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overflow-x: hidden;
 }

@@ -39,4 +39,5 @@ npm install --save-dev @testing-library/user-event
 npm install --save-dev identity-obj-proxy // this install and the on under it for making the test work with fetch and with css
 npm install --save-dev whatwg-fetch 
 npm install @types/google.maps
-
+npm install @googlemaps/marker-advanced-markers
+npm install @googlemaps/markerclusterer

@@ -1,0 +1,53 @@
+.whiteBG {
+  background-color: var(--whiteBackground);
+}
+
+.stationTitleText {
+  font-size: var(--lgText);
+  color: var(--darkgreen);
+  margin: 0.2rem 0;
+  text-decoration: underline;
+  font-weight: 400;
+}
+
+.custom-divider {
+  border: none;
+  height: 2px;
+  background-color: var(--darkgreen);
+  margin: 1rem 0;
+  border-radius: 1px;
+}
+
+.thin-divider {
+  border: none;
+  height: 1px;
+  background-color: #e0e0e0;
+  margin: 0.5rem 0;
+}
+
+.idStyle {
+  background-color: var(--darkgreen);
+  font-size: var(--mdText);
+  color: white;
+  border-radius: 0.5rem;
+  padding: 0.1rem 0.6rem;
+}
+
+.station-info-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  border: 1px solid var(--green2);
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  padding-bottom: 1rem;
+}
+
+.text-start-edit {
+  text-align: end;
+  white-space: nowrap;
+}

@@ -1,6 +1,6 @@
 import { createBrowserRouter } from "react-router-dom";
 import MainLayout from "../components/Layout/MainLayout.tsx";
-import Window from "../components/Window/Window.tsx";
+import Map from "../components/Map/Map.tsx";
 import CodeEntry from "../components/CodeEntry/CodeEntry.tsx";
 import BookingOverview from "../components/BookingOverview/BookingOverview.tsx";
 import List from "../components/List/List.tsx";
@@ -15,7 +15,6 @@ export const routes = {
   profile: "/profile",
   beginCharging: "/begin-charging",
   cardPayment: "/cardPayment",
-  List: "/list",
 };
 
 export const router = createBrowserRouter([
@@ -25,15 +24,15 @@ export const router = createBrowserRouter([
     children: [
       {
         index: true,
-        element: <Window />,
+        element: <List />, // Default to List view
       },
       {
         path: routes.map,
-        element: <Window />,
+        element: <Map />,
       },
       {
         path: routes.list,
-        element: <Window />,
+        element: <List />,
       },
       {
         path: routes.code,
@@ -42,10 +41,6 @@ export const router = createBrowserRouter([
       {
         path: routes.bookings,
         element: <BookingOverview />,
-      },
-      {
-        path: routes.List,
-        element: <List />,
       },
     ],
   },

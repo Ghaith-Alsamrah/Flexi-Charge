@@ -89,7 +89,7 @@
 
 .disabled-black {
   background-color: var(--green2);
-  opacity: .45;
+  opacity: 0.45;
   color: black;
 }
 .card-button.disabled-black:hover {

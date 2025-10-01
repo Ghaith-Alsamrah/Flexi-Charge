@@ -1,28 +1,28 @@
 /* Rubriken ovanför */
 .code-entry-title {
-  color: #335B35;              
+  color: #335b35;
   font-family: "Inter", sans-serif;
   font-size: 22px;
   font-weight: 400;
-  text-align: center;          
-  margin-bottom: 50px;         
-  padding-top: 60px;           
+  text-align: center;
+  margin-bottom: 50px;
+  padding-top: 60px;
 }
 
 .input-fields {
   display: flex;
-  justify-content: center;     
-  margin: 50px;            
-  gap: 8px;                    
+  justify-content: center;
+  margin: 50px;
+  gap: 8px;
+  color: var(--darkgreen);
 }
 
 .digit-wrapper {
   position: relative;
   display: flex;
   align-items: center;
-  margin:6px
+  margin: 6px;
 }
-
 
 .digit-wrapper input {
   width: 40px;
@@ -33,64 +33,56 @@
   font-weight: 400;
   font-family: "Inria", sans-serif;
 
-  border: 1.2px solid #668960;   
+  border: 1.2px solid #668960;
   border-radius: 4px;
   background-color: #fff;
-
+  color: var(--darkgreen);
 }
 /*  line under digit */
 .digit-wrapper::after {
-  content:"";
+  content: "";
   position: absolute;
-  bottom: 6px;              
-  left: 15%;                 
-  right: 15%;                
-  height: 1px;               
-  background-color: #668960; 
+  bottom: 6px;
+  left: 15%;
+  right: 15%;
+  height: 1px;
+  background-color: #668960;
 }
 .digit-wrapper input:focus {
-  border: 1.2px solid #335B35; 
-  outline: none;               
+  border: 1.2px solid #335b35;
+  outline: none;
 }
-
 
 .digit-separator {
-  width: 14px;          
-  height: 3px;          
+  width: 14px;
+  height: 3px;
   background-color: #000;
   margin: 0.2px;
-  margin-top: 38px;       
+  margin-top: 38px;
 }
 
-
-
 .codeentry-button {
-  background-color: var(--green2);   /* grön bakgrund */
-  color: #fff;                 /* vit text */
+  background-color: var(--green2); /* grön bakgrund */
+  color: #fff; /* vit text */
   font-family: "Inter", sans-serif;
   font-size: 16px;
   font-weight: 500;
   text-align: center;
 
   border: none;
-  border-radius: 8px;          /* rundade hörn */
-  padding: 14px 28px;          /* storlek på knappen */
-  width: 100%;                 /* gör den avlång */
-  max-width: 350px;            /* max bredd */
-  margin: 20px auto 0 auto;    
+  border-radius: 8px; /* rundade hörn */
+  padding: 14px 28px; /* storlek på knappen */
+  width: 100%; /* gör den avlång */
+  max-width: 350px; /* max bredd */
+  margin: 20px auto 0 auto;
   display: block;
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
 
 .codeentry-button:disabled {
-  background-color: var(--green2); 
-  color: var(--whiteBackground);   
+  background-color: var(--green2);
+  color: var(--whiteBackground);
   opacity: 0.5;
   cursor: default;
 }
-
-
-
-
-

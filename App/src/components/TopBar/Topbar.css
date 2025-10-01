@@ -4,13 +4,14 @@
   justify-content: center;
   align-items: center;
   gap: 0;
+  align-self: center;
 }
 
 .top-bar-item {
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 17rem;
+  width: 18rem;
   height: 3rem;
   color: var(--green1);
   text-decoration: none;

@@ -6,6 +6,10 @@ interface ChargingCircleProps {
   progress: number;
 }
 
+interface ChargingInProgressProps {
+  closeOverlay?: () => void;
+}
+
 const SvgProgressCircle = (props: ChargingCircleProps) => {
   const circumference = 2 * Math.PI * 90;
   const offset = circumference * (1 - props.progress / 100);
@@ -41,12 +45,11 @@ const SvgProgressCircle = (props: ChargingCircleProps) => {
   );
 };
 
-const ChargingInProgress = () => {
+const ChargingInProgress = (props: ChargingInProgressProps) => {
   const carBatteryLevel = 90; // Example battery level that we will later take from the api.
 
   const [progress, setProgress] = useState(carBatteryLevel);
   const [Charging, setCharging] = useState(true);
-  const [show, setShow] = useState(true);
 
   const startCharging = () => {
     if (progress < 100) {
@@ -111,7 +114,9 @@ const ChargingInProgress = () => {
         {/************************************/}
         <Button
           text={Charging ? "Stop Charging" : "Close"}
-          onClick={Charging ? () => setCharging(false) : () => setShow(false)}
+          onClick={
+            Charging ? () => setCharging(false) : () => props.closeOverlay?.()
+          }
           style={Charging ? "danger" : "primary"}
         />
       </div>

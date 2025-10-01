@@ -2,8 +2,18 @@
   --navbar-height: 64px;
 }
 
-.app-content-with-navbar {
-  padding-top: var(--navbar-height);
+.app-content {
+  width: 100vw;
+  max-width: 100%;
+}
+
+.main-content {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  align-self: center;
+  justify-self: center;
+  padding-top: 10%;
 }
 
 @media (max-width: 576px) {

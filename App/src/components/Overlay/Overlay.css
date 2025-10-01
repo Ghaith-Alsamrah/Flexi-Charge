@@ -1,0 +1,10 @@
+.fixedSize {
+  width: 18rem;
+  height: auto;
+}
+
+.CloseButton {
+  cursor: pointer;
+  text-align: start;
+  padding-left: 1rem;
+}

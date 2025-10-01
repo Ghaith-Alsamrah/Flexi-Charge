@@ -1,4 +1,4 @@
-type Style = "primary" | "secondary" | "success" | "danger";
+type Style = "primary" | "secondary" | "success" | "danger"  | "none";
 
 interface ButtonProps {
   text: string;
@@ -8,9 +8,7 @@ interface ButtonProps {
   disabled?: boolean;
 }
 
-const button = (
-  props: ButtonProps,
-) => {
+const button = (props: ButtonProps) => {
   return (
     <button
       className={`button ${props.style} buttonText ${props.className}`}

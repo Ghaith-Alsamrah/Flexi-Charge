@@ -5,10 +5,10 @@ import TopBar from "../TopBar/TopBar.tsx";
 
 const MainLayout = () => {
   return (
-    <div className="">
+    <div className="app-content">
       <NavBar />
-      <TopBar />
-      <main>
+      <main className="main-content ">
+        <TopBar />
         <Outlet />
       </main>
     </div>
