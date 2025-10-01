@@ -124,7 +124,6 @@ describe('Integration testing with HTTP API sprint 1', () => {
     expect(data.status).toBe(404);
   });
 });
-*/
 /*
 describe('Integration testing with HTTP API sprint 2', () => {
   const test_health_check = 'health-check';
