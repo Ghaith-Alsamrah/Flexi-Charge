@@ -29,3 +29,14 @@
   color: var(--green1);
   text-decoration: underline;
 }
+.disabled {
+  background-color: var(--green3) !important;
+  opacity: 1 !important;
+  color: black !important;
+  border: 0.15rem solid var(--green4) !important;
+}
+
+.disabled:hover {
+  cursor: default !important;
+  text-decoration: none !important;
+}
