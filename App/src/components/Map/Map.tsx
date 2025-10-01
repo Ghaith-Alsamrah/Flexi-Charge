@@ -2,7 +2,6 @@ import GoogleMap from "./GoogleMap";
 import { useStations } from "../../globalComponents/ListOfStations/StationsContext";
 import "./Map.css";
 import { mapPinGreen, mapPinRed } from "./MapPins";
-import Window from "../Window/Window";
 import StationInfo from "../StationInfo/StationInfo";
 import { createRoot } from "react-dom/client";
 import type { ChargingStation } from "../../http";
@@ -149,7 +148,7 @@ const Map = () => {
   // ____________________________________________________________________________________________________________________________
 
   return (
-    <Window>
+    <>
       {selectedStation && (
         <Overlay
           show={showStation}
@@ -166,7 +165,7 @@ const Map = () => {
           }
         />
       </div>
-    </Window>
+    </>
   );
 };
 

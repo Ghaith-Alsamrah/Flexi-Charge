@@ -6,6 +6,7 @@ import BookingOverview from "../components/BookingOverview/BookingOverview.tsx";
 import List from "../components/List/List.tsx";
 import ChargingLayout from "../components/Layout/ChargingLayout.tsx";
 import ResetPassword from "../components/ResetPassword/ResetPassword.tsx";
+import Overlay from "../components/Overlay/Overlay.tsx";
 
 export const routes = {
   home: "/",
@@ -18,6 +19,7 @@ export const routes = {
   beginCharging: "/begin-charging",
   cardPayment: "/cardPayment",
   resetPassword: "/reset-password",
+  startSession: "start/:chargerId",
 };
 
 export const router = createBrowserRouter([
@@ -48,6 +50,12 @@ export const router = createBrowserRouter([
           {
             path: routes.bookings,
             element: <BookingOverview />,
+          },
+          {
+            path: routes.startSession,
+            element: (
+              <Overlay show={true} defaultContent={"chargingInProgress"} />
+            ),
           },
         ],
       },

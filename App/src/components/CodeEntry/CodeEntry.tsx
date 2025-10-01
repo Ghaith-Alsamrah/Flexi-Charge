@@ -1,7 +1,6 @@
 import "./CodeEntry.css";
 import Button from "../Button/Button";
 import { useState, useRef, useEffect } from "react";
-import Window from "../Window/Window";
 import Overlay from "../Overlay/Overlay";
 import { useStations } from "../../globalComponents/ListOfStations/StationsContext";
 import type { ChargingStation } from "../../http";
@@ -93,7 +92,7 @@ export default function CodeEntry() {
           />
         )}
       </div>
-      <Window>
+      <>
         <div className="mt-3">
           <h3 className="code-entry-title">
             Enter the Code written on the charger
@@ -130,7 +129,7 @@ export default function CodeEntry() {
             />
           </div>
         </div>
-      </Window>
+      </>
     </div>
   );
 }

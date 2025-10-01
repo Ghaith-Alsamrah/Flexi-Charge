@@ -6,6 +6,8 @@ import type { ChargingStation } from "../../http"; // Import types
 import mapPin from "../../graphics/SmallMapPin";
 import { useAuth } from "../../globalComponents/Authotication/AuthContext";
 import DateTimePicker from "./Book-Charger/DateAndTime";
+import { useNavigate } from "react-router-dom";
+import { startChargingSession } from "../../http";
 
 type BeginChargingProps = {
   showContent: (content: string) => void;
@@ -16,7 +18,9 @@ type BeginChargingProps = {
 const BeginCharging = (props: BeginChargingProps) => {
   const { isLoggedIn } = useAuth();
 
-  const { station, showContent, reservedCharger } = props;
+  const { station, reservedCharger } = props;
+
+  const navigate = useNavigate();
 
   // State to track what the user has selected (charger & payment method)
   const [userHasSelected, setUserHasSelected] = useState({
@@ -140,13 +144,20 @@ const BeginCharging = (props: BeginChargingProps) => {
               : "connect-button disabled"
           }
           text={"Connect"}
-          onClick={() => {
-            if (userHasSelected.selectedPayment === "invoice") {
-              showContent("chargingInProgress"); // Start charging process
-            } else {
-              showContent("cardPayment"); // Navigate to car payment page
-            }
+          // ___________________________________________________________________________________________________ Handle the connect button ________________________________________________
+          onClick={async () => {
+            const chargerId = userHasSelected.selectedCharger;
+            const paymentMethod = userHasSelected.selectedPayment;
+            const cardDetails = {
+              number: "424242424",
+              expiryDate: "12/34",
+              csv: "123",
+            };
+
+            startChargingSession(chargerId!, paymentMethod!, cardDetails);
+            navigate(`/findCharger/start/${chargerId}`);
           }}
+          // _____________________________________________________________________________________________________________________________________________________________________________
           style="primary"
           disabled={!ready}
         />

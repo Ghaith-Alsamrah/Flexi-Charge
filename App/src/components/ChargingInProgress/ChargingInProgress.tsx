@@ -1,18 +1,17 @@
 import { useEffect, useState } from "react";
 import mapPin from "../../graphics/SmallMapPin";
 import Button from "../Button/Button";
+import { useNavigate } from "react-router-dom";
+import { stopChargingSession } from "../../http";
 
 interface ChargingCircleProps {
   progress: number;
 }
 
-interface ChargingInProgressProps {
-  closeOverlay?: () => void;
-}
-
 const SvgProgressCircle = (props: ChargingCircleProps) => {
   const circumference = 2 * Math.PI * 90;
   const offset = circumference * (1 - props.progress / 100);
+
   return (
     <svg
       width="200"
@@ -45,9 +44,9 @@ const SvgProgressCircle = (props: ChargingCircleProps) => {
   );
 };
 
-const ChargingInProgress = (props: ChargingInProgressProps) => {
+const ChargingInProgress = () => {
   const carBatteryLevel = 90; // Example battery level that we will later take from the api.
-
+  const navigate = useNavigate();
   const [progress, setProgress] = useState(carBatteryLevel);
   const [Charging, setCharging] = useState(true);
 
@@ -115,7 +114,15 @@ const ChargingInProgress = (props: ChargingInProgressProps) => {
         <Button
           text={Charging ? "Stop Charging" : "Close"}
           onClick={
-            Charging ? () => setCharging(false) : () => props.closeOverlay?.()
+            Charging
+              ? () => {
+                  //_________________________________________________ When stopping charging __________________________________________________
+                  const sessionID = "";
+                  setCharging(false);
+                  stopChargingSession(sessionID);
+                }
+              : //___________________________________________________________________________________________________________________________
+                () => navigate("/findCharger/map")
           }
           style={Charging ? "danger" : "primary"}
         />
