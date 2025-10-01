@@ -1,6 +1,7 @@
 import Button from "../Button/Button";
 import "./ReserPassword.css";
 import { useState } from "react";
+import Window from "../Window/Window";
 
 const ResetPassword = () => {
   const [emailSent, setEmailSent] = useState(false);
@@ -17,7 +18,7 @@ const ResetPassword = () => {
         <div className="top-bar-item active">Profile</div>
         <div className="top-bar-item">Invoices</div>
       </div>
-      <div className="reset-password-content">
+      <Window>
         <div className="reset-password-form">
           <h1>Reset Password</h1>
           {!emailSent && (
@@ -48,7 +49,7 @@ const ResetPassword = () => {
             </>
           )}
         </div>
-      </div>
+      </Window>
     </div>
   );
 };
