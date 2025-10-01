@@ -27,10 +27,6 @@ export const router = createBrowserRouter([
     element: <MainLayout />,
     children: [
       {
-        index: true,
-        element: <HomePage />, // Default to Home view
-      },
-      {
         path: routes.resetPassword,
         element: <ResetPassword />,
       },
