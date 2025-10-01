@@ -4,6 +4,7 @@ import Window from "../components/Window/Window.tsx";
 import CodeEntry from "../components/CodeEntry/CodeEntry.tsx";
 import BookingOverview from "../components/BookingOverview/BookingOverview.tsx";
 import List from "../components/List/List.tsx";
+import BookingDetails from "../components/BookingDetails/BookingDetails.tsx";
 
 export const routes = {
   home: "/",
@@ -15,6 +16,7 @@ export const routes = {
   profile: "/profile",
   beginCharging: "/begin-charging",
   cardPayment: "/cardPayment",
+  bookingDetails: "/bookingdetails", 
 };
 
 export const router = createBrowserRouter([
@@ -41,6 +43,10 @@ export const router = createBrowserRouter([
       {
         path: routes.bookings,
         element: <BookingOverview />,
+      },
+      {
+        path: routes.bookingDetails, 
+        element: <BookingDetails />,
       },
     ],
   },
