@@ -18,7 +18,7 @@ const NavBar = () => {
           <ul className="navbar-nav d-flex flex-row align-items-center gap-5 mb-0 bigText">
             <li
               className="TextHoverEffect"
-              onClick={() => navigate("/find-charger")}
+              onClick={() => navigate("/charging/map")}
             >
               Find charger
             </li>
