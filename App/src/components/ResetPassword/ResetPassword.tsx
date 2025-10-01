@@ -1,6 +1,15 @@
 import Button from "../Button/Button";
 import "./ReserPassword.css";
+import { useState } from "react";
+
 const ResetPassword = () => {
+  const [emailSent, setEmailSent] = useState(false);
+
+  const handleSendEmail = () => {
+    // Simulate sending email
+    setEmailSent(true);
+  };
+
   return (
     <div className="reset-password-page">
       <h1 className="page-title">My Pages</h1>
@@ -11,15 +20,33 @@ const ResetPassword = () => {
       <div className="reset-password-content">
         <div className="reset-password-form">
           <h1>Reset Password</h1>
-          <h2>Fill in your email to receive a link to</h2>
-            <h3>reset your password</h3>
-          <input type="email" name="email" id="email" />
-          <Button
-            text="Reset Password"
-            style="primary"
-            onClick={() => {}}
-            className="reset-password-button"
-          />
+          {!emailSent && (
+            <>
+              <h2>Fill in your email to receive a link to</h2>
+              <h3>reset your password</h3>
+              <input type="email" name="email" id="email" />
+              <Button
+                text="Reset Password"
+                style="primary"
+                onClick={() => {
+                  handleSendEmail();
+                }}
+                className="reset-password-button"
+              />
+            </>
+          )}
+          {emailSent && (
+            <>
+              <h2>A link has been sent with a link to </h2>
+              <h3>restore your password</h3>
+              <Button
+                text="Back to Login"
+                style="primary"
+                onClick={() => {}}
+                className="reset-password-button"
+              />
+            </>
+          )}
         </div>
       </div>
     </div>
