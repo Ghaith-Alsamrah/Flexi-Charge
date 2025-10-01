@@ -14,7 +14,7 @@ const ResetPassword = () => {
     <div className="reset-password-page">
       <h1 className="page-title">My Pages</h1>
       <div className="top-bar">
-        <div className="top-bar-item">Profile</div>
+        <div className="top-bar-item active">Profile</div>
         <div className="top-bar-item">Invoices</div>
       </div>
       <div className="reset-password-content">
