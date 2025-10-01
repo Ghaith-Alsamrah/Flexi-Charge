@@ -1,5 +1,6 @@
 import { useStations } from "../../globalComponents/ListOfStations/StationsContext";
 import "./List.css";
+import Window from "../Window/Window";
 import logoGreenSmall from "../../assets/logoGreenSmall";
 import type { ChargingStation } from "../../http";
 import Overlay from "../Overlay/Overlay";
@@ -31,7 +32,10 @@ const List = () => {
   };
 
   return (
-    <>
+    <Window
+      ref={windowRef}
+      style={{ overflowY: showStation ? "hidden" : "auto" }}
+    >
       <Overlay
         show={showStation}
         defaultContent="beginCharging"
@@ -68,7 +72,7 @@ const List = () => {
           ))}
         </div>
       </div>
-    </>
+    </Window>
   );
 };
 

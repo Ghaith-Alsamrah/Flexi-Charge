@@ -137,6 +137,10 @@ export const stopChargingSession = async (sessionId: string) => {
         `Failed to stop session: ${errorData.message || response.statusText}`
       );
     }
+
+    const data = await response.json();
+    return data;
+
     console.log("Check the response of stop charging", response.status);
   } catch (error) {
     if (error instanceof Error) {

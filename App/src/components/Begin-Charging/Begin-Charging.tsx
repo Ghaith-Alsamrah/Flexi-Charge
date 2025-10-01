@@ -8,6 +8,7 @@ import { useAuth } from "../../globalComponents/Authotication/AuthContext";
 import DateTimePicker from "./Book-Charger/DateAndTime";
 import { useNavigate } from "react-router-dom";
 import { startChargingSession } from "../../http";
+import { testStations } from "../../http";
 
 type BeginChargingProps = {
   showContent: (content: string) => void;
@@ -153,6 +154,7 @@ const BeginCharging = (props: BeginChargingProps) => {
               expiryDate: "12/34",
               csv: "123",
             };
+            // testStations();
 
             startChargingSession(chargerId!, paymentMethod!, cardDetails);
             navigate(`/findCharger/start/${chargerId}`);

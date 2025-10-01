@@ -56,7 +56,7 @@ const Overlay: React.FC<OverlayProps> = (props: OverlayProps) => {
                 reservedCharger={props.reservedCharger}
               />
             ) : content === "chargingInProgress" ? (
-              <ChargingInProgress closeOverlay={closeOverlay} />
+              <ChargingInProgress />
             ) : content === "cardPayment" ? (
               <CardPayment />
             ) : null}

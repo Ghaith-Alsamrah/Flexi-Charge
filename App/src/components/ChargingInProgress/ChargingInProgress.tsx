@@ -49,6 +49,7 @@ const ChargingInProgress = () => {
   const navigate = useNavigate();
   const [progress, setProgress] = useState(carBatteryLevel);
   const [Charging, setCharging] = useState(true);
+  const [response, setResponse] = useState("");
 
   const startCharging = () => {
     if (progress < 100) {
@@ -115,11 +116,23 @@ const ChargingInProgress = () => {
           text={Charging ? "Stop Charging" : "Close"}
           onClick={
             Charging
-              ? () => {
+              ? async () => {
                   //_________________________________________________ When stopping charging __________________________________________________
-                  const sessionID = "";
-                  setCharging(false);
-                  stopChargingSession(sessionID);
+                  try {
+                    const sessionID = "11";
+                    setCharging(false);
+                    console.log("Stopping charging session...");
+                    const response = await stopChargingSession(sessionID);
+                    setResponse(JSON.stringify(response));
+                    console.log("The response from stop session", response);
+                  } catch (error) {
+                    console.error("Error stopping session:", error);
+                    setResponse(
+                      `Error: ${
+                        error instanceof Error ? error.message : "Unknown error"
+                      }`
+                    );
+                  }
                 }
               : //___________________________________________________________________________________________________________________________
                 () => navigate("/findCharger/map")
@@ -127,6 +140,8 @@ const ChargingInProgress = () => {
           style={Charging ? "danger" : "primary"}
         />
       </div>
+
+      <div> The prove that end 2 end is working{response}</div>
     </>
   );
 };
