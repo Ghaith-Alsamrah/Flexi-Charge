@@ -5,7 +5,7 @@ const TopBar = () => {
   return (
     <div className="top-bar">
       <NavLink
-        to={"/map"}
+        to={"map"}
         className={({ isActive }) =>
           isActive ? "top-bar-item active" : "top-bar-item"
         }
@@ -13,7 +13,7 @@ const TopBar = () => {
         Map
       </NavLink>
       <NavLink
-        to={"/list"}
+        to={"list"}
         className={({ isActive }) =>
           isActive ? "top-bar-item active" : "top-bar-item"
         }
@@ -21,7 +21,7 @@ const TopBar = () => {
         List
       </NavLink>
       <NavLink
-        to={"/code"}
+        to={"code"}
         className={({ isActive }) =>
           isActive ? "top-bar-item active" : "top-bar-item"
         }
@@ -29,7 +29,7 @@ const TopBar = () => {
         Code
       </NavLink>
       <NavLink
-        to={"/bookings"}
+        to={"bookings"}
         className={({ isActive }) =>
           isActive ? "top-bar-item active" : "top-bar-item"
         }

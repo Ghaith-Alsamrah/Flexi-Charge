@@ -2,7 +2,7 @@ import "./NavBar.css";
 import LogoSideText from "../../assets/logoSideText";
 import Button from "../Button/Button";
 import { useNavigate } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useAuth } from "../../globalComponents/Authotication/AuthContext";
 
 const NavBar = () => {
@@ -18,7 +18,7 @@ const NavBar = () => {
           <ul className="navbar-nav d-flex flex-row align-items-center gap-5 mb-0 bigText">
             <li
               className="TextHoverEffect"
-              onClick={() => navigate("/find-charger")}
+              onClick={() => navigate("/charging/map")}
             >
               Find charger
             </li>
