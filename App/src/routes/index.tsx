@@ -9,11 +9,11 @@ import ResetPassword from "../components/ResetPassword/ResetPassword.tsx";
 
 export const routes = {
   home: "/",
-  list: "/charging/list",
-  map: "/charging/map",
-  code: "/charging/code",
-  bookings: "/charging/bookings",
-  charging: "/charging",
+  list: "list",
+  map: "map",
+  code: "code",
+  bookings: "bookings",
+  findCharger: "/findCharger",
   profile: "/profile",
   beginCharging: "/begin-charging",
   cardPayment: "/cardPayment",
@@ -30,7 +30,7 @@ export const router = createBrowserRouter([
         element: <ResetPassword />,
       },
       {
-        path: routes.charging,
+        path: routes.findCharger,
         element: <ChargingLayout />,
         children: [
           {
