@@ -6,7 +6,7 @@ const MainLayout = () => {
   return (
     <div className="app-content">
       <NavBar />
-      <main className="main-content ">
+      <main className="main-content">
         <Outlet />
       </main>
     </div>

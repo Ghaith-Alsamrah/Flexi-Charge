@@ -68,7 +68,7 @@ const NavBar = () => {
                   text="Log In"
                   style="primary"
                   onClick={() => {
-                    setIsLoggedIn(true);
+                    navigate("/reset-password");
                   }}
                   className="login-button"
                 />

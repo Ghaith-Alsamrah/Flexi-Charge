@@ -6,6 +6,7 @@ import BookingOverview from "../components/BookingOverview/BookingOverview.tsx";
 import List from "../components/List/List.tsx";
 import HomePage from "../components/HomePage/HomePage.tsx";
 import ChargingLayout from "../components/Layout/ChargingLayout.tsx";
+import ResetPassword from "../components/ResetPassword/ResetPassword.tsx";
 
 export const routes = {
   home: "/",
@@ -17,6 +18,7 @@ export const routes = {
   profile: "/profile",
   beginCharging: "/begin-charging",
   cardPayment: "/cardPayment",
+  resetPassword: "/reset-password",
 };
 
 export const router = createBrowserRouter([
@@ -27,6 +29,10 @@ export const router = createBrowserRouter([
       {
         index: true,
         element: <HomePage />, // Default to Home view
+      },
+      {
+        path: routes.resetPassword,
+        element: <ResetPassword />,
       },
       {
         path: routes.charging,
