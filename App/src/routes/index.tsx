@@ -8,7 +8,8 @@ import List from "../components/List/List.tsx";
 import ChargingLayout from "../components/Layout/ChargingLayout.tsx";
 import ResetPassword from "../components/ResetPassword/ResetPassword.tsx";
 
-import ChangePassword from "../components/ChangePassword/ChangePassword.tsx";
+import Overlay from "../components/Overlay/Overlay.tsx";
+import BookingDetails from "../components/BookingDetails/BookingDetails.tsx";
 
 export const routes = {
   home: "/",

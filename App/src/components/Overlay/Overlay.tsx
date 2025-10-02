@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from "react";
-import BeginCharging from "../Begin-Charging/Begin-Charging";
-import CardPayment from "../CardPayment/CardPayment";
-import ChargingInProgress from "../ChargingInProgress/ChargingInProgress";
-import "./Overlay.css";
-import type { ChargingStation } from "../../http";
+import React, { useEffect, useState } from 'react';
+import BeginCharging from '../Begin-Charging/Begin-Charging';
+import CardPayment from '../CardPayment/CardPayment';
+import ChargingInProgress from '../ChargingInProgress/ChargingInProgress';
+import './Overlay.css';
+import type { ChargingStation } from '../../http';
 // -------------------------------------------------------------------------------------------------------------------------------------------------------
 type OverlayProps = {
   show: boolean;
@@ -33,9 +33,9 @@ const Overlay: React.FC<OverlayProps> = (props: OverlayProps) => {
     <div
       tabIndex={-1}
       style={{
-        backgroundColor: "rgba(220, 220, 220, 0.5)",
-        borderRadius: "1rem",
-        position: "absolute",
+        backgroundColor: 'rgba(220, 220, 220, 0.5)',
+        borderRadius: '1rem',
+        position: 'absolute',
         top: 0,
         left: 0,
         right: 0,
@@ -47,18 +47,18 @@ const Overlay: React.FC<OverlayProps> = (props: OverlayProps) => {
         x
       </div>
       <div className="centeredBoxInRelative fixedSize">
-        <div className="overlay-style" style={{ pointerEvents: "auto" }}>
+        <div className="overlay-style" style={{ pointerEvents: 'auto' }}>
           <div tabIndex={1000}>
-            {content === "beginCharging" ? (
+            {content === 'beginCharging' ? (
               <BeginCharging
                 showContent={showContent}
                 station={props.station}
                 reservedCharger={props.reservedCharger}
               />
-            ) : content === "chargingInProgress" ? (
+            ) : content === 'chargingInProgress' ? (
               <ChargingInProgress />
-            ) : content === "cardPayment" ? (
-              <CardPayment />
+            ) : content === 'cardPayment' ? (
+              <CardPayment showContent={showContent} />
             ) : null}
           </div>
         </div>
