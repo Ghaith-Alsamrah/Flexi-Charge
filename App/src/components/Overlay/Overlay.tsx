@@ -59,7 +59,7 @@ const Overlay: React.FC<OverlayProps> = (props: OverlayProps) => {
             ) : content === "chargingInProgress" ? (
               <ChargingInProgress />
             ) : content === "cardPayment" ? (
-              <CardPayment />
+              <CardPayment showContent={showContent} />
             ) : null}
           </div>
         </div>
