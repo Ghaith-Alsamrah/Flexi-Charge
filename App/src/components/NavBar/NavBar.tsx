@@ -24,7 +24,11 @@ const NavBar = () => {
             >
               Find charger
             </li>
-            <li className="TextHoverEffect">About</li>
+            <li className="TextHoverEffect"
+              onClick={() => navigate("aboutus")}
+            >
+              About us
+              </li>
 
             <li className="position-relative">
               {isLoggedIn && (
