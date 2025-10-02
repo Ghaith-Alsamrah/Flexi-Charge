@@ -17,7 +17,7 @@ export const routes = {
   findCharger: "/findCharger",
   profile: "/profile",
   beginCharging: "/begin-charging",
-  bookingDetails: "/bookingdetails", 
+  bookingDetails: "bookingdetails", 
   cardPayment: "/cardPayment",
   resetPassword: "/reset-password",
 };
