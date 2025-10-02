@@ -8,7 +8,7 @@ const CreateAccount = () => {
     <Window className="">
       <h1 className="bigText pb-3">Create Account</h1>
 
-      <div className="d-flex flex-row justify-content-between gap-5 mb-6">
+      <div className="d-flex flex-row justify-content-between gap-5 mb-5">
         {/* ________________________________________________ Left Column ________________________________________________ */}
         <div className="d-flex flex-column gap-3 flex-fill">
           <div className="d-flex flex-column text-start bigText">
