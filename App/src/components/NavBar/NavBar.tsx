@@ -4,11 +4,13 @@ import Button from "../Button/Button";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { useAuth } from "../../globalComponents/Authotication/AuthContext";
+import LoginOverlay from "../LogIn/LoginOverlay";
 
 const NavBar = () => {
   const navigate = useNavigate();
   const { isLoggedIn, setIsLoggedIn } = useAuth();
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [showLogin, setShowLogin] = useState(false);
 
   return (
     <div>
@@ -67,12 +69,11 @@ const NavBar = () => {
                 <Button
                   text="Log In"
                   style="primary"
-                  onClick={() => {
-                    setIsLoggedIn(true);
-                  }}
+                  onClick={() => setShowLogin(true)}
                   className="login-button"
                 />
               )}
+              {showLogin && <LoginOverlay onClose={() => setShowLogin(false)} />}
             </li>
           </ul>
         </div>
