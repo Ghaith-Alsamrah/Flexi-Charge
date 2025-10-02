@@ -1,0 +1,95 @@
+
+import React from "react";
+import Button from "../Button/Button";
+import "./Login.css";
+import loginImage from "../LogIn/signin.png";
+import { useAuth } from "../../globalComponents/Authotication/AuthContext";
+
+
+type LoginProps = {
+  onSuccess?: () => void;
+};
+
+const Login: React.FC<LoginProps> = ({ onSuccess }) => {
+  const { setIsLoggedIn } = useAuth();
+  const [email, setEmail] = React.useState("");
+  const [password, setPassword] = React.useState("");
+  const [rememberMe, setRememberMe] = React.useState(false); 
+
+  const mockUser = {
+    email: "admin",
+    password: "test123",
+  };
+
+  const handleLogin = () => {
+    if (email === mockUser.email && password === mockUser.password) {
+      console.log("✅ Login successful");
+      setIsLoggedIn(true);
+      onSuccess?.();
+    } else {
+      alert("Invalid credentials");
+    }
+  };
+
+  return (
+
+    <div className="login-box">
+
+      <div className="login-image">
+        <img src={loginImage} alt="Login" />
+      </div>
+
+      <div className="login-form">
+        <h1>Sign in</h1>
+
+        <div className="form-group">
+          <label htmlFor="email">Email</label>
+          <input
+            id="email"
+            type="text"
+            className="login-input"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+        </div>
+
+        <div className="form-group">
+          <label htmlFor="password">Password</label>
+          <input
+            id="password"
+            type="password"
+            className="login-input"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+        </div>
+
+        <div className="form-options">
+          <div className="remember-wrap">
+            <input
+              id="rememberMe"
+              type="checkbox"
+              checked={rememberMe}
+              onChange={(e) => setRememberMe(e.target.checked)}
+            />
+            <label htmlFor="rememberMe">Remember me</label>
+          </div>
+          <a href="/">Forgot your password?</a>
+        </div>
+
+        <Button
+          text="Log in"
+          onClick={handleLogin}
+          style="primary"
+          className="login-button"
+        />
+
+        <a href="/" id="register">Don't have an account? Sign up here</a>
+
+      </div>
+    </div>
+
+  );
+};
+
+export default Login;

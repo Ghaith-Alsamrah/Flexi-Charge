@@ -5,7 +5,8 @@ import "./Begin-Charging.css"; // Import component CSS
 import type { ChargingStation } from "../../http"; // Import types
 import mapPin from "../../graphics/SmallMapPin";
 import { useAuth } from "../../globalComponents/Authotication/AuthContext";
-import DateTimePicker from "./Book-Charger/DateAndTime";
+import DateTimePicker from "./Date and time/DateAndTime";
+import DateTimeInput from "./Date and time/DateTimeInput";
 
 type BeginChargingProps = {
   showContent: (content: string) => void;
@@ -64,6 +65,8 @@ const BeginCharging = (props: BeginChargingProps) => {
         <h5 className="normalText text-decoration-underline">
           Reserved Charer
         </h5>
+      ) : userHasSelected.selectedBook ? (
+        <h5 className="normalText text-decoration-underline">Book Charger</h5>
       ) : (
         <h5 className="normalText text-decoration-underline">Begin Charging</h5>
       )}
@@ -89,7 +92,12 @@ const BeginCharging = (props: BeginChargingProps) => {
         onSelect={(chargerId: string) => setSelectedCharger(chargerId)}
       />
 
-      {userHasSelected.selectedBook ? <DateTimePicker /> : null}
+      {userHasSelected.selectedBook ? (
+        <>
+          <DateTimeInput />
+          <DateTimePicker />
+        </>
+      ) : null}
 
       <hr className="form-divider underline" />
       {/*--------------------------------------------------------------------------------------------------------*/}
