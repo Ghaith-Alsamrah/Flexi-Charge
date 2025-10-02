@@ -4,6 +4,7 @@ import Map from "../components/Map/Map.tsx";
 import CodeEntry from "../components/CodeEntry/CodeEntry.tsx";
 import BookingOverview from "../components/BookingOverview/BookingOverview.tsx";
 import List from "../components/List/List.tsx";
+import BookingDetails from "../components/BookingDetails/BookingDetails.tsx";
 import ChargingLayout from "../components/Layout/ChargingLayout.tsx";
 import ResetPassword from "../components/ResetPassword/ResetPassword.tsx";
 
@@ -16,6 +17,7 @@ export const routes = {
   findCharger: "/findCharger",
   profile: "/profile",
   beginCharging: "/begin-charging",
+  bookingDetails: "/bookingdetails", 
   cardPayment: "/cardPayment",
   resetPassword: "/reset-password",
 };
@@ -48,6 +50,10 @@ export const router = createBrowserRouter([
           {
             path: routes.bookings,
             element: <BookingOverview />,
+          },
+          {
+            path: routes.bookingDetails, 
+            element: <BookingDetails />,
           },
         ],
       },
