@@ -74,7 +74,7 @@ const Login: React.FC<LoginProps> = ({ onSuccess }) => {
             />
             <label htmlFor="rememberMe">Remember me</label>
           </div>
-          <a href="/">Forgot your password?</a>
+          <a href="/reset-password">Forgot your password?</a>
         </div>
 
         <Button

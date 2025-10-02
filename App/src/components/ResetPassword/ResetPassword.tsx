@@ -1,10 +1,12 @@
 import Button from "../Button/Button";
-import "./ReserPassword.css";
+import "./ResetPassword.css";
 import { useState } from "react";
 import Window from "../Window/Window";
+import { useNavigate } from "react-router-dom";
 
 const ResetPassword = () => {
   const [emailSent, setEmailSent] = useState(false);
+  const navigate = useNavigate();
 
   const handleSendEmail = () => {
     // Simulate sending email
@@ -43,7 +45,7 @@ const ResetPassword = () => {
               <Button
                 text="Back to Login"
                 style="primary"
-                onClick={() => {}}
+                onClick={() => {navigate("/")}}
                 className="reset-password-button"
               />
             </>

@@ -7,6 +7,7 @@ import List from "../components/List/List.tsx";
 import BookingDetails from "../components/BookingDetails/BookingDetails.tsx";
 import ChargingLayout from "../components/Layout/ChargingLayout.tsx";
 import ResetPassword from "../components/ResetPassword/ResetPassword.tsx";
+import ChangePassword from "../components/ChangePassword/ChangePassword.tsx";
 
 export const routes = {
   home: "/",
@@ -20,6 +21,7 @@ export const routes = {
   bookingDetails: "bookingdetails", 
   cardPayment: "/cardPayment",
   resetPassword: "/reset-password",
+  changePassword: "/change-password",
 };
 
 export const router = createBrowserRouter([
@@ -30,6 +32,10 @@ export const router = createBrowserRouter([
       {
         path: routes.resetPassword,
         element: <ResetPassword />,
+      },
+      {
+        path: routes.changePassword,
+        element: <ChangePassword />,
       },
       {
         path: routes.findCharger,
