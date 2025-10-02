@@ -42,7 +42,7 @@ const List = () => {
         onClose={handleCloseOverlay}
         station={clickedStation}
       />
-      <div className="py-5 px-5">
+      <div className="">
         <div className="d-flex flex-column">
           {stations.map((station) => (
             // ************************************** One station dev ************************************************

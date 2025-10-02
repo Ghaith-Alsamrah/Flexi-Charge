@@ -7,8 +7,9 @@ import List from "../components/List/List.tsx";
 
 import ChargingLayout from "../components/Layout/ChargingLayout.tsx";
 import ResetPassword from "../components/ResetPassword/ResetPassword.tsx";
-
-import ChangePassword from "../components/ChangePassword/ChangePassword.tsx";
+import BookingDetails from "../components/BookingDetails/BookingDetails.tsx";
+import ChargingInProgressComposition from "../compositions/chargingInProgressComposition.tsx";
+import CreateAccount from "../components/CreateAccount/CreateAccount.tsx";
 
 export const routes = {
   home: "/",
@@ -24,6 +25,7 @@ export const routes = {
   resetPassword: "/reset-password",
   startSession: "start/:chargerId",
   changePassword: "/change-password",
+  createAccount: "/create-account",
 };
 
 export const router = createBrowserRouter([
@@ -34,6 +36,10 @@ export const router = createBrowserRouter([
       {
         path: routes.resetPassword,
         element: <ResetPassword />,
+      },
+      {
+        path: routes.createAccount,
+        element: <CreateAccount />,
       },
 
       {
@@ -58,9 +64,7 @@ export const router = createBrowserRouter([
           },
           {
             path: routes.startSession,
-            element: (
-              <Overlay show={true} defaultContent={"chargingInProgress"} />
-            ),
+            element: <ChargingInProgressComposition />,
           },
           {
             path: routes.bookingDetails,

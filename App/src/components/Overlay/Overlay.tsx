@@ -4,6 +4,7 @@ import CardPayment from "../CardPayment/CardPayment";
 import ChargingInProgress from "../ChargingInProgress/ChargingInProgress";
 import "./Overlay.css";
 import type { ChargingStation } from "../../http";
+
 // -------------------------------------------------------------------------------------------------------------------------------------------------------
 type OverlayProps = {
   show: boolean;

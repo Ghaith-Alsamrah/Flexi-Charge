@@ -1,10 +1,8 @@
-
 import React from "react";
 import Button from "../Button/Button";
 import "./Login.css";
 import loginImage from "../LogIn/signin.png";
 import { useAuth } from "../../globalComponents/Authotication/AuthContext";
-
 
 type LoginProps = {
   onSuccess?: () => void;
@@ -14,7 +12,7 @@ const Login: React.FC<LoginProps> = ({ onSuccess }) => {
   const { setIsLoggedIn } = useAuth();
   const [email, setEmail] = React.useState("");
   const [password, setPassword] = React.useState("");
-  const [rememberMe, setRememberMe] = React.useState(false); 
+  const [rememberMe, setRememberMe] = React.useState(false);
 
   const mockUser = {
     email: "admin",
@@ -32,9 +30,7 @@ const Login: React.FC<LoginProps> = ({ onSuccess }) => {
   };
 
   return (
-
     <div className="login-box">
-
       <div className="login-image">
         <img src={loginImage} alt="Login" />
       </div>
@@ -84,11 +80,11 @@ const Login: React.FC<LoginProps> = ({ onSuccess }) => {
           className="login-button"
         />
 
-        <a href="/" id="register">Don't have an account? Sign up here</a>
-
+        <a href="/create-account" id="register">
+          Don't have an account? Sign up here
+        </a>
       </div>
     </div>
-
   );
 };
 

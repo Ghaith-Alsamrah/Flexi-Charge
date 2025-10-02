@@ -193,3 +193,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+.input {
+  color: black;
+}

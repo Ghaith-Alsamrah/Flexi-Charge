@@ -7,6 +7,7 @@ import { createRoot } from "react-dom/client";
 import type { ChargingStation } from "../../http";
 import React, { useState, useCallback, useRef } from "react";
 import Overlay from "../Overlay/Overlay";
+import Window from "../Window/Window.tsx";
 
 const Map = () => {
   const [showStation, setShowStation] = useState(false);
@@ -148,7 +149,7 @@ const Map = () => {
   // ____________________________________________________________________________________________________________________________
 
   return (
-    <>
+    <Window>
       {selectedStation && (
         <Overlay
           show={showStation}
@@ -165,7 +166,7 @@ const Map = () => {
           }
         />
       </div>
-    </>
+    </Window>
   );
 };
 

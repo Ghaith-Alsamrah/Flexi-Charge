@@ -1,0 +1,25 @@
+.holla {
+  color: #4caf50;
+}
+
+.w4 {
+  width: 35%;
+}
+
+.wFull {
+  width: 100%;
+}
+
+.whiteBG2 {
+  background-color: white;
+  color: black;
+  border-radius: 0.6rem;
+  border: none;
+  padding: 0.3rem;
+  width: 100%;
+  outline: none;
+}
+
+.inputBlack {
+  color: black;
+}

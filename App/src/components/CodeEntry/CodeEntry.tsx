@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import Overlay from "../Overlay/Overlay";
 import { useStations } from "../../globalComponents/ListOfStations/StationsContext";
 import type { ChargingStation } from "../../http";
+import Window from "../Window/Window";
 
 export default function CodeEntry() {
   const [values, setValues] = useState<string[]>(Array(6).fill(""));
@@ -78,58 +79,55 @@ export default function CodeEntry() {
 
   const isComplete = values.join("").length === 6;
   return (
-    <div className="relativeBox">
-      <div className="fullSpaceBoxInRelative">
-        {showOverlay && (
-          <Overlay
-            show={showOverlay}
-            defaultContent="beginCharging"
-            station={selectedStation}
-            onClose={() => {
-              setShowOverlay(false);
-              setSelectedStation(undefined);
-            }}
-          />
-        )}
-      </div>
-      <>
-        <div className="mt-3">
-          <h3 className="code-entry-title">
-            Enter the Code written on the charger
-          </h3>
-          <div className="input-fields">
-            {values.map((v, i) => (
-              <>
-                <div key={i} className="digit-wrapper">
-                  <input
-                    ref={(el) => {
-                      inputRefs.current[i] = el;
-                    }}
-                    type="text"
-                    pattern="[0-9]*"
-                    maxLength={1}
-                    value={v}
-                    onChange={(e) => handleChange(i, e.target.value)}
-                    onKeyDown={(e) => handleKeyDown(i, e)}
-                  />
-                </div>
-                {i === 3 && (
-                  <div key="separator" className="digit-separator"></div>
-                )}
-              </>
-            ))}
-          </div>
-          <div className="Select-ChargerButton">
-            <Button
-              text="Select Charger"
-              onClick={handleSubmit}
-              style="primary"
-              className="codeentry-button"
-              disabled={!isComplete} /*Button disabled if  digits !=6 siffror*/
-            />
-          </div>
+    <Window>
+      {showOverlay && (
+        <Overlay
+          show={showOverlay}
+          defaultContent="beginCharging"
+          station={selectedStation}
+          onClose={() => {
+            setShowOverlay(false);
+            setSelectedStation(undefined);
+          }}
+        />
+      )}
+
+      <div className="mt-3 ">
+        <h3 className="code-entry-title">
+          Enter the Code written on the charger
+        </h3>
+        <div className="input-fields">
+          {values.map((v, i) => (
+            <>
+              <div key={i} className="digit-wrapper">
+                <input
+                  ref={(el) => {
+                    inputRefs.current[i] = el;
+                  }}
+                  type="text"
+                  pattern="[0-9]*"
+                  maxLength={1}
+                  value={v}
+                  onChange={(e) => handleChange(i, e.target.value)}
+                  onKeyDown={(e) => handleKeyDown(i, e)}
+                />
+              </div>
+              {i === 3 && (
+                <div key="separator" className="digit-separator"></div>
+              )}
+            </>
+          ))}
         </div>
-      </>
-    </div>
+        <div className="Select-ChargerButton">
+          <Button
+            text="Select Charger"
+            onClick={handleSubmit}
+            style="primary"
+            className="codeentry-button"
+            disabled={!isComplete}
+          />
+        </div>
+      </div>
+    </Window>
   );
 }
