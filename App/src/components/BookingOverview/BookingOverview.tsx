@@ -1,6 +1,6 @@
 import "./BookingOverview.css";
 import Window from "../Window/Window";
-import img from "./logo_seperate_dark.png"
+import img from "./logo_seperate_dark.svg"
 
 const BookingOverview = () => {
   return (
