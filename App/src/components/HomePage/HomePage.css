@@ -1,6 +1,63 @@
-.home-page {
-  width: 100vw;
-  height: 100vh;
-  display: flex;
-  flex-direction: row;
-}
+ .home-page {
+   margin-top: 20px;
+   display: flex;
+   justify-content: flex-start;
+   gap: 5rem;
+ }
+
+ .home-page h1 {
+   color: var(--green1);
+   font-size: 4rem;
+   margin-top: 30px;
+ }
+
+ .home-page p {
+   color: var(--green2);
+   font-weight: 150;
+   font-size: 1.4rem;
+ }
+
+ .right-block {
+   display: block;
+ }
+
+ .app-version {
+   background-color: var(--green4);
+   display: inline-block;
+   padding: 2rem 2rem;
+   margin: 40px;
+   border-radius: 10px;
+ }
+
+ .app-version h5 {
+   color: var(--green1);
+   font-size: 1.25rem;
+   align-items: center;
+   margin-top: -20px;
+ }
+
+ .store-buttons {
+   display: flex;
+   gap: 2rem;
+ }
+
+ .store-button {
+   display: flex;
+   align-items: center;
+   gap: 1.5rem;
+   padding: 1rem 3rem 1rem 1rem;
+   background-color: var(--green2);
+   color: white;
+   border-radius: 8px;
+   text-decoration: none;
+   font-size: larger
+ }
+
+ .store-button:hover {
+   color: white;
+ }
+
+ .store-button img {
+   width: 30px;
+   height: 30px;
+ }

@@ -4,7 +4,7 @@ import Map from "../components/Map/Map.tsx";
 import CodeEntry from "../components/CodeEntry/CodeEntry.tsx";
 import BookingOverview from "../components/BookingOverview/BookingOverview.tsx";
 import List from "../components/List/List.tsx";
-
+import HomePage from "../components/HomePage/HomePage.tsx";
 import ChargingLayout from "../components/Layout/ChargingLayout.tsx";
 import ResetPassword from "../components/ResetPassword/ResetPassword.tsx";
 import BookingDetails from "../components/BookingDetails/BookingDetails.tsx";
@@ -33,6 +33,10 @@ export const router = createBrowserRouter([
     path: routes.home,
     element: <MainLayout />,
     children: [
+      {
+        index: true,
+        element: <HomePage />,
+      },
       {
         path: routes.resetPassword,
         element: <ResetPassword />,
