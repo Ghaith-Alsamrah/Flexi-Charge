@@ -1,18 +1,18 @@
-import React, { useState } from 'react';
-import Button from '../Button/Button.tsx';
+import React, { useState } from "react";
+import Button from "../Button/Button.tsx";
 type cardPaymentProps = {
   showContent: (content: string) => void;
 };
 const CardPayment: React.FC<cardPaymentProps> = ({ showContent }) => {
-  const [cardNumber, setCardNumber] = useState('');
-  const [expiryMonth, setExpiryMonth] = useState('');
-  const [expiryYear, setExpiryYear] = useState('');
-  const [cvv, setCvv] = useState('');
+  const [cardNumber, setCardNumber] = useState("");
+  const [expiryMonth, setExpiryMonth] = useState("");
+  const [expiryYear, setExpiryYear] = useState("");
+  const [cvv, setCvv] = useState("");
 
   return (
     <div
       className="card-container d-flex flex-column align-items-center w-100"
-      style={{ maxWidth: '320px' }}
+      style={{ maxWidth: "320px" }}
     >
       <div className="normalText text-decoration-underline pb-2">
         Card Payment
@@ -30,7 +30,7 @@ const CardPayment: React.FC<cardPaymentProps> = ({ showContent }) => {
             placeholder="1234 5678 9012 3456"
             value={cardNumber}
             onChange={(e) => setCardNumber(e.target.value)}
-            style={{ minWidth: '0', width: '100%' }}
+            style={{ minWidth: "0", width: "100%" }}
           />
         </div>
 
@@ -46,7 +46,7 @@ const CardPayment: React.FC<cardPaymentProps> = ({ showContent }) => {
               value={expiryMonth}
               onChange={(e) => setExpiryMonth(e.target.value)}
               className="custom-input text-center flex-grow-1 text-dark"
-              style={{ minWidth: '0', width: '3.5em' }}
+              style={{ minWidth: "0", width: "3.5em" }}
             />
             <span>/</span>
             <input
@@ -56,7 +56,7 @@ const CardPayment: React.FC<cardPaymentProps> = ({ showContent }) => {
               value={expiryYear}
               onChange={(e) => setExpiryYear(e.target.value)}
               className="custom-input text-center flex-grow-1 text-dark"
-              style={{ minWidth: '0', width: '3.5em' }}
+              style={{ minWidth: "0", width: "3.5em" }}
             />
           </div>
         </div>
@@ -72,15 +72,15 @@ const CardPayment: React.FC<cardPaymentProps> = ({ showContent }) => {
             value={cvv}
             onChange={(e) => setCvv(e.target.value)}
             className="custom-input text-center w-100 text-dark"
-            style={{ minWidth: '0', maxWidth: '50%' }}
+            style={{ minWidth: "0", maxWidth: "50%" }}
           />
         </div>
 
-        <hr className="form-divider" style={{ borderColor: 'var(--green1)' }} />
+        <hr className="form-divider" style={{ borderColor: "var(--green1)" }} />
 
         <Button
           text="confirm"
-          onClick={() => showContent('chargingInProgress')}
+          onClick={() => showContent("chargingInProgress")}
           style="primary"
         />
       </div>

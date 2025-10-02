@@ -1,9 +1,10 @@
 import Window from "../Window/Window";
 import "./CreateAccount.css";
-
+import { useNavigate } from "react-router-dom";
 import Button from "../Button/Button";
 
 const CreateAccount = () => {
+  const navigate = useNavigate();
   return (
     <Window className="">
       <h1 className="bigText pb-3">Create Account</h1>
@@ -48,12 +49,13 @@ const CreateAccount = () => {
           </div>
         </div>
       </div>
-
       <Button
         style="primary"
         text="Create Account"
         className="p-2 bigText"
-        onClick={() => {}}
+        onClick={() => {
+          navigate("/findCharger/map");
+        }}
       />
     </Window>
   );

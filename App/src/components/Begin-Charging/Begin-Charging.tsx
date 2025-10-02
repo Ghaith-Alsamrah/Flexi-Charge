@@ -161,10 +161,13 @@ const BeginCharging = (props: BeginChargingProps) => {
               expiryDate: "12/34",
               csv: "123",
             };
-            // testStations();
 
-            startChargingSession(chargerId!, paymentMethod!, cardDetails);
-            navigate(`/findCharger/start/${chargerId}`);
+            if (userHasSelected.selectedPayment === "invoice") {
+              startChargingSession(chargerId!, paymentMethod!, cardDetails);
+              navigate(`/findCharger/start/${chargerId}`);
+            } else {
+              navigate(`/findCharger/cardPayment`);
+            }
           }}
           // _____________________________________________________________________________________________________________________________________________________________________________
           style="primary"

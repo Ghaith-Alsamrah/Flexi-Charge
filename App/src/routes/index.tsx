@@ -21,7 +21,7 @@ export const routes = {
   profile: "/profile",
   beginCharging: "/begin-charging",
   bookingDetails: "bookingdetails",
-  cardPayment: "/cardPayment",
+  cardPayment: "cardPayment",
   resetPassword: "/reset-password",
   startSession: "start/:chargerId",
   changePassword: "/change-password",
@@ -53,6 +53,10 @@ export const router = createBrowserRouter([
           {
             path: routes.map,
             element: <Map />,
+          },
+          {
+            path: routes.cardPayment,
+            element: <ChargingInProgressComposition />,
           },
           {
             path: routes.list,
