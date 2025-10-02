@@ -28,7 +28,7 @@ const CardPayment: React.FC = () => {
             Card number
           </label>
           <input
-            className="custom-input text-center w-100"
+            className="custom-input text-center w-100 text-dark"
             type="text"
             placeholder="1234 5678 9012 3456"
             value={cardNumber}
@@ -48,7 +48,7 @@ const CardPayment: React.FC = () => {
               maxLength={2}
               value={expiryMonth}
               onChange={(e) => setExpiryMonth(e.target.value)}
-              className="custom-input text-center flex-grow-1"
+              className="custom-input text-center flex-grow-1 text-dark"
               style={{ minWidth: "0", width: "3.5em" }}
             />
             <span>/</span>
@@ -58,7 +58,7 @@ const CardPayment: React.FC = () => {
               maxLength={2}
               value={expiryYear}
               onChange={(e) => setExpiryYear(e.target.value)}
-              className="custom-input text-center flex-grow-1"
+              className="custom-input text-center flex-grow-1 text-dark"
               style={{ minWidth: "0", width: "3.5em" }}
             />
           </div>
@@ -74,7 +74,7 @@ const CardPayment: React.FC = () => {
             maxLength={4}
             value={cvv}
             onChange={(e) => setCvv(e.target.value)}
-            className="custom-input text-center w-100"
+            className="custom-input text-center w-100 text-dark"
             style={{ minWidth: "0", maxWidth: "50%" }}
           />
         </div>

@@ -4,9 +4,11 @@ import Map from "../components/Map/Map.tsx";
 import CodeEntry from "../components/CodeEntry/CodeEntry.tsx";
 import BookingOverview from "../components/BookingOverview/BookingOverview.tsx";
 import List from "../components/List/List.tsx";
+
 import ChargingLayout from "../components/Layout/ChargingLayout.tsx";
 import ResetPassword from "../components/ResetPassword/ResetPassword.tsx";
-import Overlay from "../components/Overlay/Overlay.tsx";
+
+import ChangePassword from "../components/ChangePassword/ChangePassword.tsx";
 
 export const routes = {
   home: "/",
@@ -17,9 +19,11 @@ export const routes = {
   findCharger: "/findCharger",
   profile: "/profile",
   beginCharging: "/begin-charging",
+  bookingDetails: "bookingdetails",
   cardPayment: "/cardPayment",
   resetPassword: "/reset-password",
   startSession: "start/:chargerId",
+  changePassword: "/change-password",
 };
 
 export const router = createBrowserRouter([
@@ -31,6 +35,7 @@ export const router = createBrowserRouter([
         path: routes.resetPassword,
         element: <ResetPassword />,
       },
+
       {
         path: routes.findCharger,
         element: <ChargingLayout />,
@@ -56,6 +61,10 @@ export const router = createBrowserRouter([
             element: (
               <Overlay show={true} defaultContent={"chargingInProgress"} />
             ),
+          },
+          {
+            path: routes.bookingDetails,
+            element: <BookingDetails />,
           },
         ],
       },

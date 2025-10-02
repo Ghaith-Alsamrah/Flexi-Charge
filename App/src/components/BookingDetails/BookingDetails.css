@@ -1,0 +1,189 @@
+/* Yttre container (ljusgrön bakgrund, centrerar kortet) */
+.booking-details-container {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 0;
+  background: var(--green4);
+  border-radius: 1rem;
+}
+
+/* Kortet – samma känsla som mockupen */
+.booking-card {
+  background: var(--whiteBackground);
+  border: 1px solid var(--green3);
+  border-radius: 0.8rem;
+  padding: 1rem 1.25rem 1.5rem;
+  width: 100%;
+  max-width: 760px; /* rektangel */
+}
+
+/* Översta raden: badge + adress med pin */
+.top-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: start;
+}
+
+.badge-id {
+  background: var(--darkgreen);
+  color: #fff;
+  font-weight: 700;
+  border-radius: 0.5rem;
+  padding: 0.35rem 0.9rem;
+  min-width: 3.2rem;
+  text-align: center;
+  font-size: var(--lgText);
+}
+
+.address {
+  margin-left: 11rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--darkgreen);
+  font-size: var(--lgText);
+}
+
+/* Tunn divider */
+.thin-divider {
+  border: 0;
+  border-top: 2px solid var(--green3);
+  margin: 0.6rem 0 0.9rem;
+}
+
+/* Info-rad: vänster (charger) & höger (payment) */
+.info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.left,
+.right {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.label {
+  font-weight: 700;
+  color: var(--darkgreen);
+  font-size: var(--lgText);
+}
+
+.chip {
+  background: var(--whiteBackground);
+  border: 2px solid var(--green3);
+  border-radius: 0.5rem;
+  padding: 0.1rem 1.2rem;
+  font-weight: 700;
+}
+
+
+.pill {
+  background: var(--green3);
+  color: var(--darkgreen);
+  border-radius: 10px;
+  padding: 0.25rem 1.6rem;
+  font-weight: 600;
+}
+
+.price-row {
+  display: flex;
+  flex-direction: row;
+  align-items: start;
+  margin-top: 0.25rem;
+  font-size: calc(var(--smText) + 0.1rem);
+  color: var(--darkGray);
+}
+
+/* ⬇️ Justerad tid-rad – nu med separata wrappers för mer kontroll */
+.time-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 1.2rem 0 0.8rem;
+}
+
+.time-label-wrapper {
+  margin-right: 0.4rem; /* Avstånd mellan text och tid */
+  transform: translateX(-17px); /* 💡 Flyttar texten åt vänster */
+}
+
+
+.time-label {
+  font-weight: 700;
+  color: var(--darkgreen);
+  font-size: var(--lgText);
+}
+
+.time-badge-wrapper {
+  display: flex;
+}
+
+.time-badge {
+  background: var(--whiteBackground);
+  border: 2px solid var(--green3);
+  border-radius: 0.5rem;
+  padding: 0.1rem 1rem;
+  font-weight: 700;
+  color: var(--darkgreen);
+}
+
+/* Knappar */
+.connect-btn,
+.cancel-btn {
+  display: block;
+  width: 50%;
+  margin: 0.5rem auto 0;
+  padding: 0.8rem;
+  border-radius: 0.7rem;
+  font-size: var(--mdText);
+  border: none;
+  cursor: pointer;
+}
+
+.connect-btn {
+  background-color: var(--green2);
+  color: #fff;
+  font-size: 1.2rem; 
+}
+
+.connect-btn:disabled {
+  background-color: var(--green3);
+  cursor: not-allowed;
+}
+
+.cancel-btn {
+  background-color: var(--orange);
+  color: #fff;
+  padding: 0.2rem 0.75rem; /* mindre padding */
+}
+
+
+.booking-card.cancelled {
+  width: auto;            
+  display: inline-block;   
+  margin: 0 auto;          
+  padding: 2rem;          
+}
+
+
+.cancelled-title {
+  font-size: var(--lgText);
+  color: var(--darkgreen);
+  margin-bottom: 1rem;
+}
+
+.back-button {
+  background: var(--green2);
+  color: #fff;
+  border: none;
+  border-radius: 0.4rem;
+  padding: 0.4rem 7.2rem;
+  font-size: 1.3rem;
+  cursor: pointer;
+}

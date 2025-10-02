@@ -1,5 +1,6 @@
 import "./BookingOverview.css";
 import Window from "../Window/Window";
+import img from "./logo_seperate_dark.svg"
 
 const BookingOverview = () => {
   return (
@@ -7,7 +8,7 @@ const BookingOverview = () => {
       <div className="booking-overview-container ">
         <p className="booking-text">Your bookings will be displayed here</p>
         <img
-          src="/LogosGeneral/PNG/logo_seperate_dark.png"
+          src={img}
           alt="Logo"
           className="booking-logo"
         />
