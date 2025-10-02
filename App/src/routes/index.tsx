@@ -7,6 +7,8 @@ import List from "../components/List/List.tsx";
 import HomePage from "../components/HomePage/HomePage.tsx";
 import ChargingLayout from "../components/Layout/ChargingLayout.tsx";
 import ResetPassword from "../components/ResetPassword/ResetPassword.tsx";
+import AboutUs from "../components/AboutUs/AboutUs.tsx";
+import Overlay from "../components/Overlay/Overlay.tsx";
 import BookingDetails from "../components/BookingDetails/BookingDetails.tsx";
 import ChargingInProgressComposition from "../compositions/chargingInProgressComposition.tsx";
 import CreateAccount from "../components/CreateAccount/CreateAccount.tsx";
@@ -14,6 +16,7 @@ import CreateAccount from "../components/CreateAccount/CreateAccount.tsx";
 export const routes = {
   home: "/",
   list: "list",
+  aboutUs: "aboutus",
   map: "map",
   code: "code",
   bookings: "bookings",
@@ -40,6 +43,10 @@ export const router = createBrowserRouter([
       {
         path: routes.resetPassword,
         element: <ResetPassword />,
+      },
+      {
+        path: routes.aboutUs,
+        element: <AboutUs />,
       },
       {
         path: routes.createAccount,

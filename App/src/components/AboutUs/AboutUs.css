@@ -1,0 +1,13 @@
+.header{
+    margin: 30px;
+    color: var(--green1);
+    font-weight: 100;
+}
+.text{
+    color: var(--green2);
+}
+
+.aboutusImage{
+    width: 1000px;
+    margin-top: 20px;
+}
