@@ -4,6 +4,7 @@
   justify-content: center;
   align-items: center;
   gap: 0;
+  align-self: center;
 }
 
 .top-bar-item {
@@ -27,4 +28,16 @@
   cursor: pointer;
   color: var(--green1);
   text-decoration: underline;
+}
+.disabled-booking {
+  background-color: var(--green3) ;
+  opacity: .5;
+  color: black !important;
+  border: 0.15rem solid var(--green4) !important;
+}
+
+.disabled-booking:hover {
+  cursor: default;
+  text-decoration: none;
+  background-color: var(--green3);
 }

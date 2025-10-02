@@ -2,52 +2,77 @@ import "./NavBar.css";
 import LogoSideText from "../../assets/logoSideText";
 import Button from "../Button/Button";
 import { useNavigate } from "react-router-dom";
-import React from "react";
+import { useState } from "react";
+import { useAuth } from "../../globalComponents/Authotication/AuthContext";
 
 const NavBar = () => {
   const navigate = useNavigate();
-
-  const [isScrolled, setIsScrolled] = React.useState(false);
-
-  React.useEffect(() => {
-    let ticking = false;
-
-    const handleScroll = () => {
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          const scrolled = window.scrollY > 20;
-          setIsScrolled(scrolled);
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
+  const { isLoggedIn, setIsLoggedIn } = useAuth();
+  const [dropdownOpen, setDropdownOpen] = useState(false);
 
   return (
-    <div
-      className={`navbar w-100 ${
-        isScrolled ? "navbar-hidden" : "navbar-visible"
-      }`}
-    >
+    <div>
       <nav className="fixed-top px-5 bg-white">
         <div className="d-flex justify-content-between align-items-center w-100 px-3">
           <div className="nav-logo">{LogoSideText}</div>
           <ul className="navbar-nav d-flex flex-row align-items-center gap-5 mb-0 bigText">
             <li
               className="TextHoverEffect"
-              onClick={() => navigate("/find-charger")}
+              onClick={() => navigate("findCharger/map")}
             >
               Find charger
             </li>
             <li className="TextHoverEffect">About</li>
-            <li>
-              <Button text="My pages" style="secondary" onClick={() => {}} />
+
+            <li className="position-relative">
+              {isLoggedIn && (
+                <>
+                  <Button
+                    text="My Pages"
+                    style="primary"
+                    onClick={() => setDropdownOpen((prev) => !prev)}
+                    className="dropdown-button fw-light"
+                    icon={<i className="bx bx-caret-down"></i>}
+                  />
+                  {dropdownOpen && (
+                    <div className="menue position-absolute text-white rounded mt-2">
+                      <div
+                        className="d-flex align-items-center mb-1"
+                        style={{ fontSize: "2rem" }} // bigger text
+                      >
+                        My Pages
+                        <span className="ms-2 px-1">
+                          <i className="bx bx-caret-up"></i>
+                        </span>
+                      </div>
+
+                      <div className="dropdown-item-custom">Profile</div>
+                      <div className="dropdown-item-custom">Invoices</div>
+                      <div className="dropdown-item-custom">
+                        Charging History
+                      </div>
+                      <div
+                        className="dropdown-item-custom fw-bold"
+                        onClick={() => {
+                          setIsLoggedIn(false);
+                        }}
+                      >
+                        Log Out
+                      </div>
+                    </div>
+                  )}{" "}
+                </>
+              )}
+              {!isLoggedIn && (
+                <Button
+                  text="Log In"
+                  style="primary"
+                  onClick={() => {
+                    setIsLoggedIn(true);
+                  }}
+                  className="login-button"
+                />
+              )}
             </li>
           </ul>
         </div>

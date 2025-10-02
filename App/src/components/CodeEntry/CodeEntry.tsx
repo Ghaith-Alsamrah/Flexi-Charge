@@ -94,40 +94,41 @@ export default function CodeEntry() {
         )}
       </div>
       <Window>
-        <h3 className="code-entry-title">
-          Enter the Code written on the charger
-        </h3>
-
-        <div className="input-fields">
-          {values.map((v, i) => (
-            <>
-              <div key={i} className="digit-wrapper">
-                <input
-                  ref={(el) => {
-                    inputRefs.current[i] = el;
-                  }}
-                  type="text"
-                  pattern="[0-9]*"
-                  maxLength={1}
-                  value={v}
-                  onChange={(e) => handleChange(i, e.target.value)}
-                  onKeyDown={(e) => handleKeyDown(i, e)}
-                />
-              </div>
-              {i === 3 && (
-                <div key="separator" className="digit-separator"></div>
-              )}
-            </>
-          ))}
-        </div>
-        <div className="Select-ChargerButton">
-          <Button
-            text="Select Charger"
-            onClick={handleSubmit}
-            style="primary"
-            className="codeentry-button"
-            disabled={!isComplete} /*Button disabled if  digits !=6 siffror*/
-          />
+        <div className="mt-3">
+          <h3 className="code-entry-title">
+            Enter the Code written on the charger
+          </h3>
+          <div className="input-fields">
+            {values.map((v, i) => (
+              <>
+                <div key={i} className="digit-wrapper">
+                  <input
+                    ref={(el) => {
+                      inputRefs.current[i] = el;
+                    }}
+                    type="text"
+                    pattern="[0-9]*"
+                    maxLength={1}
+                    value={v}
+                    onChange={(e) => handleChange(i, e.target.value)}
+                    onKeyDown={(e) => handleKeyDown(i, e)}
+                  />
+                </div>
+                {i === 3 && (
+                  <div key="separator" className="digit-separator"></div>
+                )}
+              </>
+            ))}
+          </div>
+          <div className="Select-ChargerButton">
+            <Button
+              text="Select Charger"
+              onClick={handleSubmit}
+              style="primary"
+              className="codeentry-button"
+              disabled={!isComplete} /*Button disabled if  digits !=6 siffror*/
+            />
+          </div>
         </div>
       </Window>
     </div>

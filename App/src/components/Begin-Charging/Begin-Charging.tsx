@@ -5,16 +5,18 @@ import "./Begin-Charging.css"; // Import component CSS
 import type { ChargingStation } from "../../http"; // Import types
 import mapPin from "../../graphics/SmallMapPin";
 import { useAuth } from "../../globalComponents/Authotication/AuthContext";
+import DateTimePicker from "./Book-Charger/DateAndTime";
 
 type BeginChargingProps = {
   showContent: (content: string) => void;
   station?: ChargingStation;
+  reservedCharger?: string | null;
 };
 
 const BeginCharging = (props: BeginChargingProps) => {
   const { isLoggedIn } = useAuth();
 
-  const { station, showContent } = props;
+  const { station, showContent, reservedCharger } = props;
 
   // State to track what the user has selected (charger & payment method)
   const [userHasSelected, setUserHasSelected] = useState({
@@ -41,14 +43,13 @@ const BeginCharging = (props: BeginChargingProps) => {
     }));
   }
 
-
   // Count available chargers using props.station
   const availableCount =
     station?.chargers.filter((c) => c.status === "available").length || 0;
 
   // Boolean to check if the user has completed selections
   const ready =
-    userHasSelected.selectedCharger !== null &&
+    (userHasSelected.selectedCharger !== null || reservedCharger !== null) &&
     userHasSelected.selectedPayment !== null;
 
   // Early return if no station is provided
@@ -59,7 +60,13 @@ const BeginCharging = (props: BeginChargingProps) => {
   return (
     <>
       {/* Wrap content in an Overlay modal */}
-      <h5 className="normalText text-decoration-underline"> Begin Charging</h5>
+      {reservedCharger ? (
+        <h5 className="normalText text-decoration-underline">
+          Reserved Charer
+        </h5>
+      ) : (
+        <h5 className="normalText text-decoration-underline">Begin Charging</h5>
+      )}
       <div className="station-placeholder">
         <p className="station-id">{station.stationId}</p>
         <div className="station-info">
@@ -75,10 +82,15 @@ const BeginCharging = (props: BeginChargingProps) => {
       {/*--------------------------------------------------------------------------------------------------------*/}
       {/* Select charger component */}
       <SelectCharger
+        reservedCharger={reservedCharger}
         items={station.chargers || []}
+        text="Select charger:"
         id={String(station.stationId)}
         onSelect={(chargerId: string) => setSelectedCharger(chargerId)}
       />
+
+      {userHasSelected.selectedBook ? <DateTimePicker /> : null}
+
       <hr className="form-divider underline" />
       {/*--------------------------------------------------------------------------------------------------------*/}
 
@@ -93,7 +105,7 @@ const BeginCharging = (props: BeginChargingProps) => {
           onClick={() => {
             setSelectedPayment("card");
           }}
-          style="primary"
+          style="none"
         />
 
         {/* Invoice payment button */}
@@ -109,7 +121,7 @@ const BeginCharging = (props: BeginChargingProps) => {
           onClick={() => {
             setSelectedPayment("invoice");
           }}
-          style="primary"
+          style="none"
           disabled={!isLoggedIn}
         />
       </div>
@@ -138,35 +150,38 @@ const BeginCharging = (props: BeginChargingProps) => {
           style="primary"
           disabled={!ready}
         />
-        <div className="book-button-container">
-          {/* Book charger button */}
-          <Button
-            className={
-              isLoggedIn && ready ? "book-button" : "book-button disabled"
-            }
-            text={"Book Charger"}
-            onClick={() => {
-              console.log("Charger booked");
-              setSelectedBook(true);
-            }}
-            style="primary"
-            disabled={!isLoggedIn || !ready}
-          />
-          <div className="help-button">
-            <i className="bx bx-info-circle"></i>
-            <div className="tooltip">
-              You have 60 seconds to connect to the charger after you reserved
-              it
+        {!reservedCharger && (
+          <>
+            <div className="book-button-container">
+              {/* Book charger button */}
+              <Button
+                className={
+                  isLoggedIn && ready ? "book-button" : "book-button disabled"
+                }
+                text={"Book Charger"}
+                onClick={() => {
+                  console.log("Charger booked");
+                  setSelectedBook(true);
+                }}
+                style="primary"
+                disabled={!isLoggedIn || !ready}
+              />
+              <div className="help-button">
+                <i className="bx bx-info-circle"></i>
+                <div className="tooltip">
+                  You have 60 seconds to connect to the charger after you
+                  reserved it
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-        {/* Warning message for login */}
-        <div
-          className="mb-2 normalText warning"
-          style={{ display: isLoggedIn ? "none" : "block" }}
-        >
-          Login required for reservation
-        </div>
+            <div
+              className="mb-2 normalText warning"
+              style={{ display: isLoggedIn ? "none" : "block" }}
+            >
+              Login required for reservation
+            </div>
+          </>
+        )}
       </div>
     </>
   );

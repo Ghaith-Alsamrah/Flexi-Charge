@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import BeginChargingContent from "../src/components/Begin-Charging/Begin-Charging";
+import BeginCharging from "../src/components/Begin-Charging/Begin-Charging";
 import "@testing-library/jest-dom";
 import { BrowserRouter } from "react-router-dom";
 import userEvent from "@testing-library/user-event";
@@ -34,12 +34,12 @@ test("check if the invoice button are disabled when the user is not logged in", 
   // Arrange
   render(
     <AuthProvider>
-        <BrowserRouter>
-          <BeginChargingContent
-            station={mockStation}
-            showContent={() => showContent()}
-          />
-        </BrowserRouter>
+      <BrowserRouter>
+        <BeginCharging
+          station={mockStation}
+          showContent={() => showContent()}
+        />
+      </BrowserRouter>
     </AuthProvider>
   );
   // Assert
@@ -84,7 +84,7 @@ test("check if connect button is enable after choosing a charger and payment met
   render(
     <AuthProvider>
       <BrowserRouter>
-        <BeginChargingContent
+        <BeginCharging
           station={mockStation}
           showContent={() => showContent()}
         />

@@ -1,4 +1,4 @@
-type Style = "primary" | "secondary" | "success" | "danger";
+type Style = "primary" | "secondary" | "success" | "danger"  | "none";
 
 interface ButtonProps {
   text: string;
@@ -6,18 +6,17 @@ interface ButtonProps {
   style: Style;
   className?: string;
   disabled?: boolean;
+  icon?: React.ReactNode;
 }
 
-const button = (
-  props: ButtonProps,
-) => {
+const button = (props: ButtonProps) => {
   return (
     <button
       className={`button ${props.style} buttonText ${props.className}`}
       onClick={props.onClick}
       disabled={props.disabled}
     >
-      {props.text}
+      {props.text} {props.icon}
     </button>
   );
 };
