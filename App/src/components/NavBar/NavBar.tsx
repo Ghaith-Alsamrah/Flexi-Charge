@@ -4,7 +4,7 @@ import Button from "../Button/Button";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { useAuth } from "../../globalComponents/Authotication/AuthContext";
-import LoginOverlay from "../LogIn/LoginOverlay";
+import LoginOverlay from "../LoginOverlay/LoginOverlay";
 
 const NavBar = () => {
   const navigate = useNavigate();
