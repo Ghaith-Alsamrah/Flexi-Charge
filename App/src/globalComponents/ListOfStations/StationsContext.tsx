@@ -32,7 +32,7 @@ export function StationsProvider({ children }: StationsProviderProps) {
       setLoading(true);
       setError(null);
       const response = await fetchChargingStations();
-      setStations(response.chargingStations);
+      setStations(response.responseObject);
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Failed to fetch charging stations"
