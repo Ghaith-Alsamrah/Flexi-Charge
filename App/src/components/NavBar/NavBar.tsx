@@ -1,7 +1,7 @@
 import "./NavBar.css";
 import LogoSideText from "../../assets/logoSideText";
 import Button from "../Button/Button";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { useAuth } from "../../globalComponents/Authotication/AuthContext";
 import LoginOverlay from "../LoginOverlay/LoginOverlay";
@@ -24,19 +24,30 @@ const NavBar = () => {
             >
               Find charger
             </li>
-            <li className="TextHoverEffect"
-              onClick={() => navigate("aboutus")}
-            >
+            <li className="TextHoverEffect" onClick={() => navigate("about-us")}>
               About us
-              </li>
+            </li>
 
             <li className="position-relative">
               {isLoggedIn && (
                 <>
                   <Button
-                    text="My Pages"
+                    text={
+                      <Link
+                        to="/my-pages"
+                        className={
+                          location.pathname === "/my-pages"
+                            ? "myPagesLinkActive"
+                            : "myPagesLink"
+                        }
+                      >
+                        My Pages
+                      </Link>
+                    }
                     style="primary"
-                    onClick={() => setDropdownOpen((prev) => !prev)}
+                    onClick={() => {
+                      setDropdownOpen((prev) => !prev);
+                    }}
                     className="dropdown-button fw-light"
                     icon={<i className="bx bx-caret-down"></i>}
                   />
@@ -77,7 +88,9 @@ const NavBar = () => {
                   className="login-button"
                 />
               )}
-              {showLogin && <LoginOverlay onClose={() => setShowLogin(false)} />}
+              {showLogin && (
+                <LoginOverlay onClose={() => setShowLogin(false)} />
+              )}
             </li>
           </ul>
         </div>

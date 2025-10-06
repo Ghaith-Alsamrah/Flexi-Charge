@@ -54,6 +54,25 @@
   background: rgba(14, 165, 164, 0.06);
   border-radius: 6px;
 }
+.myPagesLink{
+  color: white;
+  text-decoration: none;
+}
+
+.myPagesLinkActive{
+  color: white;
+  text-decoration: underline;
+}
+
+.myPagesLinkActive:hover{
+  color: white;
+}
+
+
+.myPagesLink:hover{
+  color: white;
+  text-decoration-line: underline;
+}
 
 .nav-logo {
   display: flex;

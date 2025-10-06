@@ -8,7 +8,7 @@ import HomePage from "../components/HomePage/HomePage.tsx";
 import ChargingLayout from "../components/Layout/ChargingLayout.tsx";
 import ResetPassword from "../components/ResetPassword/ResetPassword.tsx";
 import AboutUs from "../components/AboutUs/AboutUs.tsx";
-
+import MyPages from "../components/MyPages/Mypages.tsx";
 import BookingDetails from "../components/BookingDetails/BookingDetails.tsx";
 import ChargingInProgressComposition from "../compositions/chargingInProgressComposition.tsx";
 import CreateAccount from "../components/CreateAccount/CreateAccount.tsx";
@@ -16,7 +16,7 @@ import CreateAccount from "../components/CreateAccount/CreateAccount.tsx";
 export const routes = {
   home: "/",
   list: "list",
-  aboutUs: "aboutus",
+  aboutUs: "about-us",
   map: "map",
   code: "code",
   bookings: "bookings",
@@ -29,6 +29,7 @@ export const routes = {
   startSession: "start/:chargerId",
   changePassword: "/change-password",
   createAccount: "/create-account",
+  myPages: "/my-pages",
 };
 
 export const router = createBrowserRouter([
@@ -51,6 +52,10 @@ export const router = createBrowserRouter([
       {
         path: routes.createAccount,
         element: <CreateAccount />,
+      },
+      {
+        path: routes.myPages,
+        element: <MyPages />,
       },
 
       {

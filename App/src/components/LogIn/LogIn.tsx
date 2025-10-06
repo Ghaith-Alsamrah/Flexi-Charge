@@ -2,6 +2,7 @@ import React from "react";
 import Button from "../Button/Button";
 import "./Login.css";
 import loginImage from "../LogIn/signin.png";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../globalComponents/Authotication/AuthContext";
 
 type LoginProps = {
@@ -9,6 +10,7 @@ type LoginProps = {
 };
 
 const Login: React.FC<LoginProps> = ({ onSuccess }) => {
+  const navigate = useNavigate();
   const { setIsLoggedIn } = useAuth();
   const [email, setEmail] = React.useState("");
   const [password, setPassword] = React.useState("");
@@ -24,6 +26,7 @@ const Login: React.FC<LoginProps> = ({ onSuccess }) => {
       console.log("✅ Login successful");
       setIsLoggedIn(true);
       onSuccess?.();
+      navigate("/my-pages");
     } else {
       alert("Invalid credentials");
     }
