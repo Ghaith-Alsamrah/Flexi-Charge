@@ -3,7 +3,7 @@ import BeginCharging from "../Begin-Charging/Begin-Charging";
 import CardPayment from "../CardPayment/CardPayment";
 import ChargingInProgress from "../ChargingInProgress/ChargingInProgress";
 import "./Overlay.css";
-import type { ChargingStation } from "../../http";
+import type { ChargingStation } from "../BackEnd/http";
 
 // -------------------------------------------------------------------------------------------------------------------------------------------------------
 type OverlayProps = {

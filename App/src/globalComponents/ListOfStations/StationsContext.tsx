@@ -1,7 +1,7 @@
 import { createContext, useContext, useState, useEffect } from "react";
 import type { ReactNode } from "react";
-import type { ChargingStation } from "../../http";
-import { fetchChargingStations } from "../../http";
+import type { ChargingStation } from "../../components/BackEnd/http";
+import { fetchChargingStations } from "../../components/BackEnd/http";
 
 interface StationsContextType {
   stations: ChargingStation[];

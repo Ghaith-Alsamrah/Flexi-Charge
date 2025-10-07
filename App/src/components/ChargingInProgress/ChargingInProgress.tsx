@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import mapPin from "../../graphics/SmallMapPin";
 import Button from "../Button/Button";
 import { useNavigate } from "react-router-dom";
-import { stopChargingSession } from "../../http";
+import { stopChargingSession } from "../BackEnd/http";
 
 interface ChargingCircleProps {
   progress: number;

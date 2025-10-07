@@ -3,7 +3,7 @@ import Button from "../Button/Button";
 import { useState, useRef, useEffect } from "react";
 import Overlay from "../Overlay/Overlay";
 import { useStations } from "../../globalComponents/ListOfStations/StationsContext";
-import type { ChargingStation } from "../../http";
+import type { ChargingStation } from "../BackEnd/http";
 import Window from "../Window/Window";
 
 export default function CodeEntry() {

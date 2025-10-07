@@ -2,7 +2,7 @@ import { useStations } from "../../globalComponents/ListOfStations/StationsConte
 import "./List.css";
 import Window from "../Window/Window";
 import logoGreenSmall from "../../assets/logoGreenSmall";
-import type { ChargingStation } from "../../http";
+import type { ChargingStation } from "../BackEnd/http";
 import Overlay from "../Overlay/Overlay";
 import { useState, useRef } from "react";
 

@@ -4,7 +4,7 @@ import "./Map.css";
 import { mapPinGreen, mapPinRed } from "./MapPins";
 import StationInfo from "../StationInfo/StationInfo";
 import { createRoot } from "react-dom/client";
-import type { ChargingStation } from "../../http";
+import type { ChargingStation } from "../BackEnd/http.ts";
 import React, { useState, useCallback, useRef } from "react";
 import Overlay from "../Overlay/Overlay";
 import Window from "../Window/Window.tsx";
