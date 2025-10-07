@@ -59,10 +59,7 @@ const List = () => {
                   {station.address}
                 </div>
                 <div className="text-start listBoldText">
-                  {
-                    station.chargers.filter((c) => c.status === "available")
-                      .length
-                  }
+                  {station.availableChargers}
                   <span> available chargers</span>
                 </div>
               </div>
