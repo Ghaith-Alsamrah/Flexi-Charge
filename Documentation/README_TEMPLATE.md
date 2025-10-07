@@ -41,4 +41,3 @@ npm install --save-dev whatwg-fetch
 npm install @types/google.maps
 npm install @googlemaps/marker-advanced-markers
 npm install @googlemaps/markerclusterer
-npm install --save-dev cypress
