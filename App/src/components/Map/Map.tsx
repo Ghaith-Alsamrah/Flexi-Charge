@@ -8,6 +8,7 @@ import type { ChargingStation } from "../../http";
 import React, { useState, useCallback, useRef } from "react";
 import Overlay from "../Overlay/Overlay";
 import Window from "../Window/Window.tsx";
+import apikey from "./api.ts";
 
 const Map = () => {
   const [showStation, setShowStation] = useState(false);
@@ -160,7 +161,7 @@ const Map = () => {
       )}
       <div className="mapDiv">
         <GoogleMap
-          apiKey="AIzaSyAI0ljBDq_BzBdZhKr8TqUAJ5GUVMqvGKw"
+          apiKey={apikey}
           onMapReady={({ map, AdvancedMarkerElement }) =>
             addStationsToMap({ map, MarkerClass: AdvancedMarkerElement })
           }
