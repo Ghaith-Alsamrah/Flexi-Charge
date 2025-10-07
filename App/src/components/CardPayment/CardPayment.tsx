@@ -1,13 +1,22 @@
 import React, { useState } from "react";
 import Button from "../Button/Button.tsx";
+import { useLocation, useNavigate } from "react-router-dom";
+
 type cardPaymentProps = {
-  showContent: (content: string) => void;
+  showContent?: (content: string) => void;
 };
-const CardPayment: React.FC<cardPaymentProps> = ({ showContent }) => {
+
+const CardPayment: React.FC<cardPaymentProps> = () => {
   const [cardNumber, setCardNumber] = useState("");
   const [expiryMonth, setExpiryMonth] = useState("");
   const [expiryYear, setExpiryYear] = useState("");
   const [cvv, setCvv] = useState("");
+
+  const location = useLocation();
+  const navigate = useNavigate();
+  const { state } = location;
+  const station = state?.station;
+  const stationId = station?.stationId;
 
   return (
     <div
@@ -80,7 +89,29 @@ const CardPayment: React.FC<cardPaymentProps> = ({ showContent }) => {
 
         <Button
           text="confirm"
-          onClick={() => showContent("chargingInProgress")}
+          onClick={() => {
+            console.log("Confirm button clicked");
+            console.log("Navigating to:", `/findCharger/start/${stationId}`);
+
+            if (!stationId) {
+              console.error("No station ID available for navigation");
+              alert("Error: No station ID available");
+              return;
+            }
+
+            navigate(`/findCharger/start/${stationId}`, {
+              state: {
+                previousPage: state?.previousPage,
+                station: station,
+                paymentMethod: "invoice",
+                cardDetails: {
+                  number: cardNumber,
+                  expiryDate: `${expiryMonth}/${expiryYear}`,
+                  csv: cvv,
+                },
+              },
+            });
+          }}
           style="primary"
         />
       </div>

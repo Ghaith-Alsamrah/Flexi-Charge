@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import mapPin from "../../graphics/SmallMapPin";
 import Button from "../Button/Button";
 import { useNavigate } from "react-router-dom";
-import { stopChargingSession } from "../../http";
+import type { ChargingStation } from "../../http";
 
 interface ChargingCircleProps {
   progress: number;
@@ -44,12 +44,21 @@ const SvgProgressCircle = (props: ChargingCircleProps) => {
   );
 };
 
-const ChargingInProgress = () => {
-  const carBatteryLevel = 90; // Example battery level that we will later take from the api.
+type ChargingInProgressProps = {
+  station: ChargingStation;
+};
+
+const ChargingInProgress = (props: ChargingInProgressProps) => {
+  if (!props.station) {
+    throw new Error("Station prop is required for ChargingInProgress.");
+  }
+
+  const station = props.station;
+
+  const carBatteryLevel = 0;
   const navigate = useNavigate();
   const [progress, setProgress] = useState(carBatteryLevel);
   const [Charging, setCharging] = useState(true);
-  const [response, setResponse] = useState("");
 
   const startCharging = () => {
     if (progress < 100) {
@@ -97,7 +106,7 @@ const ChargingInProgress = () => {
         </div>
         <div className="normalText">5.72kWh at 3kWh</div>
         <div className="normalText pb-3">
-          {mapPin()} Asecs Entré B , Jönköping
+          {mapPin()} {station.address}
         </div>
         {/**************** invoice *************/}
         <div
@@ -114,34 +123,14 @@ const ChargingInProgress = () => {
         {/************************************/}
         <Button
           text={Charging ? "Stop Charging" : "Close"}
-          onClick={
-            Charging
-              ? async () => {
-                  //_________________________________________________ When stopping charging __________________________________________________
-                  try {
-                    const sessionID = "11";
-                    setCharging(false);
-                    console.log("Stopping charging session...");
-                    const response = await stopChargingSession(sessionID);
-                    setResponse(JSON.stringify(response));
-                    console.log("The response from stop session", response);
-                  } catch (error) {
-                    console.error("Error stopping session:", error);
-                    setResponse(
-                      `Error: ${
-                        error instanceof Error ? error.message : "Unknown error"
-                      }`
-                    );
-                  }
-                }
-              : //___________________________________________________________________________________________________________________________
-                () => navigate("/findCharger/map")
-          }
+          onClick={() => {
+            navigate("/findCharger/map");
+          }}
           style={Charging ? "danger" : "primary"}
         />
       </div>
 
-      <div> The prove that end 2 end is working{response}</div>
+      {/* <div> The prove that end 2 end is working{response}</div> */}
     </>
   );
 };

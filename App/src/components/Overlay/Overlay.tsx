@@ -12,11 +12,16 @@ type OverlayProps = {
   onClose?: () => void;
   station?: ChargingStation;
   reservedCharger?: string | null;
+  callingPage: string;
 };
 
 const Overlay: React.FC<OverlayProps> = (props: OverlayProps) => {
   if (!props.show) return null;
   const [content, setShowContent] = useState(props.defaultContent);
+
+  if (props.station === undefined || props.station === null) {
+    throw new Error("Station prop is required when showing the Overlay.");
+  }
 
   const closeOverlay = () => {
     props.onClose?.();
@@ -52,12 +57,13 @@ const Overlay: React.FC<OverlayProps> = (props: OverlayProps) => {
           <div tabIndex={1000}>
             {content === "beginCharging" ? (
               <BeginCharging
+                callingPage={props.callingPage}
                 showContent={showContent}
                 station={props.station}
                 reservedCharger={props.reservedCharger}
               />
             ) : content === "chargingInProgress" ? (
-              <ChargingInProgress />
+              <ChargingInProgress station={props.station} />
             ) : content === "cardPayment" ? (
               <CardPayment showContent={showContent} />
             ) : null}

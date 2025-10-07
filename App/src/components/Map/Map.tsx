@@ -5,12 +5,13 @@ import { mapPinGreen, mapPinRed } from "./MapPins";
 import StationInfo from "../StationInfo/StationInfo";
 import { createRoot } from "react-dom/client";
 import type { ChargingStation } from "../../http";
-import React, { useState, useCallback, useRef } from "react";
+import React, { useState, useCallback, useRef, useEffect } from "react";
 import Overlay from "../Overlay/Overlay";
 import Window from "../Window/Window.tsx";
-import apikey from "./api.ts";
 
 const Map = () => {
+  const apikey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
+
   const [showStation, setShowStation] = useState(false);
   const { stations } = useStations();
   const [selectedStation, setSelectedStation] =
@@ -153,6 +154,7 @@ const Map = () => {
     <Window>
       {selectedStation && (
         <Overlay
+          callingPage="map"
           show={showStation}
           defaultContent="beginCharging"
           onClose={handleCloseOverlay}
