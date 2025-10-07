@@ -1,3 +1,4 @@
+import { describe, it, beforeAll, expect } from "vitest";
 import { fetchChargingStations, startChargingSession } from "../src/http";
 
 describe("API Tests", () => {

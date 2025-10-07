@@ -17,7 +17,12 @@ const PaymentComposition = () => {
 
   return (
     <div className="relativeBox">
-      <Overlay show={true} defaultContent="cardPayment" station={station} />
+      <Overlay
+        show={true}
+        defaultContent="cardPayment"
+        station={station}
+        callingPage={previousPage}
+      />
       {previousPage === "list" ? <List /> : <Map />}
     </div>
   );

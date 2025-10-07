@@ -5,7 +5,7 @@ import { mapPinGreen, mapPinRed } from "./MapPins";
 import StationInfo from "../StationInfo/StationInfo";
 import { createRoot } from "react-dom/client";
 import type { ChargingStation } from "../../http";
-import React, { useState, useCallback, useRef, useEffect } from "react";
+import React, { useState, useCallback, useRef } from "react";
 import Overlay from "../Overlay/Overlay";
 import Window from "../Window/Window.tsx";
 
