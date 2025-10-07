@@ -6,7 +6,6 @@ const ChargingLayout = () => {
   return (
     <div className="app-content">
       <TopBar />
-
       <main>
         <Outlet />
       </main>

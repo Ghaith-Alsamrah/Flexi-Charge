@@ -13,6 +13,7 @@ import BookingDetails from "../components/BookingDetails/BookingDetails.tsx";
 import ChargingInProgressComposition from "../compositions/chargingInProgressComposition.tsx";
 import CreateAccount from "../components/CreateAccount/CreateAccount.tsx";
 import ChangePassword from "../components/ChangePassword/ChangePassword.tsx";
+import MyPagesLayout from "../components/Layout/MyPagesLayout.tsx";
 
 export const routes = {
   home: "/",
@@ -22,7 +23,6 @@ export const routes = {
   code: "code",
   bookings: "bookings",
   findCharger: "/findCharger",
-  profile: "/profile",
   beginCharging: "/begin-charging",
   bookingDetails: "bookingdetails",
   cardPayment: "cardPayment",
@@ -31,6 +31,8 @@ export const routes = {
   changePassword: "/change-password",
   createAccount: "/create-account",
   myPages: "/my-pages",
+  MyPagesLayout: "/my-pages-layout",
+  
 };
 
 export const router = createBrowserRouter([
@@ -61,6 +63,13 @@ export const router = createBrowserRouter([
       {
         path: routes.myPages,
         element: <MyPages />,
+      },
+      {
+        path: routes.MyPagesLayout,
+        element: <MyPagesLayout />,
+        children: [
+
+        ]
       },
 
       {
