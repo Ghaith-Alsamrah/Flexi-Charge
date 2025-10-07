@@ -19,7 +19,7 @@ type BeginChargingProps = {
 const BeginCharging = (props: BeginChargingProps) => {
   const { isLoggedIn } = useAuth();
 
-  const { station, reservedCharger } = props;
+  const { station, reservedCharger = null } = props;
 
   const navigate = useNavigate();
 
@@ -81,7 +81,7 @@ const BeginCharging = (props: BeginChargingProps) => {
             {mapPin()} {station.address}
           </p>
           <p>{availableCount} available chargers</p>
-          <p>Price: {station.price}kr/kWh</p>
+          <p>Price: {station.pricePerKwh}kr/kWh</p>
         </div>
       </div>
       <hr className="form-divider underline" />
@@ -92,7 +92,6 @@ const BeginCharging = (props: BeginChargingProps) => {
         reservedCharger={reservedCharger}
         items={station.chargers || []}
         text="Select charger:"
-        id={String(station.stationId)}
         onSelect={(chargerId: string) => setSelectedCharger(chargerId)}
       />
 

@@ -23,10 +23,6 @@ const StationInfo = (props: StationInfoProps) => {
     handleStationClick = () => {},
   } = props;
 
-  const chargersAvailableCount = station.chargers.filter(
-    (charger) => charger.status === "available"
-  ).length;
-
   return (
     <>
       <div className={`${className}`}>
@@ -72,8 +68,8 @@ const StationInfo = (props: StationInfoProps) => {
                   </div>
                   <span className="text-start-edit">
                     {stateOfStation === "available"
-                      ? `${chargersAvailableCount} Available Chargers `
-                      : `price: ${station.price}kr/kWh`}
+                      ? `${station.availableChargers} Available Chargers`
+                      : `price: ${station.pricePerKwh}kr/kWh`}
                   </span>
                 </div>
               </div>
@@ -86,7 +82,6 @@ const StationInfo = (props: StationInfoProps) => {
                   reservedCharger={reservedCharger}
                   text="Charger:"
                   items={station.chargers || []}
-                  id={String(station.stationId)}
                   onSelect={() => {
                     handleStationClick();
                     handleClose?.();

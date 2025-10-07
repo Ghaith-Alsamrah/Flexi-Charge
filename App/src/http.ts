@@ -1,25 +1,33 @@
 export interface Charger {
-  chargerId: string;
-  status: "available" | "unavailable" | "out of order";
+  id: string;
+  status: "available" | "unavailable" | "out of order" | string;
+}
+
+export interface Coordinates {
+  lat: number;
+  lng: number;
 }
 
 export interface ChargingStation {
   stationId: string;
+  name: string;
   address: string;
-  location: {
-    lat: number;
-    lng: number;
-  };
-  price: number;
+  coordinates: Coordinates;
+  availableChargers: number;
+  totalChargers: number;
+  pricePerKwh: number;
   chargers: Charger[];
 }
 
 export interface ChargingStationsResponse {
-  chargingStations: ChargingStation[];
+  success: boolean;
+  message: string;
+  responseObject: ChargingStation[];
+  statusCode: number;
 }
 
 const API_URL =
-  "https://ahmad-alhindy.github.io/mockapi/charging_stations.json"; // API endpoint for fetching charging stations
+  "http://13.60.242.161:3000/stations";
 
 export async function fetchChargingStations(): Promise<ChargingStationsResponse> {
   try {
@@ -31,9 +39,9 @@ export async function fetchChargingStations(): Promise<ChargingStationsResponse>
 
     const resData = await response.json();
 
-    if (!resData || !Array.isArray(resData.chargingStations)) {
+    if (!resData || !Array.isArray(resData.responseObject)) {
       throw new Error(
-        "Invalid response format: expected chargingStations array"
+        "Invalid response format: expected responseObject array"
       );
     }
 

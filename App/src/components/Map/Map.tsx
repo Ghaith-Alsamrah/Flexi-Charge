@@ -124,7 +124,7 @@ const Map = () => {
 
       stations.forEach((station) => {
         const availableCount = station.chargers.filter(
-          (c) => c.status === "available"
+          (c) => c.status === "AVAILABLE"
         ).length;
 
         const markerDiv = document.createElement("div");
@@ -135,7 +135,7 @@ const Map = () => {
         );
 
         const marker = new MarkerClass({
-          position: station.location,
+          position: station.coordinates,
           map,
           title: station.address,
           content: markerDiv,

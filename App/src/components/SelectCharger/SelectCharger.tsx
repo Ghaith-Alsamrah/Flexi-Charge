@@ -1,18 +1,16 @@
 interface Charger {
-  chargerId: string;
+  id: string;
   status: string;
 }
 
 const SelectCharger = ({
   items,
-  id,
   onSelect,
   text,
   reservedCharger,
   className = "",
 }: {
   items: Charger[];
-  id: string;
   onSelect: (chargerId: string) => void;
   text?: string;
   className?: string;
@@ -21,8 +19,8 @@ const SelectCharger = ({
   const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const selectedIndex = Number(e.target.value) - 1;
     const selectedCharger = items[selectedIndex];
-    if (selectedCharger && selectedCharger.status === "available") {
-      onSelect(selectedCharger.chargerId);
+    if (selectedCharger && selectedCharger.status === "AVAILABLE") {
+      onSelect(selectedCharger.id);
     }
   };
   return (
@@ -47,9 +45,9 @@ const SelectCharger = ({
           <option
             key={index}
             value={index + 1}
-            disabled={item.status !== "available"}
+            disabled={item.status !== "AVAILABLE"}
           >
-            {id} {item.chargerId}-({item.status})
+            {item.id}-({item.status})
           </option>
         ))}
       </select>

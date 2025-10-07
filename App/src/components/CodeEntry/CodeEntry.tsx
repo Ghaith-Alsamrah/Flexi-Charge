@@ -28,7 +28,7 @@ export default function CodeEntry() {
         station.chargers
           .filter((charger) => charger.status === "available") // Filters to available chargers only
           .map((charger) => ({
-            code: station.stationId + charger.chargerId,
+            code: station.stationId + charger.id,
             station: station,
           }))
       );
