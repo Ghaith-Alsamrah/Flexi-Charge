@@ -2,7 +2,8 @@ import Button from "../Button/Button";
 import "./ChangePassword.css";
 import Window from "../Window/Window";
 import { Link, useNavigate } from "react-router-dom";
-import {useState } from "react";
+import { useState } from "react";
+import ReplayMessage from "../ReplayMassage/ReplayMassage";
 
 const ChangePassword = () => {
   const [password, setPassword] = useState("");
@@ -32,59 +33,53 @@ const ChangePassword = () => {
   function userIsDoneChanging() {
     setUserIsDone(true);
   }
-  
-  return (
-    !userIsDone ? (
-      <div className="change-password-page">
-        <h1 className="page-title">My Pages</h1>
-        <div className="top-bar" id="top-bar-change">
-          <div className="top-bar-item-change-password active">Profile</div>
-          <div className="top-bar-item-change-password">Invoices</div>
-          <div className="top-bar-item-change-password">Charging History</div>
-        </div>
-        <Window>
-          <div className="Change-password-form">
-            <h1>Change Password</h1>
-            <div className="input-group-change">
-              <label htmlFor="old-password">Old Password:</label>
-              <input type="password" name="old-password" id="old-password" />
-              <label htmlFor="new-password">New Password:</label>
-              <input
-                type="password"
-                name="new-password"
-                id="new-password"
-                value={password}
-                onChange={handleChange}
-              />
-              <p>{message}</p>
-            </div>
-            <Button
-              text="Update Password"
-              style="primary"
-              onClick={() => {
-                if (validatePassword(password)) {
-                  userIsDoneChanging();
-                }
-              }}
-              className="change-password-button"
+
+  return !userIsDone ? (
+    <div className="change-password-page">
+      <h1 className="page-title">My Pages</h1>
+      <div className="top-bar" id="top-bar-change">
+        <div className="top-bar-item-change-password active">Profile</div>
+        <div className="top-bar-item-change-password">Invoices</div>
+        <div className="top-bar-item-change-password">Charging History</div>
+      </div>
+      <Window>
+        <div className="Change-password-form">
+          <h1>Change Password</h1>
+          <div className="input-group-change">
+            <label htmlFor="old-password">Old Password:</label>
+            <input type="password" name="old-password" id="old-password" />
+            <label htmlFor="new-password">New Password:</label>
+            <input
+              type="password"
+              name="new-password"
+              id="new-password"
+              value={password}
+              onChange={handleChange}
             />
-            <Link to="/reset-password" className="forget-password-link">
-              I have forgot my password
-            </Link>
+            <p>{message}</p>
           </div>
-        </Window>
-      </div>
-    ) : (
-      <div className="back-square">
-        <h1 className="title-back">Your password has been updated</h1>
-         <Button
-              text="Back"
-              style="primary"
-              onClick={() => navigate(-1)}
-              className="back-button"
-            />
-      </div>
-    )
+          <Button
+            text="Update Password"
+            style="primary"
+            onClick={() => {
+              if (validatePassword(password)) {
+                userIsDoneChanging();
+              }
+            }}
+            className="change-password-button"
+          />
+          <Link to="/reset-password" className="forget-password-link">
+            I have forgot my password
+          </Link>
+        </div>
+      </Window>
+    </div>
+  ) : (
+    <ReplayMessage
+      text="Your password has been updated"
+      buttonText="Back"
+      onClick={() => navigate(-1)}
+    />
   );
 };
 

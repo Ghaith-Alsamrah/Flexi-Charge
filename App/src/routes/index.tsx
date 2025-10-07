@@ -12,6 +12,7 @@ import MyPages from "../components/MyPages/My-Pages.tsx";
 import BookingDetails from "../components/BookingDetails/BookingDetails.tsx";
 import ChargingInProgressComposition from "../compositions/chargingInProgressComposition.tsx";
 import CreateAccount from "../components/CreateAccount/CreateAccount.tsx";
+import ChangePassword from "../components/ChangePassword/ChangePassword.tsx";
 
 export const routes = {
   home: "/",
@@ -44,6 +45,10 @@ export const router = createBrowserRouter([
       {
         path: routes.resetPassword,
         element: <ResetPassword />,
+      },
+      {
+        path: routes.changePassword,
+        element: <ChangePassword />,
       },
       {
         path: routes.aboutUs,

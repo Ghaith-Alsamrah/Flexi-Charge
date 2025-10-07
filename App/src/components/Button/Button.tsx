@@ -2,7 +2,7 @@ type Style = "primary" | "secondary" | "success" | "danger"  | "none";
 
 interface ButtonProps {
   text: string | React.ReactNode;
-  onClick: () => void;
+  onClick?: () => void ;
   style: Style;
   className?: string;
   disabled?: boolean;
