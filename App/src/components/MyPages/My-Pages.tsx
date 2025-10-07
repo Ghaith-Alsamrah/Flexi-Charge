@@ -11,6 +11,7 @@ export default function MyPages() {
 
   const navigate = useNavigate();
 
+  
   return (
     <div className="mypages">
       <h1 className="mypages-title">My Pages</h1>
