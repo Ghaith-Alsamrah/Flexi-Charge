@@ -1,13 +1,13 @@
 import history from "./logo/history.svg";
 import invoice from "./logo/invoice.svg";
 import profile from "./logo/profile.svg";
-import "./Mypages.css";
+import "./MyPages.css";
 import Button from "../Button/Button.tsx";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "../../globalComponents/Authotication/AuthContext";
+import { useAuth } from "../../globalComponents/Authotication/AuthContext.tsx";
 
 export default function MyPages() {
-    const context = useAuth();
+  const context = useAuth();
 
   const navigate = useNavigate();
 
@@ -32,8 +32,8 @@ export default function MyPages() {
       <Button
         text="Log Out"
         onClick={() => {
-            context.setIsLoggedIn(false);
-            navigate('/')
+          context.setIsLoggedIn(false);
+          navigate("/");
         }}
         style="primary"
         className="logout-button"
