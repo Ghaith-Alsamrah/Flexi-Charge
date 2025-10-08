@@ -5,6 +5,7 @@ import Button from "../Button/Button";
 import { useRef, useState } from "react";
 import { useRegisterUser } from "../BackEnd/user-registration";
 import bcrypt from "bcryptjs";
+import { useAuth } from "../../globalComponents/Authotication/AuthContext";
 
 const CreateAccount = () => {
   const navigate = useNavigate();
@@ -21,6 +22,7 @@ const CreateAccount = () => {
   const [confirmPassword, setConfirmPassword] = useState("");
   const passwordRef = useRef<HTMLInputElement>(null);
   const [formError, setFormError] = useState("");
+  const { setIsLoggedIn } = useAuth();
 
   async function handleCreateAccount() {
     setFormError(""); // reset previous errors
@@ -51,11 +53,9 @@ const CreateAccount = () => {
         setFormError("Email already exists!");
         return; // stop submission
       }
-      if (!status.toString().startsWith("2")) {
-        setFormError(result.message || "Something went wrong!");
-        return;
-      }
       console.log("Register result:", result);
+
+      setIsLoggedIn(true);
       navigate("/findCharger/map");
     } catch (error) {
       console.error("Error registering user:", error);
