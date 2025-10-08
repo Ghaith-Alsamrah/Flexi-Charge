@@ -1,4 +1,4 @@
-import type { ChargingStation } from "../../http";
+import type { ChargingStation } from "../BackEnd/http";
 import Button from "../Button/Button";
 import "./StationInfo.css";
 import SmallMapPin from "../../graphics/SmallMapPin";

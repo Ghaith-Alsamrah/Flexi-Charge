@@ -15,7 +15,8 @@ import CreateAccount from "../components/CreateAccount/CreateAccount.tsx";
 import ChangePassword from "../components/ChangePassword/ChangePassword.tsx";
 import MyPagesLayout from "../components/Layout/MyPagesLayout.tsx";
 import PaymentComposition from "../compositions/PaymentComposition/PaymentComposition.tsx";
-import UserHistory from "../components/User_history/UserHistory.tsx";
+import Profile from "../components/Profile/Profile.tsx";
+import Invoices from "../components/Invoices/Invoices";
 
 export const routes = {
   home: "/",
@@ -34,7 +35,8 @@ export const routes = {
   createAccount: "/create-account",
   myPages: "/my-pages",
   MyPagesLayout: "/my-pages-layout",
-  userHistory: "user-history",
+  profile: "/profile",
+  invoices: "/invoices",
 };
 
 export const router = createBrowserRouter([
@@ -54,6 +56,10 @@ export const router = createBrowserRouter([
       {
         path: routes.changePassword,
         element: <ChangePassword />,
+      },
+      {
+        path: routes.profile,
+        element: <Profile />,
       },
       {
         path: routes.aboutUs,
@@ -78,9 +84,10 @@ export const router = createBrowserRouter([
           },
         ],
       },
-
-      //____________________________________________________ find charger childern ____________________________________________________________
-
+      {
+        path: routes.invoices,
+        element: <Invoices />,
+      },
       {
         path: routes.findCharger,
         element: <ChargingLayout />,

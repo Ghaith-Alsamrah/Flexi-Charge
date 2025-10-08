@@ -2,12 +2,12 @@ import Button from "../Button/Button"; // Import reusable Button component
 import SelectCharger from "../SelectCharger/SelectCharger"; // Import charger selection component
 import { useState } from "react"; // React hooks for state
 import "./Begin-Charging.css"; // Import component CSS
-import type { ChargingStation } from "../../http"; // Import types
+import type { ChargingStation } from "../BackEnd/http"; // Import types
 import mapPin from "../../graphics/SmallMapPin";
 import { useAuth } from "../../globalComponents/Authotication/AuthContext";
 import DateTimePicker from "./Date and time/DateAndTime";
 import { useNavigate } from "react-router-dom";
-import { startChargingSession } from "../../http";
+import { startChargingSession } from "../BackEnd/http";
 import DateTimeInput from "./Date and time/DateTimeInput";
 
 type BeginChargingProps = {

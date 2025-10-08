@@ -1,0 +1,68 @@
+.invoices-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0; /* vi styr spacing via rubriken istället */
+}
+
+.invoices-title {
+  font-size: 2.4rem;
+  color: #335533;
+  font-weight: 500;
+  text-align: center;
+  margin-top: 1rem; /* lite mer luft ovanför */
+  margin-bottom: 2.8rem; /* lite mindre under */
+}
+
+.invoice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+  width: 90%;
+  max-width: 900px;
+}
+
+.invoice-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #ffffff;
+  border-radius: 0.7rem;
+  padding: 1rem 2rem; /* öka sidpadding lite så vänstertexten hamnar längre ut */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Månaden/året längre till vänster */
+.invoice-month {
+  font-size: 1.4rem;
+  color: #2f4f2f;
+  flex: 1;
+  text-align: left;
+}
+
+/* Beloppet ligger till höger men med jämnt mellanrum till knappen */
+.invoice-amount {
+  font-size: 1.4rem;
+  color: #2f4f2f;
+  text-align: right;
+  margin-right: 1.8rem;
+  width: 100px;
+}
+
+/* Knappdesign som tidigare */
+.invoice-button {
+  background-color: #e6e6e6;
+  border: 1px solid #b0b0b0;
+  border-radius: 0.4rem;
+  padding: 0.45rem 0.9rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: #2f4f2f;
+  transition: all 0.2s;
+}
+
+.invoice-button:hover {
+  background-color: #d9d9d9;
+  border-color: #888888;
+}
+

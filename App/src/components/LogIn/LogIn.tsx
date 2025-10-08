@@ -3,7 +3,8 @@ import Button from "../Button/Button";
 import "./Login.css";
 import loginImage from "../LogIn/signin.png";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "../../globalComponents/Authotication/AuthContext";
+import { useLoginUser } from "../BackEnd/user-login";
+import { useState } from "react";
 
 type LoginProps = {
   onSuccess?: () => void;
@@ -11,24 +12,30 @@ type LoginProps = {
 
 const Login: React.FC<LoginProps> = ({ onSuccess }) => {
   const navigate = useNavigate();
-  const { setIsLoggedIn } = useAuth();
+  const { loginUser } = useLoginUser();
   const [email, setEmail] = React.useState("");
   const [password, setPassword] = React.useState("");
   const [rememberMe, setRememberMe] = React.useState(false);
+  const [formError, setFormError] = useState("");
 
-  const mockUser = {
-    email: "admin",
-    password: "test123",
-  };
+  const handleLogin = async () => {
+    try {
+      const { status, result } = await loginUser({
+        email,
+        password,
+      });
 
-  const handleLogin = () => {
-    if (email === mockUser.email && password === mockUser.password) {
-      console.log("✅ Login successful");
-      setIsLoggedIn(true);
-      onSuccess?.();
-      navigate("/my-pages");
-    } else {
-      alert("Invalid credentials");
+      if (status === 401) {
+        setFormError("wrong email or password!");
+        return; // stop submission
+      }
+      console.log("Login successful:", result);
+      navigate("findCharger/map");
+      if (onSuccess) {
+        onSuccess();
+      }
+    } catch (error) {
+      console.log("Error loggin in", error);
     }
   };
 
@@ -75,7 +82,7 @@ const Login: React.FC<LoginProps> = ({ onSuccess }) => {
           </div>
           <a href="/reset-password">Forgot your password?</a>
         </div>
-
+        {formError && <div className="form-error">{formError}</div>}
         <Button
           text="Log in"
           onClick={handleLogin}

@@ -6,7 +6,6 @@ interface ReplayMessageProps {
   extraButtonText?: string;
   onClick: () => void;
   onExtraButtonClick?: () => void;
-  onClickExtraButton?: () => void;
 }
 
 const ReplayMessage = (props: ReplayMessageProps) => {
@@ -23,7 +22,7 @@ const ReplayMessage = (props: ReplayMessageProps) => {
         <Button
           text={props.extraButtonText}
           style="primary"
-          onClick={props.onClickExtraButton}
+          onClick={props.onExtraButtonClick}
           className="back-button"
         />
       )}

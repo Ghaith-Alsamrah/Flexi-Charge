@@ -30,7 +30,10 @@ const API_URL = "http://13.60.242.161:3000/stations";
 
 export async function fetchChargingStations(): Promise<ChargingStationsResponse> {
   try {
-    const response = await fetch(API_URL);
+    const response = await fetch(API_URL, {
+      method: "GET",
+      headers: { "Content-Type": "application/json" },
+    });
 
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);

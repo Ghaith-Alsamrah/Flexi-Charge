@@ -1,0 +1,4 @@
+/* Applies only to ReplayMessage inside delete-message.*/
+.delete-message .back-square .back-button:first-of-type {
+  background-color: #de6854 !important;
+}

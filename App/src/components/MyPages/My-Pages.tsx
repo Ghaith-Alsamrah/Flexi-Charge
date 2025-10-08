@@ -15,7 +15,7 @@ export default function MyPages() {
     <div className="mypages">
       <h1 className="mypages-title">My Pages</h1>
       <div className="mypages-options">
-        <div>
+        <div onClick={() => navigate("/profile")}>
           <img src={profile} alt="Profile" />
           Profile
         </div>
