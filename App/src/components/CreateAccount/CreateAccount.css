@@ -23,3 +23,9 @@
 .inputBlack {
   color: black;
 }
+.error-message{
+  margin-top: 1rem;
+  font-size: .5rem;
+  width: 70%;
+  margin-left: 1rem;
+}

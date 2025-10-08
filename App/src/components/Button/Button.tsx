@@ -7,6 +7,7 @@ interface ButtonProps {
   className?: string;
   disabled?: boolean;
   icon?: React.ReactNode;
+  type?: "button" | "submit" | "reset";
 }
 
 const button = (props: ButtonProps) => {
@@ -15,6 +16,7 @@ const button = (props: ButtonProps) => {
       className={`button ${props.style} buttonText ${props.className}`}
       onClick={props.onClick}
       disabled={props.disabled}
+      type={props.type}
     >
       {props.text} {props.icon}
     </button>

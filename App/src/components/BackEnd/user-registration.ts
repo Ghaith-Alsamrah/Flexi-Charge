@@ -3,7 +3,7 @@ import { useAuth } from "../../globalComponents/Authotication/AuthContext";
 export interface UserRegistrationData {
   email: string;
   password: string;
-  username: string;
+  firstname: string;
   surname: string;
   phone_Number: string;
   country: string;
@@ -25,9 +25,8 @@ export function useRegisterUser() {
       password: data.password,
     };
     const user_info = {
-      firstname: data.username,
+      firstname: data.firstname,
       surname: data.surname,
-      username: `${data.username}_${data.surname}`,
       street: data.streetaddress,
       town: data.town,
       post_code: data.postcode,
@@ -42,6 +41,11 @@ export function useRegisterUser() {
         body: JSON.stringify(registeration),
       });
       const result = await response.json();
+
+      if (!response.ok) {
+        return { status: response.status, result };
+      }
+
       const token = result.responseObject.token;
       setCookie("token", token);
 
@@ -54,7 +58,7 @@ export function useRegisterUser() {
         body: JSON.stringify(user_info),
       });
 
-      if (!response.ok || !updateUser.ok) {
+      if (!updateUser.ok) {
         throw new Error("Network error");
       }
 
