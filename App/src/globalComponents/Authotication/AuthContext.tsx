@@ -24,7 +24,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     expires.setDate(expires.getDate() + 7);
     document.cookie = `${name}=${encodeURIComponent(
       value
-    )}; expires=${expires.toUTCString()}; path=/; Secure; SameSite=Strict`;
+    )}; expires=${expires.toUTCString()}; path=/; Secure; SameSite=None`;
   }
 
   function getCookie(name: string): string | null {
