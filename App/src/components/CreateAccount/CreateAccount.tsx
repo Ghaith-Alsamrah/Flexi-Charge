@@ -3,24 +3,37 @@ import "./CreateAccount.css";
 import { useNavigate } from "react-router-dom";
 import Button from "../Button/Button";
 import { useState } from "react";
-import { registerUser } from "../BackEnd/user-registration";
+import { useRegisterUser } from "../BackEnd/user-registration";
 
 const CreateAccount = () => {
   const navigate = useNavigate();
+  const { registerUser } = useRegisterUser();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [username, setUsername] = useState("");
+  const [surname, setSurname] = useState("");
+  const [phone_Number, setPhone_Number] = useState("");
+  const [country, setCountry] = useState("");
+  const [postcode, setPostcode] = useState("");
+  const [town, setTown] = useState("");
+  const [streetaddress, setStreetaddress] = useState("");
 
   async function handleCreateAccount() {
     try {
-      const result = await registerUser({ email, password });
-      console.log("Register result:", result);
+      const result = await registerUser({
+        email,
+        password,
+        username,
+        surname,
+        phone_Number,
+        country,
+        postcode,
+        town,
+        streetaddress
+      });
 
-      if (result?.success) {
-        localStorage.setItem("token", result.responseObject.token);
-        navigate("/findCharger/map");
-      } else {
-        alert(result?.message || "Registration failed");
-      }
+      console.log("Register result:", result);
+      navigate("map")
     } catch (error) {
       console.error("Error registering user:", error);
     }
@@ -35,15 +48,30 @@ const CreateAccount = () => {
         <div className="d-flex flex-column gap-3 flex-fill">
           <div className="d-flex flex-column text-start bigText">
             First name:
-            <input className="whiteBG2" type="text" />
+            <input
+              className="whiteBG2"
+              type="text"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+            />
           </div>
           <div className="d-flex flex-column text-start bigText">
             Surname:
-            <input className="whiteBG2" type="text" />
+            <input
+              className="whiteBG2"
+              type="text"
+              value={surname}
+              onChange={(e) => setSurname(e.target.value)}
+            />
           </div>
           <div className="d-flex flex-column text-start bigText">
             Phone number:
-            <input className="whiteBG2" type="number" />
+            <input
+              className="whiteBG2"
+              type="number"
+              value={phone_Number}
+              onChange={(e) => setPhone_Number(e.target.value)}
+            />
           </div>
           <div className="d-flex flex-column text-start bigText">
             Email:
@@ -52,6 +80,15 @@ const CreateAccount = () => {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+            />
+          </div>
+          <div className="d-flex flex-column text-start bigText">
+            Post Code:
+            <input
+              className="whiteBG2"
+              type="text"
+              value={postcode}
+              onChange={(e) => setPostcode(e.target.value)}
             />
           </div>
         </div>
@@ -71,12 +108,31 @@ const CreateAccount = () => {
             <input className="whiteBG2" type="password" />
           </div>
           <div className="d-flex flex-column text-start bigText">
-            Address:
-            <input className="whiteBG2" type="text" />
+            Street Address:
+            <input
+              className="whiteBG2"
+              type="text"
+              value={streetaddress}
+              onChange={(e) => setStreetaddress(e.target.value)}
+            />
           </div>
           <div className="d-flex flex-column text-start bigText">
-            City:
-            <input className="whiteBG2" type="text" />
+            Country:
+            <input
+              className="whiteBG2"
+              type="text"
+              value={country}
+              onChange={(e) => setCountry(e.target.value)}
+            />
+          </div>
+          <div className="d-flex flex-column text-start bigText">
+            Town:
+            <input
+              className="whiteBG2"
+              type="text"
+              value={town}
+              onChange={(e) => setTown(e.target.value)}
+            />
           </div>
         </div>
       </div>

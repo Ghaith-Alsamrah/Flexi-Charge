@@ -4,6 +4,7 @@ import "./Login.css";
 import loginImage from "../LogIn/signin.png";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../globalComponents/Authotication/AuthContext";
+import { useLoginUser } from "../BackEnd/user-login";
 
 type LoginProps = {
   onSuccess?: () => void;
@@ -11,24 +12,25 @@ type LoginProps = {
 
 const Login: React.FC<LoginProps> = ({ onSuccess }) => {
   const navigate = useNavigate();
-  const { setIsLoggedIn } = useAuth();
+  const { loginUser } = useLoginUser();
   const [email, setEmail] = React.useState("");
   const [password, setPassword] = React.useState("");
   const [rememberMe, setRememberMe] = React.useState(false);
 
-  const mockUser = {
-    email: "admin",
-    password: "test123",
-  };
 
-  const handleLogin = () => {
-    if (email === mockUser.email && password === mockUser.password) {
-      console.log("✅ Login successful");
-      setIsLoggedIn(true);
-      onSuccess?.();
-      navigate("/my-pages");
-    } else {
-      alert("Invalid credentials");
+  const handleLogin = async () => {
+    try {
+      const result = await loginUser ({
+        email,
+        password
+      });
+      console.log("Login successful:", result)
+      navigate("findCharger/map")
+      if (onSuccess) {
+        onSuccess();
+      }
+    }catch(error){
+      console.log("Error loggin in", error)
     }
   };
 

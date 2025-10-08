@@ -32,7 +32,9 @@ export const routes = {
   createAccount: "/create-account",
   myPages: "/my-pages",
   MyPagesLayout: "/my-pages-layout",
-  
+  profil: "/profil",
+  invoice: "invoice",
+  history: "history"
 };
 
 export const router = createBrowserRouter([
@@ -63,6 +65,10 @@ export const router = createBrowserRouter([
       {
         path: routes.myPages,
         element: <MyPages />,
+        children: [
+          {path: routes.profil
+          }
+        ]
       },
       {
         path: routes.MyPagesLayout,

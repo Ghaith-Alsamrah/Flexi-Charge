@@ -1,0 +1,43 @@
+.top-bar {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  align-self: center;
+}
+
+.top-bar-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 18rem;
+  height: 3rem;
+  color: var(--green1);
+  text-decoration: none;
+  background-color: var(--green3);
+  border: 0.15rem solid var(--green4);
+  border-radius: 1rem 1rem 0rem 0rem;
+  font-size: var(--xlText);
+}
+
+.top-bar-item:hover,
+.top-bar-item.active {
+  background-color: var(--green4);
+  border: 0.15rem solid var(--green3);
+  cursor: pointer;
+  color: var(--green1);
+  text-decoration: underline;
+}
+.disabled-booking {
+  background-color: var(--green3) ;
+  opacity: .5;
+  color: black !important;
+  border: 0.15rem solid var(--green4) !important;
+}
+
+.disabled-booking:hover {
+  cursor: default;
+  text-decoration: none;
+  background-color: var(--green3);
+}

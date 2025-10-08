@@ -26,12 +26,14 @@ export interface ChargingStationsResponse {
   statusCode: number;
 }
 
-const API_URL =
-  "http://13.60.242.161:3000/stations";
+const API_URL = "http://13.60.242.161:3000/stations";
 
 export async function fetchChargingStations(): Promise<ChargingStationsResponse> {
   try {
-    const response = await fetch(API_URL);
+    const response = await fetch(API_URL, {
+      method: "GET",
+      headers: { "Content-Type": "application/json" },
+    });
 
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
@@ -40,9 +42,7 @@ export async function fetchChargingStations(): Promise<ChargingStationsResponse>
     const resData = await response.json();
 
     if (!resData || !Array.isArray(resData.responseObject)) {
-      throw new Error(
-        "Invalid response format: expected responseObject array"
-      );
+      throw new Error("Invalid response format: expected responseObject array");
     }
 
     return resData;
