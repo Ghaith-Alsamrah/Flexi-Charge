@@ -15,6 +15,7 @@ import CreateAccount from "../components/CreateAccount/CreateAccount.tsx";
 import ChangePassword from "../components/ChangePassword/ChangePassword.tsx";
 import MyPagesLayout from "../components/Layout/MyPagesLayout.tsx";
 import PaymentComposition from "../compositions/PaymentComposition/PaymentComposition.tsx";
+import Profile from "../components/Profile/Profile.tsx";
 
 export const routes = {
   home: "/",
@@ -33,6 +34,7 @@ export const routes = {
   createAccount: "/create-account",
   myPages: "/my-pages",
   MyPagesLayout: "/my-pages-layout",
+  profile: "/profile",
 };
 
 export const router = createBrowserRouter([
@@ -51,6 +53,10 @@ export const router = createBrowserRouter([
       {
         path: routes.changePassword,
         element: <ChangePassword />,
+      },
+      {
+        path: routes.profile,
+        element: <Profile />,
       },
       {
         path: routes.aboutUs,
