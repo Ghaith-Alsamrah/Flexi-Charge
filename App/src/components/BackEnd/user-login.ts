@@ -9,7 +9,7 @@ const API_URL = "http://13.60.242.161:3000/";
 const login = "users/login";
 
 export function useLoginUser() {
-  const { setCookie, setIsLoggedIn} = useAuth();
+  const { setCookie, setIsLoggedIn } = useAuth();
 
   const loginUser = async (data: UserLoginData) => {
     try {
@@ -21,15 +21,14 @@ export function useLoginUser() {
           password: data.password,
         }),
       });
-
-      if (!response.ok) {
-        throw new Error(`Login failed: ${response.status}`);
-      }
-
       const result = await response.json();
+      if (!response.ok) {
+        return { status: response.status, result };
+      }
       const token = result.responseObject.token;
       setCookie("token", token);
       setIsLoggedIn(true);
+      return { status: response.status, result };
     } catch (error: any) {
       console.error("Error logging in:", error);
       return { success: false, message: error.message };

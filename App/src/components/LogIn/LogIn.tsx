@@ -4,6 +4,7 @@ import "./Login.css";
 import loginImage from "../LogIn/signin.png";
 import { useNavigate } from "react-router-dom";
 import { useLoginUser } from "../BackEnd/user-login";
+import { useState } from "react";
 
 type LoginProps = {
   onSuccess?: () => void;
@@ -15,21 +16,26 @@ const Login: React.FC<LoginProps> = ({ onSuccess }) => {
   const [email, setEmail] = React.useState("");
   const [password, setPassword] = React.useState("");
   const [rememberMe, setRememberMe] = React.useState(false);
-
+  const [formError, setFormError] = useState("");
 
   const handleLogin = async () => {
     try {
-      const result = await loginUser ({
+      const { status, result } = await loginUser({
         email,
-        password
+        password,
       });
-      console.log("Login successful:", result)
-      navigate("findCharger/map")
+
+      if (status === 401) {
+        setFormError("wrong email or password!");
+        return; // stop submission
+      }
+      console.log("Login successful:", result);
+      navigate("findCharger/map");
       if (onSuccess) {
         onSuccess();
       }
-    }catch(error){
-      console.log("Error loggin in", error)
+    } catch (error) {
+      console.log("Error loggin in", error);
     }
   };
 
@@ -76,7 +82,7 @@ const Login: React.FC<LoginProps> = ({ onSuccess }) => {
           </div>
           <a href="/reset-password">Forgot your password?</a>
         </div>
-
+        {formError && <div className="form-error">{formError}</div>}
         <Button
           text="Log in"
           onClick={handleLogin}
