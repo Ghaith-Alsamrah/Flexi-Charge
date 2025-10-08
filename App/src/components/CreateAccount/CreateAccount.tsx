@@ -3,9 +3,11 @@ import "./CreateAccount.css";
 import { useNavigate } from "react-router-dom";
 import Button from "../Button/Button";
 import { useState } from "react";
+import { useRegisterUser } from "./../BackEnd/user-registration";
 
 const CreateAccount = () => {
   const navigate = useNavigate();
+  const { registerUser } = useRegisterUser();
 
   const [formData, setFormData] = useState({
     name: "",
@@ -104,6 +106,19 @@ const CreateAccount = () => {
 
     if (!emailError && !passwordError && !confirmPasswordError) {
       console.log("Form is valid, creating account...", formData);
+
+      const userData = {
+        firstname: formData.name,
+        surname: formData.surname,
+        streetaddress: formData.address,
+        town: formData.city,
+        phone_Number: formData.phoneNumber,
+        country: "Sweden",
+        postcode: "00000",
+        email: formData.email,
+        password: formData.password,
+      };
+      registerUser(userData);
       navigate("/findCharger/map");
     }
   };
