@@ -44,7 +44,7 @@ const List = () => {
         callingPage="list"
       />
       <div className="">
-        <div className="d-flex flex-column">
+        <div className="d-flex flex-column listPadding">
           {stations.map((station) => (
             // ************************************** One station dev ************************************************
             <div

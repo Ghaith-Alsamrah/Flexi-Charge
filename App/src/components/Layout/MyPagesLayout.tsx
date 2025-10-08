@@ -10,7 +10,7 @@ const MyPagesLayout = () => {
         <div className="top-bar-item-password">Invoices</div>
         <div className="top-bar-item-password">Charging History</div>
       </div>
-      <main className="main-content">
+      <main className="">
         <Outlet />
       </main>
     </div>

@@ -5,6 +5,9 @@
   align-items: center;
   gap: 0;
   align-self: center;
+  max-width: 90%;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .top-bar-item {
@@ -30,8 +33,8 @@
   text-decoration: underline;
 }
 .disabled-booking {
-  background-color: var(--green3) ;
-  opacity: .5;
+  background-color: var(--green3);
+  opacity: 0.5;
   color: black !important;
   border: 0.15rem solid var(--green4) !important;
 }

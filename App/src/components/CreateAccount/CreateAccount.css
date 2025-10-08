@@ -15,11 +15,42 @@
   color: black;
   border-radius: 0.6rem;
   border: none;
-  padding: 0.3rem;
   width: 100%;
   outline: none;
 }
 
 .inputBlack {
   color: black;
+}
+
+.error-input {
+  border: 2px solid #dc3545 !important;
+  box-shadow: 0 0 0 0.1rem rgba(220, 53, 69, 0.25);
+}
+
+.error-text {
+  color: #dc3545;
+  font-size: 0.8rem;
+  margin-top: 0.25rem;
+  display: block;
+}
+
+.whiteBG2:focus {
+  outline: none;
+  border: 2px solid #007bff;
+  box-shadow: 0 0 0 0.1rem rgba(0, 123, 255, 0.25);
+}
+
+.error-input:focus {
+  border: 2px solid #dc3545 !important;
+  box-shadow: 0 0 0 0.1rem rgba(220, 53, 69, 0.25) !important;
+}
+
+.input-container {
+  max-height: 4.9rem;
+  padding-bottom: 1rem;
+}
+
+.createUserDev {
+  font-size: 0.9rem !important;
 }

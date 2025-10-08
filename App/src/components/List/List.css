@@ -37,3 +37,9 @@
   transform: scale(1.02);
   transition: cubic-bezier(0.075, 0.82, 0.165, 1) 0.3s;
 }
+
+.listPadding {
+  padding-left: 3rem;
+  padding-right: 3rem;
+  padding-top: 2rem;
+}

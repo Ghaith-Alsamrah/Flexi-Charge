@@ -23,6 +23,7 @@
   --mdText: 1rem;
   --lgText: 1.2rem;
   --xlText: 1.5rem;
+  --xxlText: 2.5rem;
 }
 
 .logo {
@@ -88,6 +89,12 @@
 .bigText {
   font-weight: 400;
   font-size: var(--xlText);
+  color: var(--darkgreen);
+}
+
+.bigText2 {
+  font-weight: 400;
+  font-size: var(--xxlText);
   color: var(--darkgreen);
 }
 

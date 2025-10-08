@@ -11,7 +11,6 @@ export default function MyPages() {
 
   const navigate = useNavigate();
 
-  
   return (
     <div className="mypages">
       <h1 className="mypages-title">My Pages</h1>
@@ -24,7 +23,7 @@ export default function MyPages() {
           <img src={invoice} alt="Invoice" />
           Invoice
         </div>
-        <div>
+        <div onClick={() => navigate("/my-pages/user-history")}>
           <img src={history} alt="History" />
           History
         </div>
