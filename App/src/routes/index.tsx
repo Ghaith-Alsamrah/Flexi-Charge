@@ -17,6 +17,7 @@ import MyPagesLayout from "../components/Layout/MyPagesLayout.tsx";
 import PaymentComposition from "../compositions/PaymentComposition/PaymentComposition.tsx";
 import Profile from "../components/Profile/Profile.tsx";
 import Invoices from "../components/Invoices/Invoices";
+import UserHistory from "../components/User_history/UserHistory";
 
 export const routes = {
   home: "/",
@@ -37,6 +38,7 @@ export const routes = {
   MyPagesLayout: "/my-pages-layout",
   profile: "/profile",
   invoices: "/invoices",
+  userHistory: "user-history",
 };
 
 export const router = createBrowserRouter([

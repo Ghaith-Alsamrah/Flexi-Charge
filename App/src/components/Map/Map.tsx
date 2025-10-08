@@ -14,15 +14,15 @@ const Map = () => {
   const [showStation, setShowStation] = useState(false);
   const { stations } = useStations();
   const [selectedStation, setSelectedStation] =
-    React.useState<ChargingStation | null>(null); 
+    React.useState<ChargingStation | null>(null);
 
   const visibleStationsRef = useRef<Set<string>>(new Set());
-  
-  const handleCloseOverlay = () => { 
+
+  const handleCloseOverlay = () => {
     setShowStation(false);
   };
-  console.log("This is the env file", import.meta.env)
-  const toggleStationInfo = useCallback( 
+
+  const toggleStationInfo = useCallback(
     (stationId: string, infoElement: HTMLElement) => {
       const isVisible = visibleStationsRef.current.has(stationId);
 
@@ -121,7 +121,6 @@ const Map = () => {
   const addStationsToMap = useCallback(
     (props: addStationsToMapProps) => {
       const { map, MarkerClass } = props;
-      console.log("this is the api key", apikey)
       stations.forEach((station) => {
         const availableCount = station.chargers.filter(
           (c) => c.status === "AVAILABLE"
