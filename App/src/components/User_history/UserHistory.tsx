@@ -1,7 +1,21 @@
-import { useStations } from "../../globalComponents/ListOfStations/StationsContext";
+// import { useStations } from "../../globalComponents/ListOfStations/StationsContext";
 import { useState, useMemo } from "react";
 import "./UserHistory.css";
 import Window from "../Window/Window";
+
+const testingObject = [
+  {
+    name: "Asecs Entré B, Jönköping",
+    cost: "19.50 kr",
+  },
+  { name: "Sjukhusgatan, Jönköping", cost: "20.00 kr" },
+  { name: "Kungsgatan, Jönköping", cost: "21.00 kr" },
+  { name: "Sjukhusgatan, Jönköping", cost: "22.00 kr" },
+  { name: "Kungsgatan, Jönköping", cost: "23.00 kr" },
+  { name: "Asecs Entré B, Jönköping", cost: "24.00 kr" },
+  { name: "Sjukhusgatan, Jönköping", cost: "25.00 kr" },
+];
+
 const arrow = (
   <svg width="30" height="30" viewBox="0 0 24 24">
     <path
@@ -52,16 +66,16 @@ const arrowRight = (
 );
 
 const UserHistory = () => {
-  const { stations } = useStations();
+  const objectToUse = testingObject;
+  // const { stations } = useStations();
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 5; // Show 5 stations per page
+  const itemsPerPage = 5;
 
-  // Calculate pagination
-  const totalPages = Math.ceil(stations.length / itemsPerPage);
+  const totalPages = Math.ceil(objectToUse.length / itemsPerPage);
   const paginatedStations = useMemo(() => {
     const start = (currentPage - 1) * itemsPerPage;
-    return stations.slice(start, start + itemsPerPage);
-  }, [stations, currentPage, itemsPerPage]);
+    return objectToUse.slice(start, start + itemsPerPage);
+  }, [objectToUse, currentPage, itemsPerPage]);
 
   const goToPage = (page: number) => {
     if (page >= 1 && page <= totalPages) {
@@ -72,21 +86,22 @@ const UserHistory = () => {
   return (
     <Window>
       <div className="historyMotherDiv">
-        <h2 className="bigText2">Charging History</h2>
-        {paginatedStations.map((station) => (
-          <div key={station.stationId} className="historyDiv bigText">
-            <div>{station.address}</div>
-            <div>
-              <div className="d-flex flex-row justify-content-between gap-3">
-                <div>{station.pricePerKwh} kr</div>
-                <div className=""> {arrow}</div>
+        <div className="stations-content">
+          <h2 className="bigText2">Charging History</h2>
+          {paginatedStations.map((station) => (
+            <div key={station.name} className="historyDiv bigText ">
+              <div>{station.name}</div>
+              <div>
+                <div className="d-flex flex-row justify-content-between gap-3">
+                  <div>{station.cost}</div>
+                  <div className=""> {arrow}</div>
+                </div>
               </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
 
-        {/* Pagination Controls */}
-        <div className="d-flex flex-row justify-content-center gap-5 bigText mt-4">
+        <div className="d-flex flex-row justify-content-center gap-5 bigText mt-3  ">
           <button
             onClick={() => goToPage(currentPage - 1)}
             disabled={currentPage === 1}
@@ -95,14 +110,15 @@ const UserHistory = () => {
             <span>{arrowLeft}</span>Previous
           </button>
 
-          {/* Page Numbers */}
           {Array.from({ length: Math.min(totalPages, 5) }, (_, i) => {
             const pageNum = i + 1;
             return (
               <button
                 key={pageNum}
                 onClick={() => goToPage(pageNum)}
-                className={currentPage === pageNum ? "active-page" : ""}
+                className={
+                  currentPage === pageNum ? "active" : "btn-pagination"
+                }
               >
                 {pageNum}
               </button>
