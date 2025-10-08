@@ -16,7 +16,7 @@ const GoogleMap: React.FC<MapProps> = ({ apiKey, onMapReady }) => {
     const loader = new Loader({
       apiKey,
       version: "weekly",
-      libraries: ["places", "marker"], // include marker library
+      libraries: ["places", "marker"],
     });
 
     (async () => {

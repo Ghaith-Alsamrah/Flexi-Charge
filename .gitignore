@@ -1,4 +1,5 @@
 node_modules
 dist
 .env
+App/.env
 App/src/components/Map/api.ts

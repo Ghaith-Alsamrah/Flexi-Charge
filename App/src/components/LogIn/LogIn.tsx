@@ -3,7 +3,6 @@ import Button from "../Button/Button";
 import "./Login.css";
 import loginImage from "../LogIn/signin.png";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "../../globalComponents/Authotication/AuthContext";
 import { useLoginUser } from "../BackEnd/user-login";
 
 type LoginProps = {

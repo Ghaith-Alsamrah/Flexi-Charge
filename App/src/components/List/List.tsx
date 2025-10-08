@@ -41,6 +41,7 @@ const List = () => {
         defaultContent="beginCharging"
         onClose={handleCloseOverlay}
         station={clickedStation}
+        callingPage="list"
       />
       <div className="">
         <div className="d-flex flex-column">

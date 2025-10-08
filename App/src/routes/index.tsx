@@ -10,10 +10,11 @@ import ResetPassword from "../components/ResetPassword/ResetPassword.tsx";
 import AboutUs from "../components/AboutUs/AboutUs.tsx";
 import MyPages from "../components/MyPages/My-Pages.tsx";
 import BookingDetails from "../components/BookingDetails/BookingDetails.tsx";
-import ChargingInProgressComposition from "../compositions/chargingInProgressComposition.tsx";
+import ChargingInProgressComposition from "../compositions/chargingInProgressComposition/ChargingInProgressComposition.tsx";
 import CreateAccount from "../components/CreateAccount/CreateAccount.tsx";
 import ChangePassword from "../components/ChangePassword/ChangePassword.tsx";
 import MyPagesLayout from "../components/Layout/MyPagesLayout.tsx";
+import PaymentComposition from "../compositions/PaymentComposition/PaymentComposition.tsx";
 
 export const routes = {
   home: "/",
@@ -32,9 +33,6 @@ export const routes = {
   createAccount: "/create-account",
   myPages: "/my-pages",
   MyPagesLayout: "/my-pages-layout",
-  profil: "/profil",
-  invoice: "invoice",
-  history: "history"
 };
 
 export const router = createBrowserRouter([
@@ -65,17 +63,11 @@ export const router = createBrowserRouter([
       {
         path: routes.myPages,
         element: <MyPages />,
-        children: [
-          {path: routes.profil
-          }
-        ]
       },
       {
         path: routes.MyPagesLayout,
         element: <MyPagesLayout />,
-        children: [
-
-        ]
+        children: [],
       },
 
       {
@@ -88,7 +80,7 @@ export const router = createBrowserRouter([
           },
           {
             path: routes.cardPayment,
-            element: <ChargingInProgressComposition />,
+            element: <PaymentComposition />,
           },
           {
             path: routes.list,

@@ -8,21 +8,21 @@ import type { ChargingStation } from "../BackEnd/http.ts";
 import React, { useState, useCallback, useRef } from "react";
 import Overlay from "../Overlay/Overlay";
 import Window from "../Window/Window.tsx";
-import apikey from "./api.ts";
 
 const Map = () => {
+  const apikey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
   const [showStation, setShowStation] = useState(false);
   const { stations } = useStations();
   const [selectedStation, setSelectedStation] =
-    React.useState<ChargingStation | null>(null);
+    React.useState<ChargingStation | null>(null); 
 
   const visibleStationsRef = useRef<Set<string>>(new Set());
-
-  const handleCloseOverlay = () => {
+  
+  const handleCloseOverlay = () => { 
     setShowStation(false);
   };
-
-  const toggleStationInfo = useCallback(
+  console.log("This is the env file", import.meta.env)
+  const toggleStationInfo = useCallback( 
     (stationId: string, infoElement: HTMLElement) => {
       const isVisible = visibleStationsRef.current.has(stationId);
 
@@ -121,7 +121,7 @@ const Map = () => {
   const addStationsToMap = useCallback(
     (props: addStationsToMapProps) => {
       const { map, MarkerClass } = props;
-
+      console.log("this is the api key", apikey)
       stations.forEach((station) => {
         const availableCount = station.chargers.filter(
           (c) => c.status === "AVAILABLE"
@@ -153,6 +153,7 @@ const Map = () => {
     <Window>
       {selectedStation && (
         <Overlay
+          callingPage="map"
           show={showStation}
           defaultContent="beginCharging"
           onClose={handleCloseOverlay}

@@ -12,8 +12,9 @@ import DateTimeInput from "./Date and time/DateTimeInput";
 
 type BeginChargingProps = {
   showContent: (content: string) => void;
-  station?: ChargingStation;
+  station: ChargingStation;
   reservedCharger?: string | null;
+  callingPage: string;
 };
 
 const BeginCharging = (props: BeginChargingProps) => {
@@ -163,9 +164,21 @@ const BeginCharging = (props: BeginChargingProps) => {
 
             if (userHasSelected.selectedPayment === "invoice") {
               startChargingSession(chargerId!, paymentMethod!, cardDetails);
-              navigate(`/findCharger/start/${chargerId}`);
+              navigate(`/findCharger/start/${chargerId}`, {
+                state: {
+                  previousPage: props.callingPage,
+                  station: station,
+                  paymentMethod: "invoice",
+                },
+              });
             } else {
-              navigate(`/findCharger/cardPayment`);
+              navigate(`/findCharger/cardPayment`, {
+                state: {
+                  previousPage: props.callingPage,
+                  station: station,
+                  paymentMethod: "card",
+                },
+              });
             }
           }}
           // _____________________________________________________________________________________________________________________________________________________________________________
