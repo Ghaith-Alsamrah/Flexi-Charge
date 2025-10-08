@@ -22,9 +22,15 @@ export function AuthProvider({ children }: AuthProviderProps) {
   function setCookie(name: string, value: string) {
     const expires = new Date();
     expires.setDate(expires.getDate() + 7);
-    document.cookie = `${name}=${encodeURIComponent(
-      value
-    )}; expires=${expires.toUTCString()}; path=/; SameSite=None`;
+    const parts = [
+      `${name}=${encodeURIComponent(value)}`,
+      `expires=${expires}`,
+      `path=/`,
+      `SameSite=None`,
+      `Secure`, 
+    ];
+
+    document.cookie = parts.join("; ");
   }
 
   function getCookie(name: string): string | null {
