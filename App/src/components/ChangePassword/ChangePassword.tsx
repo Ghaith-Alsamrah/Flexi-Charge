@@ -36,7 +36,7 @@ const ChangePassword = () => {
     setUserIsDone(true);
   }
 
-  function handleSubmit(){
+  function handleSubmit() {
     const userPassword = { password: password };
     changePassword(userPassword);
   }
@@ -45,8 +45,26 @@ const ChangePassword = () => {
       <h1 className="page-title">My Pages</h1>
       <div className="top-bar" id="top-bar-change">
         <div className="top-bar-item-change-password active">Profile</div>
-        <div className="top-bar-item-change-password">Invoices</div>
-        <div className="top-bar-item-change-password">Charging History</div>
+        <div
+          className={`top-bar-item-password ${
+            location.pathname === "/my-pages/invoices" ? "active" : ""
+          }`}
+          onClick={() => {
+            navigate("/my-pages/invoices");
+          }}
+        >
+          Invoices
+        </div>
+        <div
+          className={`top-bar-item-password ${
+            location.pathname === "/my-pages/user-history" ? "active" : ""
+          }`}
+          onClick={() => {
+            navigate("/my-pages/user-history");
+          }}
+        >
+          Charging History
+        </div>{" "}
       </div>
       <Window>
         <div className="Change-password-form">

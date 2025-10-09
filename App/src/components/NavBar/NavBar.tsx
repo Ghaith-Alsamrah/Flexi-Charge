@@ -2,7 +2,7 @@ import "./NavBar.css";
 import LogoSideText from "../../assets/logoSideText";
 import Button from "../Button/Button";
 import { Link, useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useState , useEffect, useRef} from "react";
 import { useAuth } from "../../globalComponents/Authotication/AuthContext";
 import LoginOverlay from "../LoginOverlay/LoginOverlay";
 
@@ -12,6 +12,30 @@ const NavBar = () => {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [showLogin, setShowLogin] = useState(false);
   const navigation = useNavigate();
+  const dropdownRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setDropdownOpen(false);
+      }
+    };
+
+    const handleEsc = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setDropdownOpen(false);
+        setShowLogin(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleEsc);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEsc);
+    };
+  }, []);
 
   return (
     <div>
@@ -56,7 +80,7 @@ const NavBar = () => {
                     icon={<i className="bx bx-caret-down"></i>}
                   />
                   {dropdownOpen && (
-                    <div className="menue position-absolute text-white rounded mt-2">
+                    <div ref={dropdownRef} className="menue position-absolute text-white rounded mt-2">
                       <div
                         className="d-flex align-items-center mb-1"
                         style={{ fontSize: "2rem" }} // bigger text

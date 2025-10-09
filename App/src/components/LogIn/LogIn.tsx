@@ -30,7 +30,7 @@ const Login: React.FC<LoginProps> = ({ onSuccess }) => {
         return; // stop submission
       }
       console.log("Login successful:", result);
-      navigate("findCharger/map");
+      navigate("my-pages");
       if (onSuccess) {
         onSuccess();
       }

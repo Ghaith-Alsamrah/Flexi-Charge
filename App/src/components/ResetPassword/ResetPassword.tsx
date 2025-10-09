@@ -18,7 +18,16 @@ const ResetPassword = () => {
       <h1 className="page-title">My Pages</h1>
       <div className="top-bar">
         <div className="top-bar-item-password active">Profile</div>
-        <div className="top-bar-item-password">Invoices</div>
+        <div
+          className={`top-bar-item-password ${
+            location.pathname === "/my-pages/invoices" ? "active" : ""
+          }`}
+          onClick={() => {
+            navigate("/my-pages/invoices");
+          }}
+        >
+          Invoices
+        </div>
       </div>
       <Window>
         <div className="reset-password-form">
@@ -45,7 +54,9 @@ const ResetPassword = () => {
               <Button
                 text="Back to Login"
                 style="primary"
-                onClick={() => {navigate("/")}}
+                onClick={() => {
+                  navigate("/");
+                }}
                 className="reset-password-button"
               />
             </>
