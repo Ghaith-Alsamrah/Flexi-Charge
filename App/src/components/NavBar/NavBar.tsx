@@ -11,6 +11,7 @@ const NavBar = () => {
   const { isLoggedIn, setIsLoggedIn } = useAuth();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [showLogin, setShowLogin] = useState(false);
+  const navigation = useNavigate();
 
   return (
     <div>
@@ -24,7 +25,10 @@ const NavBar = () => {
             >
               Find charger
             </li>
-            <li className="TextHoverEffect" onClick={() => navigate("about-us")}>
+            <li
+              className="TextHoverEffect"
+              onClick={() => navigate("about-us")}
+            >
               About us
             </li>
 
@@ -72,6 +76,7 @@ const NavBar = () => {
                         className="dropdown-item-custom fw-bold"
                         onClick={() => {
                           setIsLoggedIn(false);
+                          navigation("/");
                         }}
                       >
                         Log Out

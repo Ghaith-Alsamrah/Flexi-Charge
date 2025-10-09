@@ -19,22 +19,20 @@
   gap: 3rem;
 }
 
-.mypages-options div{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 16rem;
-    height: 11rem;
-    gap: 1rem;
-    border-radius: 1rem;
-    background-color: var(--green4);
-    font-size: 2rem;
+.mypages-options div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 16rem;
+  height: 11rem;
+  gap: 1rem;
+  border-radius: 1rem;
+  background-color: var(--green4);
+  font-size: 2rem;
 }
-.logout-button{
-    margin-top: 8rem;
-    width: 15rem;
-    font-family: "Inria Sans", sans-serif;
+.logout-button {
+  margin-top: 8rem;
+  width: 15rem;
+  font-family: "Inria Sans", sans-serif;
 }
-
-

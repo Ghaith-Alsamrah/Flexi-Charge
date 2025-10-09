@@ -12,6 +12,17 @@ export interface UserRegistrationData {
   streetaddress: string;
 }
 
+export interface updateUserData {
+  firstname?: string;
+  surname?: string;
+  phone_Number?: string;
+  country?: string;
+  postcode?: string;
+  town?: string;
+  streetaddress?: string;
+  email?: string;
+}
+
 const API_URL = "http://13.60.242.161:3000/";
 const register = "users/register";
 const update_user = "users/me";
@@ -69,5 +80,86 @@ export function useRegisterUser() {
     }
   };
 
-  return { registerUser };
+  function getUser() {
+    const token = getCookie("token");
+    const data = fetch(`${API_URL}${update_user}`, {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        console.log("User data:", data);
+        return data;
+      })
+      .catch((error) => {
+        console.error("Error fetching user data:", error);
+      });
+
+    return data;
+  }
+
+  async function updateUser(data: updateUserData) {
+    try {
+      const user_info = {
+        firstname: data.firstname,
+        surname: data.surname,
+        street: data.streetaddress,
+        town: data.town,
+        post_code: data.postcode,
+        phone_number: data.phone_Number,
+        country: data.country,
+        email: data.email,
+      };
+
+      const response = await fetch(`${API_URL}${update_user}`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${getCookie("token")}`,
+        },
+        body: JSON.stringify(user_info),
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const result = await response.json();
+      console.log("User updated successfully:", result);
+      return result;
+    } catch (error: any) {
+      console.error("Error updating user data:", error);
+      return { success: false, message: error.message };
+    }
+  }
+
+  async function deleteUser() {
+    try {
+      const response = await fetch(`${API_URL}${update_user}`, {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${getCookie("token")}`,
+        },
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const result = await response.json();
+      console.log("User deleted successfully:", result);
+
+      setCookie("token", "");
+
+      return result;
+    } catch (error: any) {
+      console.error("Error deleting user account:", error);
+      return { success: false, message: error.message };
+    }
+  }
+
+  return { registerUser, getUser, updateUser, deleteUser };
 }
