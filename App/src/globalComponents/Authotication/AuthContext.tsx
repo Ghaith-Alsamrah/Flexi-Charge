@@ -1,11 +1,13 @@
-import { createContext, useContext, useState } from "react";
-import type { ReactNode } from "react";
+import { createContext, useContext, useState } from 'react';
+import type { ReactNode } from 'react';
 
 interface AuthContextType {
   isLoggedIn: boolean;
   setIsLoggedIn: (value: boolean) => void;
   setCookie: (name: string, value: string) => void;
   getCookie: (name: string) => string | null;
+  setLocalItem: (name: string, value: string) => void;
+  getLocalItem: (name: string) => string | null;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -16,7 +18,7 @@ interface AuthProviderProps {
 
 export function AuthProvider({ children }: AuthProviderProps) {
   const [isLoggedIn, setIsLoggedIn] = useState(() => {
-    return getCookie("isLoggedIn") === "true";
+    return getLocalItem('isLoggedIn') === 'true';
   });
 
   function setCookie(name: string, value: string) {
@@ -30,13 +32,13 @@ export function AuthProvider({ children }: AuthProviderProps) {
       `Secure`,
     ];
 
-    document.cookie = parts.join("; ");
+    document.cookie = parts.join('; ');
   }
 
   function getCookie(name: string): string | null {
-    const cookies = document.cookie.split("; ");
+    const cookies = document.cookie.split('; ');
     for (const cookie of cookies) {
-      const [key, val] = cookie.split("=");
+      const [key, val] = cookie.split('=');
       if (key === name) {
         return decodeURIComponent(val);
       }
@@ -44,9 +46,16 @@ export function AuthProvider({ children }: AuthProviderProps) {
     return null;
   }
 
+  function setLocalItem(name: string, value: string) {
+    localStorage.setItem(name, value);
+  }
+  function getLocalItem(name: string): string | null {
+    return localStorage.getItem(name);
+  }
+
   function handleSetIsLoggedIn(value: boolean) {
     setIsLoggedIn(value);
-    setCookie("isLoggedIn", String(value));
+    setCookie('isLoggedIn', String(value));
   }
 
   return (
@@ -56,6 +65,8 @@ export function AuthProvider({ children }: AuthProviderProps) {
         setIsLoggedIn: handleSetIsLoggedIn,
         setCookie,
         getCookie,
+        setLocalItem,
+        getLocalItem,
       }}
     >
       {children}
@@ -66,7 +77,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
 export function useAuth(): AuthContextType {
   const context = useContext(AuthContext);
   if (!context) {
-    throw new Error("useAuth must be used within an AuthProvider");
+    throw new Error('useAuth must be used within an AuthProvider');
   }
   return context;
 }
