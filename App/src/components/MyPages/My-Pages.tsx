@@ -15,15 +15,15 @@ export default function MyPages() {
     <div className="mypages">
       <h1 className="mypages-title">My Pages</h1>
       <div className="mypages-options">
-        <div onClick={() => navigate("/my-pages/profile")}>
+        <div onClick={() => navigate("profile")}>
           <img src={profile} alt="Profile" />
           Profile
         </div>
-        <div onClick={() => navigate("/my-pages/invoices")}>
+        <div onClick={() => navigate("invoices")}>
           <img src={invoice} alt="Invoice" />
           Invoice
         </div>
-        <div onClick={() => navigate("/my-pages/user-history")}>
+        <div onClick={() => navigate("user-history")}>
           <img src={history} alt="History" />
           History
         </div>
