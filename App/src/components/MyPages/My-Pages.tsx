@@ -15,11 +15,11 @@ export default function MyPages() {
     <div className="mypages">
       <h1 className="mypages-title">My Pages</h1>
       <div className="mypages-options">
-        <div onClick={() => navigate("/profile")}>
+        <div onClick={() => navigate("/my-pages/profile")}>
           <img src={profile} alt="Profile" />
           Profile
         </div>
-        <div>
+        <div onClick={() => navigate("/my-pages/invoices")}>
           <img src={invoice} alt="Invoice" />
           Invoice
         </div>

@@ -36,8 +36,8 @@ export const routes = {
   createAccount: "/create-account",
   myPages: "/my-pages",
   MyPagesLayout: "/my-pages-layout",
-  profile: "/profile",
-  invoices: "/invoices",
+  profile: "profile",
+  invoices: "invoices",
   userHistory: "user-history",
 };
 
@@ -60,10 +60,6 @@ export const router = createBrowserRouter([
         element: <ChangePassword />,
       },
       {
-        path: routes.profile,
-        element: <Profile />,
-      },
-      {
         path: routes.aboutUs,
         element: <AboutUs />,
       },
@@ -71,25 +67,31 @@ export const router = createBrowserRouter([
         path: routes.createAccount,
         element: <CreateAccount />,
       },
-      //____________________________________________________ My pages childeren __________________________________________________________
+         //____________________________________________________ My pages children __________________________________________________________
       {
         path: routes.myPages,
-        element: <MyPages />,
+        element: <MyPages />, 
       },
       {
-        path: `${routes.myPages}/${routes.userHistory}`,
-        element: <MyPagesLayout />,
+        path: routes.myPages, 
+        element: <MyPagesLayout />, 
         children: [
           {
-            index: true,
+            path: routes.profile, 
+            element: <Profile />,
+          },
+          {
+            path: routes.invoices, 
+            element: <Invoices />,
+          },
+          {
+            path: routes.userHistory, 
             element: <UserHistory />,
           },
         ],
       },
-      {
-        path: routes.invoices,
-        element: <Invoices />,
-      },
+
+      //____________________________________________________ Find charger childeren __________________________________________________________
       {
         path: routes.findCharger,
         element: <ChargingLayout />,

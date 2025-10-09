@@ -12,11 +12,6 @@ const invoiceData = [
 const Invoices = () => {
   return (
     <div>
-      <div className="top-bar" id="top-bar-change">
-        <div className="top-bar-item-change-password">Profile</div>
-        <div className="top-bar-item-change-password active">Invoices</div>
-        <div className="top-bar-item-change-password">Charging History</div>
-      </div>
 
       <Window>
         <div className="invoices-container">

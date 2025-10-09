@@ -109,11 +109,6 @@ const Profile = () => {
 
   return (
     <div>
-      <div className="top-bar" id="top-bar-change">
-        <div className="top-bar-item-change-password active">Profile</div>
-        <div className="top-bar-item-change-password">Invoices</div>
-        <div className="top-bar-item-change-password">Charging History</div>
-      </div>
       <Window className="">
         <div className="d-flex flex-row justify-content-between gap-5 mb-5">
           {/* ________________________________________________ Left Column ________________________________________________ */}
