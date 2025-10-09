@@ -7,8 +7,10 @@ import mapPin from "../../graphics/SmallMapPin";
 import { useAuth } from "../../globalComponents/Authotication/AuthContext";
 import DateTimePicker from "./Date and time/DateAndTime";
 import { useNavigate } from "react-router-dom";
-import { startChargingSession } from "../BackEnd/http";
+
 import DateTimeInput from "./Date and time/DateTimeInput";
+import { useUserStartCharging } from "../BackEnd/Charging";
+import type { Session } from "../BackEnd/Charging";
 
 type BeginChargingProps = {
   showContent: (content: string) => void;
@@ -19,8 +21,8 @@ type BeginChargingProps = {
 
 const BeginCharging = (props: BeginChargingProps) => {
   const { isLoggedIn } = useAuth();
-
   const { station, reservedCharger = null } = props;
+  const startCharging = useUserStartCharging();
 
   const navigate = useNavigate();
 
@@ -155,15 +157,12 @@ const BeginCharging = (props: BeginChargingProps) => {
           // ___________________________________________________________________________________________________ Handle the connect button ________________________________________________
           onClick={async () => {
             const chargerId = userHasSelected.selectedCharger;
-            const paymentMethod = userHasSelected.selectedPayment;
-            const cardDetails = {
-              number: "424242424",
-              expiryDate: "12/34",
-              csv: "123",
-            };
-
+            console.log("XD xd Xd", userHasSelected.selectedCharger);
             if (userHasSelected.selectedPayment === "invoice") {
-              startChargingSession(chargerId!, paymentMethod!, cardDetails);
+              const newSession: Session = {
+                sessionId: userHasSelected.selectedCharger!,
+              };
+              startCharging(newSession);
               navigate(`/findCharger/start/${chargerId}`, {
                 state: {
                   previousPage: props.callingPage,

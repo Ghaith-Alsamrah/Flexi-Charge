@@ -1,4 +1,4 @@
-import { useAuth } from '../../globalComponents/Authotication/AuthContext';
+import { useAuth } from "../../globalComponents/Authotication/AuthContext";
 
 export interface Session {
   sessionId: string;
@@ -18,91 +18,98 @@ export interface ChargingStatus {
     chargingSpeedKw: number;
     timeRemainingSec: number;
     batteryPercent: number;
-    status: 'RUNNING' | 'STOPPED' | 'COMPLETED' | string;
+    status: "RUNNING" | "STOPPED" | "COMPLETED" | string;
   };
   statusCode: number;
 }
 
-const API_URL = 'http://13.60.242.161:3000/';
+const API_URL = "http://13.60.242.161:3000/";
 
 const startChargingAPI = `${API_URL}sessions/start/`;
 const stopCharging = `${API_URL}sessions/stop`;
 const chargingStatus = `${API_URL}sessions/user/active`;
+//_______________________________________________________________________________________________________________
 export function useUserStartCharging() {
   const { getLocalItem } = useAuth();
+
   const startCharging = async (data: Session) => {
     const cardPayment = {
-      payment: 'card',
+      payment: "card",
       card: {
-        number: '123456789123456',
-        csv: '123',
-        expiryDate: '12/25',
+        number: "123456789123456",
+        csv: "123",
+        expiryDate: "12/25",
       },
     };
     const startChargingSession = `${startChargingAPI}${data.sessionId}`;
     try {
       const response = await fetch(startChargingSession, {
-        method: 'POST',
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${getLocalItem('token')}`,
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${getLocalItem("token")}`,
         },
         body: JSON.stringify(cardPayment),
       });
       if (response.status !== 201) {
-        console.error('Failed to fetch charging status', response.status);
+        console.error("Failed to fetch charging status", response.status);
       }
     } catch (error: any) {
-      console.error('whatever', error);
+      console.error("whatever", error);
     }
   };
   return startCharging;
 }
+//_______________________________________________________________________________________________________________
 
 export function useUserStopCharging() {
   const { getLocalItem } = useAuth();
   const stopChargingFn = async () => {
     try {
       const response = await fetch(stopCharging, {
-        method: 'POST',
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${getLocalItem('token')}`,
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${getLocalItem("token")}`,
         },
       });
       if (response.status !== 201) {
-        console.error('Failed to fetch charging status', response.status);
+        console.error("Failed to fetch charging status", response.status);
       }
     } catch (error: any) {
-      console.log('whatever', error);
+      console.log("whatever", error);
     }
   };
   return stopChargingFn;
 }
+//_______________________________________________________________________________________________________________
 
-export function useChargingStatus(): () => Promise<ChargingStatus | null> {
+export function useChargingStatus() {
   const { getLocalItem } = useAuth();
 
-  return async () => {
+  const getChargingStatus = async (): Promise<ChargingStatus | null> => {
     try {
       const response = await fetch(chargingStatus, {
-        method: 'GET',
+        method: "GET",
         headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${getLocalItem('token')}`,
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${getLocalItem("token")}`,
         },
       });
 
       if (!response.ok) {
-        console.error('Failed to fetch charging status', response.status);
+        console.error("Failed to fetch charging status", response.status);
         return null;
       }
 
       const data: ChargingStatus = await response.json();
       return data;
     } catch (error) {
-      console.error('Error fetching charging status:', error);
+      console.error("Error fetching charging status:", error);
       return null;
     }
   };
+
+  return getChargingStatus;
 }
+//_______________________________________________________________________________________________________________

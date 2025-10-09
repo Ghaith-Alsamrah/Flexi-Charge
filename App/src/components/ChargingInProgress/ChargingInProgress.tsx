@@ -3,10 +3,31 @@ import mapPin from "../../graphics/SmallMapPin";
 import Button from "../Button/Button";
 import { useNavigate } from "react-router-dom";
 import type { ChargingStation } from "../BackEnd/http";
+import { useChargingStatus, useUserStopCharging } from "../BackEnd/Charging";
+import type { ChargingStatus } from "../BackEnd/Charging";
 
 interface ChargingCircleProps {
   progress: number;
 }
+
+const chargingStatusExample: ChargingStatus = {
+  message: "Charging session is currently active",
+  responseObject: {
+    id: "session_12345",
+    chargerId: "charger_abc789",
+    station: {
+      id: "station_001",
+      name: "Downtown Charging Station",
+    },
+    startTime: "2025-10-09T14:30:00Z",
+    kwhCharged: 15.5,
+    chargingSpeedKw: 22.0,
+    timeRemainingSec: 3600,
+    batteryPercent: 65,
+    status: "RUNNING",
+  },
+  statusCode: 200,
+};
 
 const SvgProgressCircle = (props: ChargingCircleProps) => {
   const circumference = 2 * Math.PI * 90;
@@ -59,6 +80,7 @@ const ChargingInProgress = (props: ChargingInProgressProps) => {
   const navigate = useNavigate();
   const [progress, setProgress] = useState(carBatteryLevel);
   const [Charging, setCharging] = useState(true);
+  const getChargingStatus = useChargingStatus();
 
   const startCharging = () => {
     if (progress < 100) {
@@ -72,10 +94,8 @@ const ChargingInProgress = (props: ChargingInProgressProps) => {
   };
 
   useEffect(() => {
-    if (Charging) {
-      startCharging();
-    }
-  }, [progress]);
+    getChargingStatus();
+  }, []);
 
   return (
     <>
