@@ -14,7 +14,7 @@ const Profile = () => {
   const { setIsLoggedIn } = useAuth();
 
   const navigate = useNavigate();
-  const [userIsDone] = useState(false);
+  const [userIsDone, setUserIsDone] = useState(false);
   const [showDeleteMessage, setShowDeleteMessage] = useState(false);
   const [hasChanged, setHasChanged] = useState(false);
   const [formData, setFormData] = useState({
@@ -87,7 +87,7 @@ const Profile = () => {
       <ReplayMessage
         text="Your profile has been updated"
         buttonText="Back"
-        onClick={() => navigate("/my-pages")}
+        onClick={() => setUserIsDone(false)}
       />
     );
   }
@@ -242,7 +242,7 @@ const Profile = () => {
             style="primary"
             text="Update Profile"
             className="p-2 bigText w-25 text-center"
-            onClick={() => {
+            onClick={async () => {
               if (hasChanged) {
                 const updateData = {
                   email: formData.email,
@@ -254,7 +254,8 @@ const Profile = () => {
                   town: formData.city,
                   streetaddress: formData.street,
                 };
-                updateUser(updateData);
+                await updateUser(updateData); 
+                setUserIsDone(true);          
               }
             }}
           />
