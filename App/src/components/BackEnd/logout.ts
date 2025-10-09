@@ -1,20 +1,20 @@
-import { useAuth } from "../../globalComponents/Authotication/AuthContext";
+import { useAuth } from '../../globalComponents/Authotication/AuthContext';
 
-const API_URL = "http://13.60.242.161:3000/";
-const logout = "users/logout";
+const API_URL = 'http://13.60.242.161:3000/';
+const logout = 'users/logout';
 
 export function useLogoutUser() {
-  const { setCookie, setIsLoggedIn, getCookie } = useAuth();
+  const { setIsLoggedIn, getLocalItem, setLocalItem } = useAuth();
 
   const logoutUser = async () => {
     try {
-      const token = getCookie("token");
+      const token = getLocalItem('token');
 
       const response = await fetch(`${API_URL}${logout}`, {
-        method: "POST",
+        method: 'POST',
         headers: {
-          "Content-Type": "application/json",
-          Authorization: token ? `Bearer ${token}` : "",
+          'Content-Type': 'application/json',
+          Authorization: token ? `Bearer ${token}` : '',
         },
       });
 
@@ -22,12 +22,12 @@ export function useLogoutUser() {
         throw new Error(`Logout failed: ${response.status}`);
       }
 
-      setCookie("token", "");
+      setLocalItem('token', '');
       setIsLoggedIn(false);
 
       return { success: true };
     } catch (error: any) {
-      console.error("Error logging out:", error);
+      console.error('Error logging out:', error);
       return { success: false, message: error.message };
     }
   };
