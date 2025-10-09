@@ -67,9 +67,6 @@ const NavBar = () => {
                         </span>
                       </div>
 
-                      <div className="dropdown-item-custom" onClick={() => navigate("my-pages/profile")}>Profile</div>
-                      <div className="dropdown-item-custom" onClick={() => navigate("my-pages/invoices")}>Invoices</div>
-                      <div className="dropdown-item-custom" onClick={() => navigate("my-pages/user-history")}> Charging History
                       <div
                         className="dropdown-item-custom"
                         onClick={() => navigate("my-pages/profile")}
