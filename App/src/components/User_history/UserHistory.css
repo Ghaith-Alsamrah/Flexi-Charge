@@ -27,8 +27,10 @@
   color: var(--darkGray);
 }
 
-.active {
-  background-color: var(--darkGray);
+.active-page {
+  background: var(--darkGray);
+  color: white;
   padding: 0.4rem 0.8rem;
   border-radius: 0.4rem;
 }
+

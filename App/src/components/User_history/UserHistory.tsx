@@ -117,7 +117,7 @@ const UserHistory = () => {
                 key={pageNum}
                 onClick={() => goToPage(pageNum)}
                 className={
-                  currentPage === pageNum ? "active" : "btn-pagination"
+                  currentPage === pageNum ? "active-page" : "btn-pagination"
                 }
               >
                 {pageNum}

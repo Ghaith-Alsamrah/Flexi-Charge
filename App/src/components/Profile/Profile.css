@@ -2,3 +2,16 @@
 .delete-message .back-square .back-button:first-of-type {
   background-color: #de6854 !important;
 }
+.delete-message{
+  width: 60rem;
+  height: 30rem;
+  margin-left: 4rem;
+  margin-top: 4rem;
+}
+
+.update-message{
+  width: 60rem;
+  height: 30rem;
+  margin-left: 9rem;
+  margin-top: 4rem;
+}

@@ -6,11 +6,12 @@ interface ReplayMessageProps {
   extraButtonText?: string;
   onClick: () => void;
   onExtraButtonClick?: () => void;
+  className?: string;
 }
 
 const ReplayMessage = (props: ReplayMessageProps) => {
   return (
-    <div className="back-square">
+    <div className={`back-square ${props.className}`}>
       <h1 className="title-back">{props.text}</h1>
       <Button
         text={props.buttonText}
