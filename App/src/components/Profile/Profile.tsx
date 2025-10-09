@@ -5,14 +5,16 @@ import { useNavigate } from "react-router-dom";
 import ReplayMessage from "../ReplayMassage/ReplayMassage";
 import { useEffect, useState } from "react";
 import { useRegisterUser } from "./../BackEnd/user-registration";
+import { useAuth } from "../../globalComponents/Authotication/AuthContext";
 
 const Profile = () => {
-  const { getUser, updateUser } = useRegisterUser();
+  const { getUser, updateUser, deleteUser } = useRegisterUser();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const { setIsLoggedIn } = useAuth();
 
   const navigate = useNavigate();
-  const [userIsDone, setUserIsDone] = useState(false);
+  const [userIsDone] = useState(false);
   const [showDeleteMessage, setShowDeleteMessage] = useState(false);
   const [hasChanged, setHasChanged] = useState(false);
   const [formData, setFormData] = useState({
@@ -25,34 +27,6 @@ const Profile = () => {
     city: "",
     country: "",
   });
-
-  function userIsDoneDeleting() {
-    setShowDeleteMessage(true);
-  }
-
-  if (showDeleteMessage) {
-    return (
-      <div className="delete-message">
-        <ReplayMessage
-          text="Are you sure you want to delete your account?"
-          buttonText="Yes, Delete"
-          extraButton
-          extraButtonText="Cancel"
-          onClick={() => navigate("/")}
-          onExtraButtonClick={() => setShowDeleteMessage(false)}
-        />
-      </div>
-    );
-  }
-  if (userIsDone) {
-    return (
-      <ReplayMessage
-        text="Your profile has been updated"
-        buttonText="Back"
-        onClick={() => navigate("/my-pages")}
-      />
-    );
-  }
 
   useEffect(() => {
     const loadUserData = async () => {
@@ -67,7 +41,6 @@ const Profile = () => {
           const user = userData.responseObject;
           setFormData({
             firstName: user.firstname || "",
-
             surname: user.surname || "",
             phone: user.phone_number || "",
             email: user.email || "",
@@ -86,6 +59,38 @@ const Profile = () => {
 
     loadUserData();
   }, []);
+
+  function userIsDoneDeleting() {
+    setShowDeleteMessage(true);
+  }
+
+  if (showDeleteMessage) {
+    return (
+      <div className="delete-message">
+        <ReplayMessage
+          text="Are you sure you want to delete your account?"
+          buttonText="Yes, Delete"
+          extraButton
+          extraButtonText="Cancel"
+          onClick={async () => {
+            setIsLoggedIn(false);
+            await deleteUser();
+            navigate("/");
+          }}
+          onExtraButtonClick={() => setShowDeleteMessage(false)}
+        />
+      </div>
+    );
+  }
+  if (userIsDone) {
+    return (
+      <ReplayMessage
+        text="Your profile has been updated"
+        buttonText="Back"
+        onClick={() => navigate("/my-pages")}
+      />
+    );
+  }
 
   if (loading)
     return (
