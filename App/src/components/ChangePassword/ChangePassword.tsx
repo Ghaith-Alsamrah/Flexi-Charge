@@ -4,12 +4,14 @@ import Window from "../Window/Window";
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import ReplayMessage from "../ReplayMassage/ReplayMassage";
+import { useChangePassword } from "../BackEnd/changePassward";
 
 const ChangePassword = () => {
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
   const [userIsDone, setUserIsDone] = useState(false);
   const navigate = useNavigate();
+  const { changePassword } = useChangePassword();
 
   const validatePassword = (value: string) => {
     // Regex: one lowercase, one uppercase, one number, one special char, min 8 chars
@@ -34,6 +36,10 @@ const ChangePassword = () => {
     setUserIsDone(true);
   }
 
+  function handleSubmit(){
+    const userPassword = { password: password };
+    changePassword(userPassword);
+  }
   return !userIsDone ? (
     <div className="change-password-page">
       <h1 className="page-title">My Pages</h1>
@@ -63,6 +69,7 @@ const ChangePassword = () => {
             style="primary"
             onClick={() => {
               if (validatePassword(password)) {
+                handleSubmit();
                 userIsDoneChanging();
               }
             }}
