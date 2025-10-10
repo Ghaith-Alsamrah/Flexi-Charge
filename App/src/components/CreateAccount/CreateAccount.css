@@ -54,3 +54,9 @@
 .createUserDev {
   font-size: 0.9rem !important;
 }
+.error-message{
+  margin-top: 2rem;
+  font-size: 2rem;
+  width: 70%;
+  margin-left: 10rem;
+}
