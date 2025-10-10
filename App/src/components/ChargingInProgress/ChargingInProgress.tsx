@@ -3,33 +3,32 @@ import mapPin from "../../graphics/SmallMapPin";
 import Button from "../Button/Button";
 import { useNavigate } from "react-router-dom";
 import type { ChargingStation } from "../BackEnd/http";
-import { useChargingStatus } from "../BackEnd/Charging";
-// import { useChargingStatus, useUserStopCharging } from "../BackEnd/Charging";
-// import type { ChargingStatus } from "../BackEnd/Charging";
+import { useChargingStatus, useUserStopCharging } from "../BackEnd/Charging";
+import type { ChargingStatus } from "../BackEnd/Charging";
 
 interface ChargingCircleProps {
   progress: number;
 }
 1;
 
-// const chargingStatusExample: ChargingStatus = {
-//   message: "Charging session is currently active",
-//   responseObject: {
-//     id: "session_12345",
-//     chargerId: "charger_abc789",
-//     station: {
-//       id: "station_001",
-//       name: "Downtown Charging Station",
-//     },
-//     startTime: "2025-10-09T14:30:00Z",
-//     kwhCharged: 15.5,
-//     chargingSpeedKw: 22.0,
-//     timeRemainingSec: 3600,
-//     batteryPercent: 65,
-//     status: "RUNNING",
-//   },
-//   statusCode: 200,
-// };
+const chargingStatusExample: ChargingStatus = {
+  message: "Charging session is currently active",
+  responseObject: {
+    id: "session_12345",
+    chargerId: "charger_abc789",
+    station: {
+      id: "station_001",
+      name: "Downtown Charging Station",
+    },
+    startTime: "2025-10-09T14:30:00Z",
+    kwhCharged: 15.5,
+    chargingSpeedKw: 22.0,
+    timeRemainingSec: 3600,
+    batteryPercent: 65,
+    status: "RUNNING",
+  },
+  statusCode: 200,
+};
 
 const SvgProgressCircle = (props: ChargingCircleProps) => {
   const circumference = 2 * Math.PI * 90;
@@ -76,13 +75,16 @@ const ChargingInProgress = (props: ChargingInProgressProps) => {
     throw new Error("Station prop is required for ChargingInProgress.");
   }
 
+  const apiIsNotAvailable = true;
+
   const station = props.station;
 
-  const carBatteryLevel = 0;
   const navigate = useNavigate();
-  const [progress, setProgress] = useState(carBatteryLevel);
+  const [progress, setProgress] = useState(0);
   const [Charging, setCharging] = useState(true);
   const getChargingStatus = useChargingStatus();
+  const [status, setStatus] = useState<ChargingStatus | null>(null);
+  const [speed, setSpeed] = useState(0);
 
   const startCharging = () => {
     if (progress < 100) {
@@ -95,10 +97,30 @@ const ChargingInProgress = (props: ChargingInProgressProps) => {
     }
   };
 
+  //_______________________________________________________________ here I choose what data to use once the component loads ________________________________________________
   useEffect(() => {
-    getChargingStatus();
-    startCharging();
+    if (!apiIsNotAvailable) {
+      (async () => {
+        const statusFromApi = await getChargingStatus();
+        setStatus(statusFromApi);
+        console.log("status from api", statusFromApi);
+      })();
+    } else {
+      setStatus(chargingStatusExample);
+      console.log("using example status", chargingStatusExample);
+    }
   }, []);
+  // ___________________________________________________________________________________________________________________________________________________________________________
+
+  //______________________________________________________________________________ start the step from the status ______________________________________________________________
+  useEffect(() => {
+    if (status) {
+      setProgress(status.responseObject.batteryPercent);
+      setSpeed(status.responseObject.chargingSpeedKw);
+    }
+  }, [status]);
+
+  //__________________________________________________________________________________________________________________________________________________________________________
 
   return (
     <>
@@ -127,7 +149,7 @@ const ChargingInProgress = (props: ChargingInProgressProps) => {
             ? "Fully Charged"
             : "Charging Stopped"}
         </div>
-        <div className="normalText">5.72kWh at 3kWh</div>
+        <div className="normalText">5.72kWh at {speed}kWh</div>
         <div className="normalText pb-3">
           {mapPin()} {station.address}
         </div>
