@@ -2,7 +2,7 @@ import "./NavBar.css";
 import LogoSideText from "../../assets/logoSideText";
 import Button from "../Button/Button";
 import { Link, useNavigate } from "react-router-dom";
-import { useState , useEffect, useRef} from "react";
+import { useState, useEffect, useRef } from "react";
 import { useAuth } from "../../globalComponents/Authotication/AuthContext";
 import LoginOverlay from "../LoginOverlay/LoginOverlay";
 
@@ -16,7 +16,10 @@ const NavBar = () => {
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
         setDropdownOpen(false);
       }
     };
@@ -80,7 +83,10 @@ const NavBar = () => {
                     icon={<i className="bx bx-caret-down"></i>}
                   />
                   {dropdownOpen && (
-                    <div ref={dropdownRef} className="menue position-absolute text-white rounded mt-2">
+                    <div
+                      ref={dropdownRef}
+                      className="menue position-absolute text-white rounded mt-2"
+                    >
                       <div
                         className="d-flex align-items-center mb-1"
                         style={{ fontSize: "2rem" }} // bigger text
@@ -112,6 +118,8 @@ const NavBar = () => {
                       <div
                         className="dropdown-item-custom fw-bold"
                         onClick={() => {
+                          localStorage.removeItem("token");
+                          localStorage.removeItem("isLoggedIn");
                           setIsLoggedIn(false);
                           navigation("/");
                         }}

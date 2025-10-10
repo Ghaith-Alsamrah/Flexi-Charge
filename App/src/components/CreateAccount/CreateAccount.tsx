@@ -8,6 +8,7 @@ import { useRegisterUser } from "./../BackEnd/user-registration";
 const CreateAccount = () => {
   const navigate = useNavigate();
   const { registerUser } = useRegisterUser();
+  const [formError, setFormError] = useState("");
 
   const [formData, setFormData] = useState({
     name: "",
@@ -90,7 +91,7 @@ const CreateAccount = () => {
   };
   //_______________________________________________________________ this function handles input submission_________________________
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     const emailError = validateEmail(formData.email);
     const passwordError = validatePassword(formData.password);
     const confirmPasswordError = validateConfirmPassword(
@@ -118,7 +119,11 @@ const CreateAccount = () => {
         email: formData.email,
         password: formData.password,
       };
-      registerUser(userData);
+      const { status } = await registerUser(userData);
+      if (status === 409) {
+        setFormError("Email already exists!");
+        return; // stop submission
+      }
       navigate("/findCharger/map");
     }
   };
@@ -224,6 +229,7 @@ const CreateAccount = () => {
             </div>
           </div>
         </div>
+        {formError && <div className="error-message">{formError}</div>}
         <Button
           style="primary"
           text="Create Account"
