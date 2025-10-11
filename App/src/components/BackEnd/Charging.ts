@@ -52,7 +52,10 @@ export function useUserStartCharging() {
         body: JSON.stringify(cardPayment),
       });
       if (response.status !== 201) {
-        console.error("Failed to fetch charging status", response.status);
+        console.error(
+          "Failed to fetch charging status (startCharging)",
+          response.status
+        );
       }
     } catch (error: any) {
       console.error("whatever", error);

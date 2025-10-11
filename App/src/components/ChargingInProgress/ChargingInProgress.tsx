@@ -9,7 +9,6 @@ import type { ChargingStatus } from "../BackEnd/Charging";
 interface ChargingCircleProps {
   progress: number;
 }
-1;
 
 const chargingStatusExample: ChargingStatus = {
   message: "Charging session is currently active",
@@ -23,11 +22,11 @@ const chargingStatusExample: ChargingStatus = {
     startTime: "2025-10-09T14:30:00Z",
     kwhCharged: 15.5,
     chargingSpeedKw: 22.0,
-    timeRemainingSec: 3600,
+    timeRemainingSec: 2000,
     batteryPercent: 65,
     status: "RUNNING",
   },
-  statusCode: 200,
+  statusCode: 999,
 };
 
 const SvgProgressCircle = (props: ChargingCircleProps) => {
@@ -82,45 +81,128 @@ const ChargingInProgress = (props: ChargingInProgressProps) => {
   const navigate = useNavigate();
   const [progress, setProgress] = useState(0);
   const [Charging, setCharging] = useState(true);
-  const getChargingStatus = useChargingStatus();
   const [status, setStatus] = useState<ChargingStatus | null>(null);
   const [speed, setSpeed] = useState(0);
+  const [remainingTime, setRemainingTime] = useState("");
+  const [isLoading, setIsLoading] = useState(true);
+  const getChargingStatus = useChargingStatus();
+  const stopChargingFn = useUserStopCharging();
 
-  const startCharging = () => {
-    if (progress < 100) {
-      setTimeout(() => {
-        setProgress((prev) => prev + 1);
-      }, 1000);
-    }
-    if (progress >= 100) {
-      setCharging(false);
-    }
-  };
-
-  //_______________________________________________________________ here I choose what data to use once the component loads ________________________________________________
-  useEffect(() => {
+  //_______________________________________________________________ Function to fetch charging status ________________________________________________
+  const fetchChargingStatus = async () => {
     if (!apiIsNotAvailable) {
-      (async () => {
+      try {
         const statusFromApi = await getChargingStatus();
-        setStatus(statusFromApi);
-        console.log("status from api", statusFromApi);
-      })();
+        if (statusFromApi) {
+          setStatus(statusFromApi);
+          console.log("status from api", statusFromApi);
+        } else {
+          console.log("No active charging session found");
+          // If no active session, use example or handle accordingly
+          setStatus(chargingStatusExample);
+        }
+      } catch (error) {
+        console.error("Error fetching charging status:", error);
+        setStatus(chargingStatusExample);
+        console.log(
+          "using example status due to API error",
+          chargingStatusExample
+        );
+      }
     } else {
       setStatus(chargingStatusExample);
       console.log("using example status", chargingStatusExample);
     }
-  }, []);
-  // ___________________________________________________________________________________________________________________________________________________________________________
+    setIsLoading(false);
+  };
+  // __________________________________________________________________________________________________________________________________________________________________________
 
-  //______________________________________________________________________________ start the step from the status ______________________________________________________________
-  useEffect(() => {
-    if (status) {
+  //______________________________________________________________________________ Function to update UI state from status ______________________________________________________________
+  const updateStatus = () => {
+    if (status?.responseObject.status === "RUNNING") {
+      setCharging(true);
       setProgress(status.responseObject.batteryPercent);
       setSpeed(status.responseObject.chargingSpeedKw);
+      const timeRemaining = formatTime(status.responseObject.timeRemainingSec);
+      setRemainingTime(timeRemaining);
+      console.log("updateStatus called with data:", {
+        batteryPercent: status.responseObject.batteryPercent,
+        speed: status.responseObject.chargingSpeedKw,
+        timeRemaining: timeRemaining,
+      });
+    } else {
+      setCharging(false);
+      console.log("Charging is not running or status is not available");
+    }
+  };
+  //________________________________________________________________________________________________________________________________________________________________________________________
+
+  //_________________________________________________________________________________ This function is used to turn seconds from api to minutes ____________________________________________
+  const formatTime = (seconds: number | undefined): string => {
+    if (!seconds) return "0 min";
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
+
+    if (hours > 0) {
+      return `${hours}h ${minutes}m remaining`;
+    }
+    return `${minutes}m remaining`;
+  };
+  //________________________________________________________________________________________________________________________________________________________________________________________
+
+  //_______________________________________________________________ useEffects section  ____________________________________________________________________________________________________
+
+  useEffect(() => {
+    fetchChargingStatus();
+  }, []);
+
+  useEffect(() => {
+    if (status) {
+      updateStatus();
     }
   }, [status]);
 
-  //__________________________________________________________________________________________________________________________________________________________________________
+  useEffect(() => {
+    let interval: NodeJS.Timeout | null = null;
+
+    if (!apiIsNotAvailable && Charging) {
+      interval = setInterval(() => {
+        fetchChargingStatus();
+      }, 1000);
+      console.log("Real-time status fetching started");
+    }
+
+    return () => {
+      if (interval) {
+        clearInterval(interval);
+        console.log("Real-time status fetching stopped");
+      }
+    };
+  }, [apiIsNotAvailable, Charging]);
+
+  const handleStopCharging = async () => {
+    try {
+      setCharging(false);
+      await stopChargingFn();
+      console.log("Charging stopped successfully");
+      navigate("/findCharger/map");
+    } catch (error) {
+      console.error("Error stopping charging:", error);
+      navigate("/findCharger/map");
+    }
+  };
+
+  // ___________________________________________________________________________________________________________________________________________________________________________
+
+  if (isLoading || !status) {
+    return (
+      <div className="text-center">
+        <div className="normalText">Loading charging status...</div>
+      </div>
+    );
+  }
+
+  //_______________________________________________________________ The return section  ________________________________________________
 
   return (
     <>
@@ -144,7 +226,7 @@ const ChargingInProgress = (props: ChargingInProgressProps) => {
         {/************************************/}
         <div className="boldGreenText pb-3">
           {Charging
-            ? "1hr 21min until full"
+            ? remainingTime
             : progress === 100
             ? "Fully Charged"
             : "Charging Stopped"}
@@ -168,9 +250,7 @@ const ChargingInProgress = (props: ChargingInProgressProps) => {
         {/************************************/}
         <Button
           text={Charging ? "Stop Charging" : "Close"}
-          onClick={() => {
-            navigate("/findCharger/map");
-          }}
+          onClick={handleStopCharging}
           style={Charging ? "danger" : "primary"}
         />
       </div>
