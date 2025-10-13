@@ -74,7 +74,7 @@ const ChargingInProgress = (props: ChargingInProgressProps) => {
     throw new Error("Station prop is required for ChargingInProgress.");
   }
 
-  const apiIsNotAvailable = true;
+  const apiIsNotAvailable = false;
 
   const station = props.station;
 
