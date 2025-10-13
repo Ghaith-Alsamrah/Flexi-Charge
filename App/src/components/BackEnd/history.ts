@@ -1,4 +1,4 @@
-import { useAuth } from '../../globalComponents/Authotication/AuthContext';
+import { useAuth } from "../../globalComponents/Authotication/AuthContext";
 
 export interface ChargingHistoryResponse {
   success: boolean;
@@ -27,7 +27,7 @@ export interface Pagination {
   totalPages: number;
 }
 
-const HISTORY = 'http://13.60.242.161:3000/history/user/charges';
+const HISTORY = "http://13.60.242.161:3000/history/user/charges";
 
 export function useHistory() {
   const { getLocalItem } = useAuth();
@@ -35,27 +35,27 @@ export function useHistory() {
   const history = async () => {
     try {
       const response = await fetch(HISTORY, {
-        method: 'GET',
+        method: "GET",
         headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${getLocalItem('token')}`,
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${getLocalItem("token")}`,
         },
       });
 
       if (!response.ok) {
         const data = await response.json();
         console.error(
-          'Failed to fetch charging history',
+          "Failed to fetch charging history",
           response.status,
-          '  ',
-          data.message,
+          "  ",
+          data.message
         );
         return null;
       }
       const data: ChargingHistoryResponse = await response.json();
       return data;
     } catch (error) {
-      console.error('Error fetching charging history', error);
+      console.error("Error fetching charging history", error);
       return null;
     }
   };
