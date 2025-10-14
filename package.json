@@ -1,6 +1,7 @@
 {
   "name": "workspace-root",
   "private": true,
+  "type": "module",
   "workspaces": [
     "App"
   ],
@@ -9,7 +10,7 @@
     "dev_with_tests_once": "npm run test -w App && npm run vitest:once",
     "vitest:once": "vitest run --passWithNoTests",
     "vitest": "vitest run --root App",
-    "test": "npm run test -w App && vitest run --root App",
+    "test": "vitest run --root App",
     "test-jest": "npm run test -w App",
     "build": "npm run build -w App",
     "jest": "npm run test -w App",
