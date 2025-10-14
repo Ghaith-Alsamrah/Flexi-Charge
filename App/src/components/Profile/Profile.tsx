@@ -68,7 +68,7 @@ const Profile = () => {
     return (
       <div className="delete-message">
         <ReplayMessage
-        className="delete-message"
+          className="delete-message"
           text="Are you sure you want to delete your account?"
           buttonText="Yes, Delete"
           extraButton
@@ -86,7 +86,7 @@ const Profile = () => {
   if (userIsDone) {
     return (
       <ReplayMessage
-      className="update-message"
+        className="update-message"
         text="Your profile has been updated"
         buttonText="Back"
         onClick={() => setUserIsDone(false)}
@@ -251,8 +251,8 @@ const Profile = () => {
                   town: formData.city,
                   streetaddress: formData.street,
                 };
-                await updateUser(updateData); 
-                setUserIsDone(true);          
+                await updateUser(updateData);
+                setUserIsDone(true);
               }
             }}
           />

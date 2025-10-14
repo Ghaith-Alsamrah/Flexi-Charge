@@ -1,8 +1,19 @@
 import startImage from "./startimage.png";
 import "./HomePage.css";
-import androidIcon from "./android.svg"
-import appleIcon from "./apple.svg"
+import androidIcon from "./android.svg";
+import appleIcon from "./apple.svg";
+import { useAuth } from "../../globalComponents/Authotication/AuthContext";
+import { useEffect } from "react";
+
 const HomePage = () => {
+  const { checkToken } = useAuth();
+
+  useEffect(() => {
+    const checkUserToken = async () => {
+      await checkToken();
+    };
+    checkUserToken();
+  }, [checkToken]);
   return (
     <div className="home-page">
       <div>
@@ -12,8 +23,8 @@ const HomePage = () => {
         <h1>Flexible Car Charging</h1>
         <p>
           Lorem ipsum dolor sit amet, consectetur <br /> adipiscing elit, sed do
-          eiusmod tempor <br /> incididunt ut labore et dolore magna aliqua. <br /> Ut enim ad
-          minim veniam, quis nostrud
+          eiusmod tempor <br /> incididunt ut labore et dolore magna aliqua.{" "}
+          <br /> Ut enim ad minim veniam, quis nostrud
         </p>
         <div className="app-version">
           <h5>Download the app:</h5>
@@ -27,12 +38,10 @@ const HomePage = () => {
               Google Play
             </a>
           </div>
-
         </div>
       </div>
     </div>
   );
 };
-
 
 export default HomePage;
