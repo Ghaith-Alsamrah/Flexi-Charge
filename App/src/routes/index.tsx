@@ -67,25 +67,25 @@ export const router = createBrowserRouter([
         path: routes.createAccount,
         element: <CreateAccount />,
       },
-         //____________________________________________________ My pages children __________________________________________________________
+      //____________________________________________________ My pages children __________________________________________________________
       {
         path: routes.myPages,
-        element: <MyPages />, 
+        element: <MyPages />,
       },
       {
-        path: routes.myPages, 
-        element: <MyPagesLayout />, 
+        path: routes.myPages,
+        element: <MyPagesLayout />,
         children: [
           {
-            path: routes.profile, 
+            path: routes.profile,
             element: <Profile />,
           },
           {
-            path: routes.invoices, 
+            path: routes.invoices,
             element: <Invoices />,
           },
           {
-            path: routes.userHistory, 
+            path: routes.userHistory,
             element: <UserHistory />,
           },
         ],

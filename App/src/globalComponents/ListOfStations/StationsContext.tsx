@@ -45,6 +45,7 @@ export function StationsProvider({ children }: StationsProviderProps) {
 
   const refreshStations = async () => {
     await loadStations();
+    console.log("Stations refreshed");
   };
 
   const updateStation = (

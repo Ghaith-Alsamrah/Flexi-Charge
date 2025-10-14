@@ -1,7 +1,11 @@
 // import { useStations } from "../../globalComponents/ListOfStations/StationsContext";
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import "./UserHistory.css";
 import Window from "../Window/Window";
+import { useHistory } from "../BackEnd/history";
+import { useEffect } from "react";
+import type { ChargingHistoryResponse } from "../BackEnd/history";
+import { chargingHistoryExample } from "../BackEnd/history";
 
 const testingObject = [
   {
@@ -65,40 +69,107 @@ const arrowRight = (
   </svg>
 );
 
+//_________________________________________________________________History component_____________________________________________________________
 const UserHistory = () => {
-  const objectToUse = testingObject;
-  // const { stations } = useStations();
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 5;
+  const [historyData, setHistoryData] =
+    useState<ChargingHistoryResponse | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [useTestData, setUseTestData] = useState(false);
 
-  const totalPages = Math.ceil(objectToUse.length / itemsPerPage);
-  const paginatedStations = useMemo(() => {
-    const start = (currentPage - 1) * itemsPerPage;
-    return objectToUse.slice(start, start + itemsPerPage);
-  }, [objectToUse, currentPage, itemsPerPage]);
+  const getHistory = useHistory();
 
-  const goToPage = (page: number) => {
-    if (page >= 1 && page <= totalPages) {
+  const convertedTestData: ChargingHistoryResponse = {
+    success: true,
+    message: "Test data",
+    responseObject: {
+      items: testingObject.map((item, index) => ({
+        location: item.name,
+        totalAmount: parseFloat(item.cost.replace(" kr", "")),
+        currency: "NOK",
+        date: new Date(2025, 9, 14 - index).toISOString(),
+        durationSec: 3600 + index * 300,
+        kWh: 20 + index * 2,
+        pricePerkWh: 5.5 + index * 0.1,
+      })),
+      pagination: {
+        page: currentPage,
+        limit: 5,
+        total: testingObject.length,
+        totalPages: Math.ceil(testingObject.length / 5),
+      },
+    },
+    statusCode: 200,
+  };
+
+  const dataToUse = useTestData
+    ? convertedTestData
+    : historyData || chargingHistoryExample;
+
+  const goToPage = async (page: number) => {
+    if (
+      page >= 1 &&
+      page <= (dataToUse.responseObject.pagination.totalPages || 1)
+    ) {
       setCurrentPage(page);
+      if (!useTestData) {
+        await fetchHistory(page);
+      }
     }
   };
 
+  //______________________________________________________________    Functions  _______________________________________________________________
+  const fetchHistory = async (page: number = 1) => {
+    setIsLoading(true);
+    console.log("Fetching history for page:", page);
+    try {
+      const data = await getHistory();
+      console.log("Fetched history data:", data);
+
+      if (data && data.success) {
+        setHistoryData(data);
+        setUseTestData(false);
+      } else {
+        console.log("No history data found, using test data");
+        setUseTestData(true);
+      }
+    } catch (error) {
+      console.error("Error fetching history data:", error);
+      setUseTestData(true);
+    }
+    setIsLoading(false);
+  };
+
+  //____________________________________________________________useEffect section____________________________________________________________
+  useEffect(() => {
+    fetchHistory(currentPage);
+  }, []);
+  //__________________________________________________________________________________________________________________________________________
   return (
     <Window>
       <div className="historyMotherDiv">
         <div className="stations-content">
           <h2 className="bigText2">Charging History</h2>
-          {paginatedStations.map((station) => (
-            <div key={station.name} className="historyDiv bigText ">
-              <div>{station.name}</div>
-              <div>
-                <div className="d-flex flex-row justify-content-between gap-3">
-                  <div>{station.cost}</div>
-                  <div className=""> {arrow}</div>
+          {isLoading ? (
+            <div className="text-center">Loading charging history...</div>
+          ) : (
+            dataToUse.responseObject.items.map((item, index) => (
+              <div
+                key={`${item.location}-${item.date}-${index}`}
+                className="historyDiv bigText "
+              >
+                <div>{item.location}</div>
+                <div>
+                  <div className="d-flex flex-row justify-content-between gap-3">
+                    <div>
+                      {item.totalAmount.toFixed(2)} {item.currency}
+                    </div>
+                    <div className=""> {arrow}</div>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            ))
+          )}
         </div>
 
         <div className="d-flex flex-row justify-content-center gap-5 bigText mt-3  ">
@@ -110,24 +181,34 @@ const UserHistory = () => {
             <span>{arrowLeft}</span>Previous
           </button>
 
-          {Array.from({ length: Math.min(totalPages, 5) }, (_, i) => {
-            const pageNum = i + 1;
-            return (
-              <button
-                key={pageNum}
-                onClick={() => goToPage(pageNum)}
-                className={
-                  currentPage === pageNum ? "active-page" : "btn-pagination"
-                }
-              >
-                {pageNum}
-              </button>
-            );
-          })}
+          {Array.from(
+            {
+              length: Math.min(
+                dataToUse.responseObject.pagination.totalPages,
+                5
+              ),
+            },
+            (_, i) => {
+              const pageNum = i + 1;
+              return (
+                <button
+                  key={pageNum}
+                  onClick={() => goToPage(pageNum)}
+                  className={
+                    currentPage === pageNum ? "active-page" : "btn-pagination"
+                  }
+                >
+                  {pageNum}
+                </button>
+              );
+            }
+          )}
 
           <button
             onClick={() => goToPage(currentPage + 1)}
-            disabled={currentPage === totalPages}
+            disabled={
+              currentPage === dataToUse.responseObject.pagination.totalPages
+            }
             className="btn-pagination"
           >
             Next <span>{arrowRight}</span>

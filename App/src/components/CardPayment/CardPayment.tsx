@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import Button from "../Button/Button.tsx";
 import { useLocation, useNavigate } from "react-router-dom";
+import type { Session } from "../BackEnd/Charging.ts";
+import { useUserStartCharging } from "../BackEnd/Charging.ts";
 
 type cardPaymentProps = {
   showContent?: (content: string) => void;
@@ -16,7 +18,8 @@ const CardPayment: React.FC<cardPaymentProps> = () => {
   const navigate = useNavigate();
   const { state } = location;
   const station = state?.station;
-  const stationId = station?.stationId;
+  const stationId = station?.id;
+  const startCharging = useUserStartCharging();
 
   return (
     <div
@@ -91,13 +94,12 @@ const CardPayment: React.FC<cardPaymentProps> = () => {
           text="confirm"
           onClick={() => {
             console.log("Confirm button clicked");
-            console.log("Navigating to:", `/findCharger/start/${stationId}`);
+            console.log("Station ID From card payment:", stationId);
 
-            if (!stationId) {
-              console.error("No station ID available for navigation");
-              alert("Error: No station ID available");
-              return;
-            }
+            const newSession: Session = {
+              sessionId: stationId,
+            };
+            startCharging(newSession);
 
             navigate(`/findCharger/start/${stationId}`, {
               state: {
