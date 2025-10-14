@@ -74,7 +74,7 @@ const ChargingInProgress = (props: ChargingInProgressProps) => {
     throw new Error("Station prop is required for ChargingInProgress.");
   }
 
-  const apiIsNotAvailable = true;
+  const apiIsNotAvailable = false;
 
   const station = props.station;
 
@@ -93,21 +93,18 @@ const ChargingInProgress = (props: ChargingInProgressProps) => {
     if (!apiIsNotAvailable) {
       try {
         const statusFromApi = await getChargingStatus();
-        if (statusFromApi) {
+        if (statusFromApi && statusFromApi.statusCode === 200) {
           setStatus(statusFromApi);
           console.log("status from api", statusFromApi);
         } else {
-          console.log("No active charging session found");
-          // If no active session, use example or handle accordingly
+          console.log("No active charging session found or API returned error");
+          setCharging(false);
           setStatus(chargingStatusExample);
         }
       } catch (error) {
         console.error("Error fetching charging status:", error);
-        setStatus(chargingStatusExample);
-        console.log(
-          "using example status due to API error",
-          chargingStatusExample
-        );
+        setCharging(false);
+        console.log("Stopped polling due to API error");
       }
     } else {
       setStatus(chargingStatusExample);
@@ -121,13 +118,19 @@ const ChargingInProgress = (props: ChargingInProgressProps) => {
   const updateStatus = () => {
     if (status?.responseObject.status === "RUNNING") {
       setCharging(true);
-      setProgress(status.responseObject.batteryPercent);
-      setSpeed(status.responseObject.chargingSpeedKw);
+      const batteryPercent = status.responseObject.batteryPercent ?? 0;
+      setProgress(batteryPercent);
+
+      const speedValue =
+        typeof status.responseObject.chargingSpeedKw === "string"
+          ? parseFloat(status.responseObject.chargingSpeedKw)
+          : status.responseObject.chargingSpeedKw ?? 0;
+      setSpeed(speedValue);
       const timeRemaining = formatTime(status.responseObject.timeRemainingSec);
       setRemainingTime(timeRemaining);
       console.log("updateStatus called with data:", {
-        batteryPercent: status.responseObject.batteryPercent,
-        speed: status.responseObject.chargingSpeedKw,
+        batteryPercent: batteryPercent,
+        speed: speedValue,
         timeRemaining: timeRemaining,
       });
     } else {
@@ -165,10 +168,14 @@ const ChargingInProgress = (props: ChargingInProgressProps) => {
   useEffect(() => {
     let interval: NodeJS.Timeout | null = null;
 
-    if (!apiIsNotAvailable && Charging) {
+    if (
+      !apiIsNotAvailable &&
+      Charging &&
+      status?.responseObject.status === "RUNNING"
+    ) {
       interval = setInterval(() => {
         fetchChargingStatus();
-      }, 1000);
+      }, 3000); // Fetch real status every 3 seconds (reduced frequency)
       console.log("Real-time status fetching started");
     }
 
@@ -178,7 +185,7 @@ const ChargingInProgress = (props: ChargingInProgressProps) => {
         console.log("Real-time status fetching stopped");
       }
     };
-  }, [apiIsNotAvailable, Charging]);
+  }, [apiIsNotAvailable, Charging, status?.responseObject.status]);
 
   const handleStopCharging = async () => {
     try {

@@ -52,10 +52,16 @@ export function useUserStartCharging() {
         body: JSON.stringify(cardPayment),
       });
       if (response.status !== 201) {
+        const data = await response.json();
         console.error(
-          "Failed to fetch charging status (startCharging)",
-          response.status
+          "Failed to start charging status (startCharging)",
+          response.status,
+          "  ",
+          data.message
         );
+      } else {
+        const responseData = await response.json();
+        console.log("the start charging data is", responseData);
       }
     } catch (error: any) {
       console.error("whatever", error);
@@ -77,7 +83,14 @@ export function useUserStopCharging() {
         },
       });
       if (response.status !== 201) {
-        console.error("Failed to fetch charging status", response.status);
+        const data = await response.json();
+        console.error(
+          "Failed to fetch charging status",
+          response.status,
+          response.status,
+          "  ",
+          data.message
+        );
       }
     } catch (error: any) {
       console.log("whatever", error);
@@ -101,7 +114,14 @@ export function useChargingStatus() {
       });
 
       if (!response.ok) {
-        console.error("Failed to fetch charging status", response.status);
+        const data = await response.json();
+        console.error(
+          "Failed to fetch charging status",
+          response.status,
+          response.status,
+          "  ",
+          data.message
+        );
         return null;
       }
 
