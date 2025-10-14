@@ -4,10 +4,10 @@ import Window from "../Window/Window";
 import logoGreenSmall from "../../assets/logoGreenSmall";
 import type { ChargingStation } from "../BackEnd/http";
 import Overlay from "../Overlay/Overlay";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 
 const List = () => {
-  const { stations } = useStations();
+  const { stations, refreshStations } = useStations();
 
   const [showStation, setShowStation] = useState(false);
   const [clickedStation, setClickedStation] = useState<
@@ -30,6 +30,11 @@ const List = () => {
     setShowStation(false);
     setClickedStation(undefined);
   };
+
+  // ************************************** Use effect section ************************************************
+  useEffect(() => {
+    refreshStations();
+  }, []);
 
   return (
     <Window
