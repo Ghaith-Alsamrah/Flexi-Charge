@@ -5,7 +5,7 @@ import { http, HttpResponse } from 'msw';
 import { server } from '../test/msw/server';
 import Login from '../src/components/LogIn/LogIn';
 import ChargingInProgress from '../src/components/ChargingInProgress/ChargingInProgress';
-import { vi, describe, it, expect, beforeEach } from 'vitest';
+import { vi, describe, it, expect, beforeEach, afterEach } from 'vitest';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 // Mocking the router
@@ -88,6 +88,10 @@ describe('Login', () => {
   });
 });
 
+afterEach(() => {
+  server.resetHandlers();
+});
+
 describe('ChargingInProgress', () => {
   beforeEach(() => {
     localStorage.clear();
@@ -134,7 +138,7 @@ describe('ChargingInProgress', () => {
     });
     //I used chatgpt for these circle calculations
     const expectedCircumference = 2 * Math.PI * 90;
-    const expectedOffset = expectedCircumference * (1 - 65 / 100); 
+    const expectedOffset = expectedCircumference * (1 - 65 / 100);
 
     await waitFor(() => {
       const circles = container.querySelectorAll('svg circle');
@@ -148,7 +152,7 @@ describe('ChargingInProgress', () => {
       expect(offsetNum).toBeCloseTo(expectedOffset, 2);
     });
   });
-// till here -------------------------------------------------------------------------
+  // till here -------------------------------------------------------------------------
   it('updates percentage when status changes', async () => {
     let calls = 0;
     server.use(
@@ -191,16 +195,22 @@ describe('ChargingInProgress', () => {
       )?.textContent?.replace(/\s/g, '') ?? '';
 
     await screen.findByText(/charging in progress/i);
-    expect(percentText()).toContain('65%');
+    await waitFor(() => {
+      expect(percentText()).toContain('65%');
+    });
 
     key += 1;
     rerender(<ChargingInProgress station={station} key={String(key)} />);
     await screen.findByText(/charging in progress/i);
-    expect(percentText()).toContain('70%');
+    await waitFor(() => {
+      expect(percentText()).toContain('70%');
+    });
 
     key += 1;
     rerender(<ChargingInProgress station={station} key={String(key)} />);
     await screen.findByText(/charging in progress/i);
-    expect(percentText()).toContain('75%');
+    await waitFor(() => {
+      expect(percentText()).toContain('75%');
+    });
   });
 });
