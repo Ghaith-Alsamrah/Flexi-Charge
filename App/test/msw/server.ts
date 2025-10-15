@@ -208,6 +208,46 @@ export const handlers = [
     );
   }),
 
+  //  LIST STATIONS GET
+  http.get(`${API}/stations`, () => {
+    return HttpResponse.json(
+      {
+        success: true,
+        message: 'List of stations',
+        responseObject: [
+          {
+            stationId: 'STN-001',
+            name: 'Central Station',
+            address: 'Main Street 1',
+            coordinates: { lat: 57.78, lng: 14.16 },
+            availableChargers: 3,
+            totalChargers: 5,
+            pricePerKwh: 2.5,
+            chargers: [],
+          },
+          {
+            stationId: 'STN-002',
+            name: 'West Station',
+            address: 'Second Avenue 10',
+            coordinates: { lat: 57.79, lng: 14.17 },
+            availableChargers: 1,
+            totalChargers: 4,
+            pricePerKwh: 2.2,
+            chargers: [],
+          },
+          {
+            stationId: 'STN-003',
+            address: 'Old Town 5',
+            availableChargers: 0
+          },
+        ],
+        statusCode: 200,
+      },
+      { status: 200 }
+    );
+  }),
+
+
   // HISTORY/USER/CHARGES
   http.get(`${API}/history/user/charges`, ({ request }) => {
     lastRequests.history = request;
