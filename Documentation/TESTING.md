@@ -18,6 +18,29 @@ Description of the testing approach for this repo. Explain what types of tests a
 - Test scenarios: <list integration test cases>
 - Notes: <special setup/mocks, dependencies required>
 
+
+#### Test for the List Component.
+
+Purpose: 
+Verify integration between List component, StationsProvider (context), and mocked API responses.
+
+Components: 
+List, StationsProvider, Overlay, Window
+
+Test scenarios:
+
+-Renders station list fetched from API
+-Displays correct station names and number of available chargers
+-Handles mock components correctly (overlay, window)
+
+Notes:
+
+-Uses @testing-library/react and vitest with jsdom environment.
+-Mocks are defined for Overlay and Window to simplify the DOM tree.
+-Data fetching is stubbed or intercepted through the provider.
+
+
+
 ## End-to-End Tests
 
 - Performed with: <Stimulator, manual, automated>
