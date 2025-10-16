@@ -10,7 +10,6 @@ type LoginOverlayProps = {
 const LoginOverlay: React.FC<LoginOverlayProps> = ({ onClose }) => {
   return (
      <div className="login-overlay"> 
-      <button className="close-btn" onClick={onClose}>×</button>
        <Login onSuccess={onClose} />  
     </div>
   );
