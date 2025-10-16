@@ -1,8 +1,8 @@
-import { setupServer } from 'msw/node';
-import { http, HttpResponse } from 'msw';
-import { vi } from 'vitest'; // <-- add hooks here
+import { setupServer } from "msw/node";
+import { http, HttpResponse } from "msw";
+import { vi } from "vitest"; // <-- add hooks here
 
-vi.mock('../../src/globalComponents/Authotication/AuthContext', () => {
+vi.mock("../../src/globalComponents/Authotication/AuthContext", () => {
   const setIsLoggedIn = vi.fn();
   return {
     useAuth: () => ({
@@ -14,13 +14,13 @@ vi.mock('../../src/globalComponents/Authotication/AuthContext', () => {
   };
 });
 
-const API = 'http://13.60.242.161:3000';
+const API = "http://13.60.242.161:3000";
 
 function getAuth(req: Request) {
-  return req.headers.get('authorization');
+  return req.headers.get("authorization");
 }
 function isBearerValid(req: Request) {
-  return getAuth(req) === 'Bearer test-token';
+  return getAuth(req) === "Bearer test-token";
 }
 
 export const lastRequests: Record<string, Request | null> = {
@@ -42,17 +42,17 @@ export const handlers = [
     lastRequests.login = request;
     const body = (await request.json()) as { email: string; password: string };
     if (!body?.email || !body?.password) {
-      return HttpResponse.json({ message: 'Bad Request' }, { status: 400 });
+      return HttpResponse.json({ message: "Bad Request" }, { status: 400 });
     }
     // Always succeed for tests, return a token
     return HttpResponse.json(
       {
         success: true,
-        message: 'Logged in',
-        responseObject: { token: 'test-token' },
+        message: "Logged in",
+        responseObject: { token: "test-token" },
         statusCode: 200,
       },
-      { status: 200 },
+      { status: 200 }
     );
   }),
 
@@ -64,17 +64,17 @@ export const handlers = [
       password?: string;
     };
     if (!body?.email || !body?.password) {
-      return HttpResponse.json({ message: 'Bad Request' }, { status: 400 });
+      return HttpResponse.json({ message: "Bad Request" }, { status: 400 });
     }
     // Return token to simulate auto-login after registration
     return HttpResponse.json(
       {
         success: true,
-        message: 'Registered',
-        responseObject: { token: 'test-token' },
+        message: "Registered",
+        responseObject: { token: "test-token" },
         statusCode: 201,
       },
-      { status: 201 },
+      { status: 201 }
     );
   }),
 
@@ -82,25 +82,25 @@ export const handlers = [
   http.get(`${API}/users/me`, ({ request }) => {
     lastRequests.getUser = request;
     if (!isBearerValid(request)) {
-      return HttpResponse.json({ message: 'unauthorized' }, { status: 401 });
+      return HttpResponse.json({ message: "unauthorized" }, { status: 401 });
     }
     return HttpResponse.json(
       {
         success: true,
-        message: 'User profile',
+        message: "User profile",
         responseObject: {
-          firstname: 'Jane',
-          surname: 'Doe',
-          street: 'Main St 1',
-          town: 'Jönköping',
-          post_code: '55311',
-          phone_number: '+4612345678',
-          country: 'SE',
-          email: 'jane@example.com',
+          firstname: "Jane",
+          surname: "Doe",
+          street: "Main St 1",
+          town: "Jönköping",
+          post_code: "55311",
+          phone_number: "+4612345678",
+          country: "SE",
+          email: "jane@example.com",
         },
         statusCode: 200,
       },
-      { status: 200 },
+      { status: 200 }
     );
   }),
 
@@ -110,18 +110,18 @@ export const handlers = [
     lastRequests.updateUser = request;
     lastRequests.changePassword = request;
     if (!isBearerValid(request)) {
-      return HttpResponse.json({ message: 'unauthorized' }, { status: 401 });
+      return HttpResponse.json({ message: "unauthorized" }, { status: 401 });
     }
     const body = await request.json();
     // accept both shapes: { password } or user_info fields
     return HttpResponse.json(
       {
         success: true,
-        message: 'Updated',
+        message: "Updated",
         responseObject: { ...body },
         statusCode: 200,
       },
-      { status: 200 },
+      { status: 200 }
     );
   }),
 
@@ -129,16 +129,16 @@ export const handlers = [
   http.delete(`${API}/users/me`, async ({ request }) => {
     lastRequests.deleteUser = request;
     if (!isBearerValid(request)) {
-      return HttpResponse.json({ message: 'unauthorized' }, { status: 401 });
+      return HttpResponse.json({ message: "unauthorized" }, { status: 401 });
     }
     return HttpResponse.json(
       {
         success: true,
-        message: 'Deleted',
+        message: "Deleted",
         responseObject: {},
         statusCode: 200,
       },
-      { status: 200 },
+      { status: 200 }
     );
   }),
 
@@ -146,7 +146,7 @@ export const handlers = [
   http.post(`${API}/sessions/start/:id`, async ({ request, params }) => {
     lastRequests.startCharging = request;
     if (!isBearerValid(request)) {
-      return HttpResponse.json({ message: 'unauthorized' }, { status: 401 });
+      return HttpResponse.json({ message: "unauthorized" }, { status: 401 });
     }
     const { id } = params as { id: string };
     const body = await request.json();
@@ -154,14 +154,14 @@ export const handlers = [
     return HttpResponse.json(
       {
         success: true,
-        message: 'Session started',
+        message: "Session started",
         responseObject: {
           sessionId: id,
           startedAt: new Date().toISOString(),
         },
         statusCode: 201,
       },
-      { status: 201 },
+      { status: 201 }
     );
   }),
 
@@ -169,16 +169,16 @@ export const handlers = [
   http.post(`${API}/sessions/stop`, async ({ request }) => {
     lastRequests.stopCharging = request;
     if (!isBearerValid(request)) {
-      return HttpResponse.json({ message: 'unauthorized' }, { status: 401 });
+      return HttpResponse.json({ message: "unauthorized" }, { status: 401 });
     }
     return HttpResponse.json(
       {
         success: true,
-        message: 'Session stopped',
+        message: "Session stopped",
         responseObject: {},
         statusCode: 201,
       },
-      { status: 201 },
+      { status: 201 }
     );
   }),
 
@@ -186,25 +186,25 @@ export const handlers = [
   http.get(`${API}/sessions/user/active`, ({ request }) => {
     lastRequests.chargingStatus = request;
     if (!isBearerValid(request)) {
-      return HttpResponse.json({ message: 'unauthorized' }, { status: 401 });
+      return HttpResponse.json({ message: "unauthorized" }, { status: 401 });
     }
     return HttpResponse.json(
       {
-        message: 'ok',
+        message: "ok",
         responseObject: {
-          id: 's1',
-          chargerId: 'c1',
-          station: { id: 'st1', name: 'Downtown' },
-          startTime: '2025-10-09T14:30:00Z',
+          id: "s1",
+          chargerId: "c1",
+          station: { id: "st1", name: "Downtown" },
+          startTime: "2025-10-09T14:30:00Z",
           kwhCharged: 15.5,
           chargingSpeedKw: 22,
           timeRemainingSec: 2000,
           batteryPercent: 65,
-          status: 'RUNNING',
+          status: "RUNNING",
         },
         statusCode: 200,
       },
-      { status: 200 },
+      { status: 200 }
     );
   }),
 
@@ -213,12 +213,12 @@ export const handlers = [
     return HttpResponse.json(
       {
         success: true,
-        message: 'List of stations',
+        message: "List of stations",
         responseObject: [
           {
-            stationId: 'STN-001',
-            name: 'Central Station',
-            address: 'Main Street 1',
+            stationId: "STN-001",
+            name: "Central Station",
+            address: "Main Street 1",
             coordinates: { lat: 57.78, lng: 14.16 },
             availableChargers: 3,
             totalChargers: 5,
@@ -226,9 +226,9 @@ export const handlers = [
             chargers: [],
           },
           {
-            stationId: 'STN-002',
-            name: 'West Station',
-            address: 'Second Avenue 10',
+            stationId: "STN-002",
+            name: "West Station",
+            address: "Second Avenue 10",
             coordinates: { lat: 57.79, lng: 14.17 },
             availableChargers: 1,
             totalChargers: 4,
@@ -236,9 +236,9 @@ export const handlers = [
             chargers: [],
           },
           {
-            stationId: 'STN-003',
-            address: 'Old Town 5',
-            availableChargers: 0
+            stationId: "STN-003",
+            address: "Old Town 5",
+            availableChargers: 0,
           },
         ],
         statusCode: 200,
@@ -247,24 +247,23 @@ export const handlers = [
     );
   }),
 
-
   // HISTORY/USER/CHARGES
   http.get(`${API}/history/user/charges`, ({ request }) => {
     lastRequests.history = request;
     if (!isBearerValid(request)) {
-      return HttpResponse.json({ message: 'unauthorized' }, { status: 401 });
+      return HttpResponse.json({ message: "unauthorized" }, { status: 401 });
     }
     return HttpResponse.json(
       {
         success: true,
-        message: 'History',
+        message: "History",
         responseObject: {
           items: [
             {
-              location: 'Tidaholm gasstation',
+              location: "Tidaholm gasstation",
               totalAmount: 145,
-              currency: 'SEK',
-              date: '2025-10-10T18:20:00Z',
+              currency: "SEK",
+              date: "2025-10-10T18:20:00Z",
               durationSec: 1800,
               kWh: 12.3,
               pricePerkWh: 5.2,
@@ -274,7 +273,7 @@ export const handlers = [
         },
         statusCode: 200,
       },
-      { status: 200 },
+      { status: 200 }
     );
   }),
 ];
